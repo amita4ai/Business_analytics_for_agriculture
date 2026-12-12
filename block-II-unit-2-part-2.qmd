@@ -448,6 +448,10 @@ We again do a sanity check if any model is not performing, we shall remove them 
 
 ```{r}
 
+library(purrr)
+library(dplyr)
+library(workflowsets)
+
 # 2. Refit only the workflows that failed (no cache, fresh run)
 bad_ids <- setdiff(cv_results$wflow_id, cv_ok$wflow_id)
 
@@ -470,8 +474,10 @@ for (id in retry$wflow_id) {
   } else { cat("\n==", id, "==\n"); print(res) }
 }
 
-# 4. Combine the working originals with the retried ones
-cv_all <- bind_rows(cv_ok, retry |> filter(map_lgl(result, safe_has_metrics)))
+cv_all <- bind_rows(
+  cv_ok,
+  retry |> filter(purrr::map_lgl(result, safe_has_metrics))
+)
 print(cv_all$wflow_id)
 
 ```
@@ -568,7 +574,8 @@ Here is an Shiny App -
 [Equity Research App](https://aks10000.shinyapps.io/EquityResearchApp/) 
 You can checckout to see how deployment of model works. Open the app, click on forecast to se how model produces the next 180 days forecast. Change the script from the sidebar menu and again see the app popping up with new set of forecast for the new script chosen. 
 
-Another Shiny app- 
-![Prediction App](https://amitasharma.shinyapps.io/BikeSharing/)
+Another Shiny app-
+
+https://amitasharma.shinyapps.io/BikeSharing/
 
 Check out the prediction tab on the sidebar of app to see how model hosting works.  
