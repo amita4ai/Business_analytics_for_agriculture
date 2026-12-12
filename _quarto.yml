@@ -13,7 +13,9 @@ book:
     - block-I-unit-1.qmd
     - block-I-unit-2.qmd
     - block-II-unit-1.qmd
-    - block-II-unit-2.qmd
+    - block-II-unit-2-part-1.qmd
+    - block-II-unit-2-part-2.qmd
+#   - block-II-unit-2-part-3.qmd
     - block-II-unit-3.qmd
     - projects.qmd
     - references.qmd

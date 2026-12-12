@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Block II Unit 2 Part 2 – BA for Agriculture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./block-II-unit-3.html" rel="next">
+<link href="./block-II-unit-2-part-1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./block-II-unit-2-part-2.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 2</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">BA for Agriculture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Know Your Instructor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Syllabus</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-I-unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Block I Unit 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-I-unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Block I Unit 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Block II Unit 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-2-part-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-2-part-2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Block II Unit 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Projects</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-is-supervised-machine-learning" id="toc-what-is-supervised-machine-learning" class="nav-link active" data-scroll-target="#what-is-supervised-machine-learning"><span class="header-section-number">8.1</span> What is Supervised Machine Learning?</a></li>
+  <li><a href="#multiple-machine-learning-models-and-ensemble-models" id="toc-multiple-machine-learning-models-and-ensemble-models" class="nav-link" data-scroll-target="#multiple-machine-learning-models-and-ensemble-models"><span class="header-section-number">8.2</span> Multiple Machine Learning Models and Ensemble Models</a>
+  <ul class="collapse">
+  <li><a href="#case-study-multiple-models-and-ensemble-model" id="toc-case-study-multiple-models-and-ensemble-model" class="nav-link" data-scroll-target="#case-study-multiple-models-and-ensemble-model"><span class="header-section-number">8.2.1</span> Case Study | Multiple Models and Ensemble Model</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 2</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled" title="Chapter Outline">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Chapter Outline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Supervised Machine Learning - Multiple Models and Ensemble Models.</p>
+</div>
+</div>
+<section id="what-is-supervised-machine-learning" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="what-is-supervised-machine-learning"><span class="header-section-number">8.1</span> What is Supervised Machine Learning?</h2>
+<p>Let’s understand supervised machine learning with examples. A food delivery company operates through the app “Gomato”. Another competitor app “Twiggy” is also operating in same areas where “Gomato” is operating.</p>
+<p>In last month Nov, there was Dipawali, the grandest festival of India increased order deliveries sharply. There was very heavy loads on delivery boys.</p>
+<p>In Dec month, company (running Gomato app) is facing that there is 30% drop in orders in comparison to last year same month (Dec, 25). And there is a double digit surge in orders on competing app “Twiggy”. The regional head is concerned about this and he wants to find the answers for such a drop and surge in orders with competing app. As a regional head, what information will satisfy questions regarding the drop and surge with competing app??</p>
+<p>:::</p>
+<p><img src="super.jpg" class="img-fluid"> For supervised machine learning (Whether classification or estimation problem), there are various methods which are primarily divided into two categories:</p>
+<ul>
+<li>Bivariate model and Multivariate model</li>
+</ul>
+<p><code>Bivariate model</code> is used when you have only one predictor variable (X) to estimate or classify Y, see <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>.</p>
+<p><span id="eq-bivariate"><span class="math display">\[ Y = \beta_0 + \beta_1 * X + e  \tag{8.1}\]</span></span></p>
+<p>In <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>:</p>
+<p><span class="math inline">\(Y\)</span> = Manifest/decision variable <span class="math inline">\(\beta_0\)</span> = Intercept <span class="math inline">\(\beta_1\)</span> = Regression Coefficient <span class="math inline">\(X\)</span> = Predictor variable <span class="math inline">\(e\)</span> = Error Term (Difference between predicted <span class="math inline">\(Y\)</span> and actual <span class="math inline">\(Y\)</span>)</p>
+<p>The Y and X are given in the training dataset. We estimate intercept and regression coefficient using a machine learning algorithm. The error term is calculated by deducting the predicted <span class="math inline">\(Y\)</span> from actual <span class="math inline">\(Y\)</span>.</p>
+<p>Let’s say, we get following bivariate model, see <a href="#eq-fitted" class="quarto-xref">Equation&nbsp;<span>8.2</span></a>:</p>
+<p><span id="eq-fitted"><span class="math display">\[ \hat{Y} = 2 + 3X  \tag{8.2}\]</span></span></p>
+<p>Now, we calculate <span class="math inline">\(\hat{Y}\)</span> and compare ith with actual Y:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Observation</th>
+<th style="text-align: center;">Predictor (<span class="math inline">\(X\)</span>)</th>
+<th style="text-align: center;">Actual (<span class="math inline">\(Y\)</span>)</th>
+<th style="text-align: center;">Predicted (<span class="math inline">\(\hat{Y} = 2 + 3X\)</span>)</th>
+<th style="text-align: center;">Error Term (<span class="math inline">\(e = Y - \hat{Y}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">+1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">-1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">+1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">-1</td>
+</tr>
+</tbody>
+</table>
+<p>We see that there is always be difference between predicted <span class="math inline">\(Y\)</span> and actual <span class="math inline">\(Y\)</span> and we can not achieve 100% accuracy, there will always be some residual error.</p>
+<p>We can not remove the error completely no matter whatsover machine learning algorithm we apply however we can substantially reduce the error term by using multiple regression model. In multiple regression model, we one than one predictor is used to estimate <span class="math inline">\(Y\)</span>, see <a href="#eq-multi" class="quarto-xref">Equation&nbsp;<span>8.3</span></a>:</p>
+<p><span id="eq-multi"><span class="math display">\[ Y = \beta_0 + \beta_1 * X_1 + \beta_2 * X_2 + \beta_3 * X_3 + ....... + \beta_{n-1} * X_{n-1} + \beta_n * X_n + e           \tag{8.3}\]</span></span></p>
+<p>Remember that it is not guaranteed that the error reduces by introducing more number of predictors in the model equation but this generally reduces the error because variation in <span class="math inline">\(Y\)</span> can not be fully explained by just one predictor (<span class="math inline">\(X\)</span>). Generally, there are multiple predictors introduce variance in the <span class="math inline">\(Y\)</span>.</p>
+<div class="callout callout-style-simple callout-none no-icon callout-titled" title="Assignment">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">None</span>Assignment
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Discuss the predictors for Gomato’s decline in orders post Diwali festival and surge in orders with”Twiggy”.</p>
+</div>
+</div>
+<p>Sometimes, even multiple regression model does not help in reducing errors. Then, we resort to using multiple models for the same dataset, set of <span class="math inline">\(Y\)</span> and predictors <span class="math inline">\(X_i\)</span>. Let’s say we get 11 models from different machine learning models using the same dataset as shown in <span class="quarto-unresolved-ref">?fig-multiplemodels</span>:</p>
+<p><img src="multiple.jfif" id="fig-multiplemodels" class="img-fluid"> In <span class="quarto-unresolved-ref">?fig-multiplemodels</span>, each model using a machine learning algorithm trains on predictors and Y given and create the predicted Y using a specific method (averaging, voting, weighted average,etc.). Check the <span class="quarto-unresolved-ref">?fig-multiple2</span>:</p>
+<p><img src="single2multiple.jpg" id="fig-multiple2" class="img-fluid"> Now, let’s understand the multiple machine learning model and ensemble model in detail.</p>
+</section>
+<section id="multiple-machine-learning-models-and-ensemble-models" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="multiple-machine-learning-models-and-ensemble-models"><span class="header-section-number">8.2</span> Multiple Machine Learning Models and Ensemble Models</h2>
+<p>So far, we have understood how to apply single model on the dataset. Now, we apply multiple models on same dataset. We will cover support vector machines, naïve Bayes, nearest neighbors, decision trees,random forest, and ensemble methods. We will not go into mathematical complexity of these models as it is beyond the coverage of the syllabus. If anyone interested in learning these algorithms in depth, I suggest you can enrol in NTPEL courses.</p>
+<p>Once models are built it is not not necessary that the model will not make error in predicting <span class="math inline">\(Y\)</span>. The error may come due to many factors but we always aim to reduce the error so that predicted <span class="math inline">\(Y\)</span> becomes as close as possible to actual <span class="math inline">\(Y\)</span>. To improve the model performance, we will also use k-fold validation and gradient boosting algorithm. K-fold validation means we will rerun the model building K times (K-folds) and in each run, we will split the dataset through stratified random sampling, see <a href="#fig-folds" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>:</p>
+<div id="fig-folds" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-folds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fold.jpg" id="fig-folds" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-folds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1
+</figcaption>
+</figure>
+</div>
+<section id="case-study-multiple-models-and-ensemble-model" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="case-study-multiple-models-and-ensemble-model"><span class="header-section-number">8.2.1</span> Case Study | Multiple Models and Ensemble Model</h3>
+<p>In commercial agriculture and food processing, dried pulses like dry beans must be accurately sorted by variety before packaging and export because different varieties have distinct cooking times, textures, and market prices. Manual sorting is slow and prone to human error.</p>
+<p>Using the UCI Dry Bean Dataset (13,611 grains captured via high-resolution computer vision across 16 morphological and shape features—such as Area, Perimeter, Eccentricity, Roundness, and ShapeFactor1—and 7 commercial bean varieties: Seker, Barbunya, Bombay, Cali, Horoz, Sira, and Dermason), an agribusiness builds a multi-model machine learning benchmark in tidymodels.</p>
+<p>To ensure fair comparison without overfitting, all 6 individual classifiers are evaluated using 5-fold stratified cross-validation, and the top performers are combined into a stacked ensemble meta-model that achieves superior grading accuracy.</p>
+<p>The difference among the various models is shown in the table:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method / Model</th>
+<th style="text-align: left;">Role in This Agribusiness Case Study</th>
+<th style="text-align: left;">Key Trade-Offs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><em>k</em>-Fold Cross-Validation</strong></td>
+<td style="text-align: left;">Splits training data into <strong>5 stratified folds</strong>, training on 4 folds and validating on 1 fold repeatedly to measure true generalization across bean batches.</td>
+<td style="text-align: left;">Prevents data leakage and overfitting, though it multiplies training time by <em>k</em>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Naïve Bayes</strong></td>
+<td style="text-align: left;">Establishes a fast probabilistic baseline assuming all 16 shape measurements are conditionally independent given the bean variety.</td>
+<td style="text-align: left;">Trains in milliseconds, but accuracy suffers because geometric traits (<code>Area</code>, <code>Perimeter</code>) are strongly correlated.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><em>k</em>-Nearest Neighbors (kNN)</strong></td>
+<td style="text-align: left;">Classifies each bean based on the majority vote of its <strong>7 closest neighbors</strong> in standardized 16D shape space.</td>
+<td style="text-align: left;">Captures irregular local boundaries well, but slows down during real-time sorting line inference.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Decision Tree</strong></td>
+<td style="text-align: left;">Builds transparent, human-readable <strong>if-then rules</strong> (e.g., <em>If Area &gt; 70,000 and AspectRatio &gt; 1.8 → Horoz</em>) for quality control auditors.</td>
+<td style="text-align: left;">Easy to explain to non-technical operators, but single trees overfit noisy seed measurements.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Support Vector Machine (SVM)</strong></td>
+<td style="text-align: left;">Uses a <strong>Radial Basis Function (RBF) kernel</strong> to draw smooth, non-linear margin boundaries separating overlapping varieties like <em>Sira</em> and <em>Dermason</em>.</td>
+<td style="text-align: left;">Excels in high-dimensional continuous spaces, but requires strict feature scaling and longer training times.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Random Forest</strong></td>
+<td style="text-align: left;">Averages predictions across <strong>300 decorrelated decision trees</strong> (bagging + random feature subsets), dramatically reducing variance.</td>
+<td style="text-align: left;">Highly accurate and robust to outliers, though less interpretable than a single tree.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>XGBoost (Extreme Gradient Boosting)</strong></td>
+<td style="text-align: left;">Sequentially builds <strong>300 boosted trees</strong>, where each new tree specifically corrects the misclassified beans from previous trees.</td>
+<td style="text-align: left;">Typically delivers the highest single-model accuracy on tabular shape features, but requires careful tuning.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Ensemble Stacking (<code>stacks</code>)</strong></td>
+<td style="text-align: left;">Trains a regularized <strong>meta-learner</strong> that combines out-of-fold probability predictions from <strong>Random Forest</strong>, <strong>XGBoost</strong>, and <strong>SVM</strong>.</td>
+<td style="text-align: left;">Outperforms every individual model by blending tree-based splits with smooth kernel margins.</td>
+</tr>
+</tbody>
+</table>
+<p>The process of building the multiple models follows this sequence:</p>
+<ul>
+<li><p>Upload the dataset and analyze (We are skipping this as we have already discussed this in previous units)</p></li>
+<li><p>Splitting the dataset into Training and Testing sets (80/20 ratio, typically)</p></li>
+<li><p>Setting the K-Fold Validation Protocol</p></li>
+<li><p>Setting the Machine Learning Models and Workflows</p></li>
+<li><p>Training the machine learning algorithms</p></li>
+<li><p>Evaluating the models and predictive performance</p></li>
+<li><p>Creating combined prediction with final model</p></li>
+<li><p>Evaluating the Final Model</p></li>
+</ul>
+<p><em>Load the Dataset</em></p>
+<p>Here we load the required dataset in RStudio and required libraries for coding.</p>
+<p>Let’s do the R Coding for building multi models. Begin with loading the dataset:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Install and load required packages</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c(</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   "tidymodels", "discrim", "naivebayes", "kknn",</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   "kernlab", "ranger", "xgboost", "stacks", "readxl"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ))</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>✔ broom        1.0.13     ✔ recipes      1.4.0 
+✔ dials        1.4.5      ✔ rsample      1.3.2 
+✔ dplyr        1.2.1      ✔ tailor       0.1.0 
+✔ ggplot2      4.0.5      ✔ tidyr        1.3.2 
+✔ infer        1.1.0      ✔ tune         2.1.0 
+✔ modeldata    1.6.0      ✔ workflows    1.3.0 
+✔ parsnip      1.7.0      ✔ workflowsets 1.1.1 
+✔ purrr        1.2.2      ✔ yardstick    1.5.0 </code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Conflicts ───────────────────────────────────────── tidymodels_conflicts() ──
+✖ purrr::discard() masks scales::discard()
+✖ dplyr::filter()  masks stats::filter()
+✖ dplyr::lag()     masks stats::lag()
+✖ recipes::step()  masks stats::step()</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(discrim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'discrim'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:dials':
+
+    smoothness</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stacks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Registered S3 method overwritten by 'butcher':
+  method                 from    
+  as.character.dev_topic generics</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naivebayes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>naivebayes 1.0.0 loaded</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>For more information please visit: </code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>https://majkamichal.github.io/naivebayes/</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Load the dataset</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>beans_raw <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"Dry_Bean_Dataset.xlsx"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Class =</span> <span class="fu">factor</span>(Class))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(beans_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 17
+   Area Perimeter MajorAxisLength MinorAxisLength AspectRation Eccentricity
+  &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;           &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;
+1 28395      610.            208.            174.         1.20        0.550
+2 28734      638.            201.            183.         1.10        0.412
+3 29380      624.            213.            176.         1.21        0.563
+4 30008      646.            211.            183.         1.15        0.499
+5 30140      620.            202.            190.         1.06        0.334
+6 30279      635.            213.            182.         1.17        0.520
+# ℹ 11 more variables: ConvexArea &lt;dbl&gt;, EquivDiameter &lt;dbl&gt;, Extent &lt;dbl&gt;,
+#   Solidity &lt;dbl&gt;, roundness &lt;dbl&gt;, Compactness &lt;dbl&gt;, ShapeFactor1 &lt;dbl&gt;,
+#   ShapeFactor2 &lt;dbl&gt;, ShapeFactor3 &lt;dbl&gt;, ShapeFactor4 &lt;dbl&gt;, Class &lt;fct&gt;</code></pre>
+</div>
+</div>
+<p>In the dataset, we have 13,611 rows. To process such huge data for multiple models with cross validation needs higher computing power. Therefore, ensure enough RAM space in the system.</p>
+<p><em>Splitting the dataset into Training and Testing sets (80/20 ratio, typically)</em></p>
+<p>We divide the dataset into two parts - Train and Test sets. This is done using random sampling with replacement in 80:20 ratio. For storing the random process, we use seeding to stop random sampling on each subsequent run of the commands. If we don’t do seeding, the data will be re-sampled each time when command is run. Through seeding, we freeze the process of random sampling and every time same sample observations are chosen.</p>
+<p>The 80% data will be used to train the machine learning models. The train set contains all predictors <span class="math inline">\(X_i\)</span> and decision variable <span class="math inline">\(Y\)</span>. The test set is not used for the training of the models. It will be used as unseen data the model will be supplied with and we will check how close the predicted <span class="math inline">\(Y\)</span> values are the actual <span class="math inline">\(Y\)</span> in test set.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">202</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Train / Test Split (80% Train, 20% Test) &amp; 5-Fold Stratified Cross-Validation</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>bean_split <span class="ot">&lt;-</span> <span class="fu">initial_split</span>(beans_raw, <span class="at">prop =</span> <span class="fl">0.80</span>, <span class="at">strata =</span> Class)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>bean_train <span class="ot">&lt;-</span> <span class="fu">training</span>(bean_split)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>bean_test  <span class="ot">&lt;-</span> <span class="fu">testing</span>(bean_split)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Number of observations in train data (80% of total observations): "</span>,<span class="fu">nrow</span>(bean_train))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Number of observations in train data (80% of total observations):  10887"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Number of observations in test data (20% of total observations): "</span>,<span class="fu">nrow</span>(bean_test))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Number of observations in test data (20% of total observations):  2724"</code></pre>
+</div>
+</div>
+<p><em>Setting the K-Fold Validation Protocol</em></p>
+<p>Let’s set up cross validation. Cross validation basically, runs the machine learning process multiple times using a random sample selection process. We select 5 fold cross validation for improving the model performance.</p>
+<p>What it means we must understand? Let’s say that there are 5 models we are building simultaneously and each model is rebuilt 5 times due to 5 fold cross validation. So, how many times model building exercise is done? Any guesses!!!. It is 25 times. Can you tell why 25 time?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>bean_folds <span class="ot">&lt;-</span> <span class="fu">vfold_cv</span>(bean_train, <span class="at">v =</span> <span class="dv">5</span>, <span class="at">strata =</span> Class)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>bean_folds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#  5-fold cross-validation using stratification 
+# A tibble: 5 × 2
+  splits              id   
+  &lt;list&gt;              &lt;chr&gt;
+1 &lt;split [8708/2179]&gt; Fold1
+2 &lt;split [8710/2177]&gt; Fold2
+3 &lt;split [8710/2177]&gt; Fold3
+4 &lt;split [8710/2177]&gt; Fold4
+5 &lt;split [8710/2177]&gt; Fold5</code></pre>
+</div>
+</div>
+<p><em>Setting the Machine Learning Models and Workflows</em></p>
+<p>Now data is ready, we can start building multiple machine learning models using tidymodels package. First, we set the <code>recipe</code> of the model building which means the following:</p>
+<ul>
+<li>Define the formula -&gt; (<code>Class ~ ., data = bean_train</code>)</li>
+<li>Checking any variable having zero variance and if yes, removing that variable -&gt; (<code>step_zv(all_predictors()</code>)</li>
+<li>Normalizing the numeric variables -&gt; <code>step_normalize(all_numeric_predictors()</code>)</li>
+</ul>
+<p>There are many more data manipulations can be done at the <code>recipe</code> stage but we are using just two of them. Following data manipulation commands can also be used as and when needed:</p>
+<section id="core-workflow-role-commands" class="level5" data-number="8.2.1.0.1">
+<h5 data-number="8.2.1.0.1" class="anchored" data-anchor-id="core-workflow-role-commands"><span class="header-section-number">8.2.1.0.1</span> 1. Core Workflow &amp; Role Commands</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>recipe(formula, data)</code></td>
+<td style="text-align: left;">Initialization</td>
+<td style="text-align: left;">Initializes a recipe and assigns initial <code>"outcome"</code> and <code>"predictor"</code> roles.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>update_role(..., new_role)</code></td>
+<td style="text-align: left;">Roles</td>
+<td style="text-align: left;">Changes the role of existing columns (e.g., marking an ID column as <code>"ID"</code> so it is excluded from modeling).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>add_role(..., new_role)</code></td>
+<td style="text-align: left;">Roles</td>
+<td style="text-align: left;">Adds an additional role to variables without removing their existing role.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>remove_role(..., old_role)</code></td>
+<td style="text-align: left;">Roles</td>
+<td style="text-align: left;">Removes a specific role from selected variables.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>prep(recipe, training)</code></td>
+<td style="text-align: left;">Execution</td>
+<td style="text-align: left;">Estimates required parameters (means, medians, PCA loadings) strictly from training data.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bake(object, new_data)</code></td>
+<td style="text-align: left;">Execution</td>
+<td style="text-align: left;">Applies trained preprocessing transformations to new data (<code>new_data = NULL</code> extracts training data).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tidy(recipe, number)</code></td>
+<td style="text-align: left;">Inspection</td>
+<td style="text-align: left;">Extracts a tibble summarizing all recipe steps or the estimated parameters of a specific step.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>check_missing(...)</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">Validates that selected variables contain no <code>NA</code> values, throwing an error if missing values exist.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variable-selectors-used-inside-step_-functions" class="level5" data-number="8.2.1.0.2">
+<h5 data-number="8.2.1.0.2" class="anchored" data-anchor-id="variable-selectors-used-inside-step_-functions"><span class="header-section-number">8.2.1.0.2</span> 2. Variable Selectors (Used Inside <code>step_*()</code> Functions)</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Selector Command</th>
+<th style="text-align: left;">What It Selects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>all_predictors()</code> / <code>all_outcomes()</code></td>
+<td style="text-align: left;">All variables assigned the <code>"predictor"</code> or <code>"outcome"</code> role.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>all_numeric()</code> / <code>all_numeric_predictors()</code></td>
+<td style="text-align: left;">All numeric (<code>integer</code> or <code>double</code>) columns, or numeric predictors only.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>all_nominal()</code> / <code>all_nominal_predictors()</code></td>
+<td style="text-align: left;">All categorical (<code>factor</code> or <code>character</code>) columns, or categorical predictors only.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>all_integer()</code> / <code>all_double()</code></td>
+<td style="text-align: left;">Specifically integer or double-precision numeric columns.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>all_date()</code> / <code>all_datetime()</code></td>
+<td style="text-align: left;">Date or date-time columns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>has_role("role")</code> / <code>has_type("type")</code></td>
+<td style="text-align: left;">Variables matching a custom role or specific data type.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>starts_with()</code> / <code>ends_with()</code> / <code>contains()</code></td>
+<td style="text-align: left;">Standard <code>tidyselect</code> helpers matching column name patterns.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="essential-step_-preprocessing-commands" class="level5" data-number="8.2.1.0.3">
+<h5 data-number="8.2.1.0.3" class="anchored" data-anchor-id="essential-step_-preprocessing-commands"><span class="header-section-number">8.2.1.0.3</span> 3. Essential <code>step_*()</code> Preprocessing Commands*</h5>
+<p><em>A. Imputation (Handling Missing Values)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>step_impute_mean(...)</code></td>
+<td style="text-align: left;">Replaces missing numeric values with the training set mean.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_impute_median(...)</code></td>
+<td style="text-align: left;">Replaces missing numeric values with the training set median.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_impute_mode(...)</code></td>
+<td style="text-align: left;">Replaces missing categorical values with the most frequent category.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_impute_knn(...)</code></td>
+<td style="text-align: left;">Imputes missing values using <em>k</em>-nearest neighbors based on other predictors.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_impute_bag(...)</code></td>
+<td style="text-align: left;">Imputes missing values using bagged decision trees.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_impute_linear(...)</code></td>
+<td style="text-align: left;">Predicts missing numeric values using a linear regression model.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_indicate_na(...)</code></td>
+<td style="text-align: left;">Creates new binary (<code>0</code>/<code>1</code>) indicator columns flagging where values were originally missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_naomit(...)</code></td>
+<td style="text-align: left;">Removes rows containing <code>NA</code> or <code>NaN</code> values in selected columns.</td>
+</tr>
+</tbody>
+</table>
+<p><em>B. Encoding Categorical Variables</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>step_dummy(...)</code></td>
+<td style="text-align: left;">Converts nominal variables into binary <code>0</code>/<code>1</code> dummy columns (supports <code>one_hot = TRUE</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_other(...)</code></td>
+<td style="text-align: left;">Pools infrequent categories below a threshold into a single <code>"other"</code> level.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_novel(...)</code></td>
+<td style="text-align: left;">Assigns previously unseen factor levels in test data to a <code>"new"</code> level to prevent errors.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_unknown(...)</code></td>
+<td style="text-align: left;">Converts <code>NA</code> values in factor columns into an explicit <code>"unknown"</code> category.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_string2factor(...)</code></td>
+<td style="text-align: left;">Converts character string columns into R factors.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_integer(...)</code></td>
+<td style="text-align: left;">Converts categories into integer encodings.</td>
+</tr>
+</tbody>
+</table>
+<p><em>C. Transformations &amp; Scaling</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>step_normalize(...)</code></td>
+<td style="text-align: left;">Centers and scales numeric data to have a mean of <code>0</code> and standard deviation of <code>1</code> (z-score).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_center(...)</code></td>
+<td style="text-align: left;">Subtracts the training mean from numeric variables.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_scale(...)</code></td>
+<td style="text-align: left;">Divides numeric variables by their training standard deviation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_range(...)</code></td>
+<td style="text-align: left;">Scales numeric variables into a fixed min-max range (default <code>0</code> to <code>1</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_log(...)</code></td>
+<td style="text-align: left;">Applies logarithmic transformations (<code>base = exp(1)</code> by default) to fix skewness.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_sqrt(...)</code> / <code>step_inv(...)</code></td>
+<td style="text-align: left;">Applies square-root or inverse (<code>1/x</code>) transformations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_BoxCox(...)</code> / <code>step_YeoJohnson(...)</code></td>
+<td style="text-align: left;">Estimates power transformations to make skewed data more normal-like.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_discretize(...)</code> / <code>step_cut(...)</code></td>
+<td style="text-align: left;">Bins continuous numeric variables into discrete intervals or custom break points.</td>
+</tr>
+</tbody>
+</table>
+<p><em>D. Feature Engineering &amp; Extraction</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>step_mutate(...)</code></td>
+<td style="text-align: left;">Creates new columns or modifies existing ones using standard <code>dplyr::mutate()</code> expressions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_interact(~ terms)</code></td>
+<td style="text-align: left;">Creates interaction terms between specified predictors (e.g., <code>~ var1:var2</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_poly(...)</code></td>
+<td style="text-align: left;">Generates orthogonal polynomial features for non-linear relationships.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_ns(...)</code> / <code>step_bs(...)</code></td>
+<td style="text-align: left;">Generates natural cubic splines (<code>ns</code>) or B-splines (<code>bs</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_ratio(...)</code></td>
+<td style="text-align: left;">Creates ratio columns between pairs of numeric variables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_date(...)</code> / <code>step_time(...)</code></td>
+<td style="text-align: left;">Extracts features like day of week, month, year, or hour from date/time columns.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_holiday(...)</code></td>
+<td style="text-align: left;">Adds binary indicators for specific public holidays from date columns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_pca(...)</code> / <code>step_ica(...)</code></td>
+<td style="text-align: left;">Extracts Principal Components (<code>PCA</code>) or Independent Components (<code>ICA</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><em>E. Filtering &amp; Row Operations</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>step_zv(...)</code></td>
+<td style="text-align: left;">Removes columns with zero variance (constant values across all rows).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_nzv(...)</code></td>
+<td style="text-align: left;">Removes columns with near-zero variance (highly sparse or imbalanced values).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_corr(...)</code></td>
+<td style="text-align: left;">Removes numeric predictors with high pairwise correlation above a threshold.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_lincomb(...)</code></td>
+<td style="text-align: left;">Removes variables that are exact linear combinations of other columns.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_rm(...)</code> / <code>step_select(...)</code></td>
+<td style="text-align: left;">Explicitly drops (<code>step_rm</code>) or keeps (<code>step_select</code>) specified columns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>step_filter(...)</code> / <code>step_slice(...)</code></td>
+<td style="text-align: left;">Subsets rows using <code>dplyr::filter()</code> or <code>dplyr::slice()</code> logic.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>step_sample(...)</code> / <code>step_shuffle(...)</code></td>
+<td style="text-align: left;">Randomly samples or shuffles rows.</td>
+</tr>
+</tbody>
+</table>
+<p>We connect all these sub-commands using pipe operator <code>|&gt;</code> sign (made from <code>|</code> and <code>&gt;</code>). Alternatively, you can use pipe operator <code>%&gt;%</code> also.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Preprocessing Recipe (Standardize predictors for SVM &amp; kNN)</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>bean_recipe <span class="ot">&lt;-</span> <span class="fu">recipe</span>(Class <span class="sc">~</span> ., <span class="at">data =</span> bean_train) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We build six different models - Naive Bayes, kNN, Decision Tree, Support Vector Machine, Random Forest and XGBoost. Each model captures the relationship between decision variable and predictors in different way. Each model gives prediction in different way and the predictions may differ with other models. Each model improves the prediction errors through five fold cross-validation.</p>
+<p>Once each model produces the predictions, we build a final model that uses the predictions of each model to build final predictions. There are various methods like average of the predictions, voting based predicitons, etc.</p>
+<p>Let’s start with building each model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="do">### 1. Naive Bayes</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>nb_spec <span class="ot">&lt;-</span> <span class="fu">naive_Bayes</span>() <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"naivebayes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. k-Nearest Neighbors (kNN)</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>knn_spec <span class="ot">&lt;-</span> <span class="fu">nearest_neighbor</span>(<span class="at">neighbors =</span> <span class="dv">7</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"kknn"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Decision Tree</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>dt_spec <span class="ot">&lt;-</span> <span class="fu">decision_tree</span>(<span class="at">cost_complexity =</span> <span class="fl">0.001</span>, <span class="at">tree_depth =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"rpart"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Support Vector Machine (RBF Kernel)</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>svm_spec <span class="ot">&lt;-</span> <span class="fu">svm_rbf</span>(<span class="at">cost =</span> <span class="dv">2</span>, <span class="at">rbf_sigma =</span> <span class="fl">0.05</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"kernlab"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Random Forest (Bagging Ensemble)</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>rf_spec <span class="ot">&lt;-</span> <span class="fu">rand_forest</span>(<span class="at">trees =</span> <span class="dv">300</span>, <span class="at">mtry =</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"ranger"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. XGBoost (Gradient Boosting Ensemble)</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>xgb_spec <span class="ot">&lt;-</span> <span class="fu">boost_tree</span>(<span class="at">trees =</span> <span class="dv">300</span>, <span class="at">tree_depth =</span> <span class="dv">6</span>, <span class="at">learn_rate =</span> <span class="fl">0.05</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">"xgboost"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">"classification"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>After setting up the recipes of each model, we set the workflow for 5 fold cross validation. First, we bundle all models together:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Bundle all 6 models into a single workflow_set</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>bean_workflows <span class="ot">&lt;-</span> <span class="fu">workflow_set</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">preproc =</span> <span class="fu">list</span>(<span class="at">norm =</span> bean_recipe),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">models =</span> <span class="fu">list</span>(</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Naive_Bayes   =</span> nb_spec,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">KNN           =</span> knn_spec,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Decision_Tree =</span> dt_spec,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">SVM_RBF       =</span> svm_spec,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Random_Forest =</span> rf_spec,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">XGBoost       =</span> xgb_spec</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Now, we save the predictions of each model correspnding to each model workflow:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tune)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure control settings to save out-of-fold predictions for Ensemble Stacking</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>stack_ctrl <span class="ot">&lt;-</span> <span class="fu">control_resamples</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">save_pred =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">save_workflow =</span> <span class="cn">TRUE</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>stack_ctrl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Grid/resamples control object</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `verbose`: FALSE</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `allow_par`: TRUE</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `extract`: NULL</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `save_pred`: TRUE</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `pkgs`: NULL</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `save_workflow`: TRUE</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `event_level`: "first"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `parallel_over`: NULL</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `backend_options`: NULL</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>  `workflow_size`: 100</code></pre>
+</div>
+</div>
+<p>Now, we check the result of each cross validation and training process. Each model is evaluated on accuracy, AUC and ROC curve:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(workflowsets)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit all 6 models across all 5 CV folds (30 total fits)</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>cv_results <span class="ot">&lt;-</span> bean_workflows <span class="sc">|&gt;</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">workflow_map</span>(</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fn =</span> <span class="st">"fit_resamples"</span>,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">resamples =</span> bean_folds,</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">metrics =</span> <span class="fu">metric_set</span>(accuracy, roc_auc),</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">control =</span> stack_ctrl</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cv_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A workflow set/tibble: 6 × 4
+  wflow_id           info             option    result   
+  &lt;chr&gt;              &lt;list&gt;           &lt;list&gt;    &lt;list&gt;   
+1 norm_Naive_Bayes   &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;
+2 norm_KNN           &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;
+3 norm_Decision_Tree &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;
+4 norm_SVM_RBF       &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;
+5 norm_Random_Forest &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;
+6 norm_XGBoost       &lt;tibble [1 × 4]&gt; &lt;opts[3]&gt; &lt;rsmp[+]&gt;</code></pre>
+</div>
+</div>
+<p><em>Evaluating the models and predictive performance</em></p>
+<p>When we run cross validation, many a times, some model may not perform at all. While going to next step we must remove these non performing models so that the process is not stuck. In this section, we are removing the non performing models (if any) automatically and than, creating visualisation of accuracy for each model using <code>ggplot</code> package:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>safe_has_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">collect_metrics</span>(x), <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NULL</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">is.null</span>(out) <span class="sc">&amp;&amp;</span> <span class="fu">nrow</span>(out) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>cv_ok <span class="ot">&lt;-</span> cv_results <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">map_lgl</span>(result, safe_has_metrics))</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>bad_ids <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(cv_results<span class="sc">$</span>wflow_id, cv_ok<span class="sc">$</span>wflow_id)</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(bad_ids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>character(0)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show WHY each dropped workflow failed</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (id <span class="cf">in</span> bad_ids) {</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">====="</span>, id, <span class="st">"=====</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">extract_workflow_set_result</span>(cv_results, <span class="at">id =</span> id)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">inherits</span>(res, <span class="st">"tune_results"</span>)) {</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">unique</span>(<span class="fu">collect_notes</span>(res)<span class="sc">$</span>note))</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(res)</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="fu">rank_results</span>(cv_ok, <span class="at">rank_metric =</span> <span class="st">"accuracy"</span>, <span class="at">select_best =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(wflow_id, .metric, mean, std_err)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 12 × 4
+   wflow_id           .metric   mean  std_err
+   &lt;chr&gt;              &lt;chr&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+ 1 norm_SVM_RBF       accuracy 0.931 0.00394 
+ 2 norm_SVM_RBF       roc_auc  0.947 0.00258 
+ 3 norm_XGBoost       accuracy 0.928 0.00428 
+ 4 norm_XGBoost       roc_auc  0.996 0.000451
+ 5 norm_Random_Forest accuracy 0.925 0.00486 
+ 6 norm_Random_Forest roc_auc  0.995 0.000651
+ 7 norm_KNN           accuracy 0.922 0.00227 
+ 8 norm_KNN           roc_auc  0.988 0.00105 
+ 9 norm_Decision_Tree accuracy 0.909 0.00406 
+10 norm_Decision_Tree roc_auc  0.986 0.00138 
+11 norm_Naive_Bayes   accuracy 0.899 0.00503 
+12 norm_Naive_Bayes   roc_auc  0.992 0.000773</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(cv_ok, <span class="at">metric =</span> <span class="st">"accuracy"</span>) <span class="sc">+</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"5-Fold Cross-Validation Performance on Dry Bean Grading"</span>,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing the classifiers that fit successfully across 16 shape traits"</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-2_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In the chart, we can see the accuracy of each model. The model <code>naivebayes</code> has the lowest mean accuracy and the model <code>svm_rbf</code> has the highest accuracy. Now, we build an ensemble model and see if accuracy improves.</p>
+<p><em>Creating combined prediction with final model</em></p>
+<p>We select three models - SVM, Random Forest and XGBoost to build stacking ensemble model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Install any missing engine packages</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"kernlab"</span>, <span class="st">"ranger"</span>, <span class="st">"xgboost"</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>need <span class="ot">&lt;-</span> pkgs[<span class="sc">!</span><span class="fu">sapply</span>(pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)]</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(need) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">install.packages</span>(need)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">sapply</span>(pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>))   <span class="co"># all should be TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>kernlab  ranger xgboost 
+   TRUE    TRUE    TRUE </code></pre>
+</div>
+</div>
+<p>We again do a sanity check if any model is not performing, we shall remove them or else move forward with final model building (Ensemble model):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Refit only the workflows that failed (no cache, fresh run)</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>bad_ids <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(cv_results<span class="sc">$</span>wflow_id, cv_ok<span class="sc">$</span>wflow_id)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>retry <span class="ot">&lt;-</span> bean_workflows <span class="sc">|&gt;</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(wflow_id <span class="sc">%in%</span> bad_ids) <span class="sc">|&gt;</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">workflow_map</span>(</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fn =</span> <span class="st">"fit_resamples"</span>,</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">resamples =</span> bean_folds,</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">metrics =</span> <span class="fu">metric_set</span>(accuracy, roc_auc),</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">control =</span> stack_ctrl,</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. If any still fail, show the real reason</span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (id <span class="cf">in</span> retry<span class="sc">$</span>wflow_id) {</span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">extract_workflow_set_result</span>(retry, <span class="at">id =</span> id)</span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">inherits</span>(res, <span class="st">"tune_results"</span>)) {</span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">collect_notes</span>(res)<span class="sc">$</span>note)</span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(n) <span class="sc">&gt;</span> <span class="dv">0</span>) { <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=="</span>, id, <span class="st">"==</span><span class="sc">\n</span><span class="st">"</span>); <span class="fu">print</span>(n) }</span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> { <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=="</span>, id, <span class="st">"==</span><span class="sc">\n</span><span class="st">"</span>); <span class="fu">print</span>(res) }</span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Combine the working originals with the retried ones</span></span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a>cv_all <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(cv_ok, retry <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">map_lgl</span>(result, safe_has_metrics)))</span>
+<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cv_all<span class="sc">$</span>wflow_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "norm_Naive_Bayes"   "norm_KNN"           "norm_Decision_Tree"
+[4] "norm_SVM_RBF"       "norm_Random_Forest" "norm_XGBoost"      </code></pre>
+</div>
+</div>
+<p>Now, we filter model Ids which are performing from the bundle we made intially with 6 models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stacks)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Build the stack</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>stack_ids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"norm_SVM_RBF"</span>, <span class="st">"norm_Random_Forest"</span>, <span class="st">"norm_XGBoost"</span>)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>use_ids   <span class="ot">&lt;-</span> <span class="fu">intersect</span>(stack_ids, cv_all<span class="sc">$</span>wflow_id)</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Stacking:"</span>, use_ids, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Stacking: norm_SVM_RBF norm_Random_Forest norm_XGBoost </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(use_ids) <span class="sc">&gt;=</span> <span class="dv">2</span>)</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>bean_stack <span class="ot">&lt;-</span> <span class="fu">stacks</span>()</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (id <span class="cf">in</span> use_ids) {</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>  bean_stack <span class="ot">&lt;-</span> <span class="fu">add_candidates</span>(bean_stack,</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>                               <span class="fu">extract_workflow_set_result</span>(cv_all, <span class="at">id =</span> id),</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>                               <span class="at">name =</span> id)</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Now, we create final predictions with final model (Ensemble model):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>bean_stack <span class="ot">&lt;-</span> bean_stack <span class="sc">|&gt;</span> <span class="fu">blend_predictions</span>() <span class="sc">|&gt;</span> <span class="fu">fit_members</span>()</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(bean_stack, <span class="at">type =</span> <span class="st">"weights"</span>) <span class="sc">+</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Stacked Ensemble Meta-Learner Weights"</span>) <span class="sc">+</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-2_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From the visual, we can see that each variety has different mix of models predicting. The species <em>Barbunya</em> is predicted only using random forest while other species are predicted using multiple models with variable complexity.</p>
+<p><strong>What the plot shows:</strong> the weight the meta-learner gives each base-model member, shown separately for each of the 7 bean classes. Longer bars mean that member’s predicted probability counts for more in deciding that class.</p>
+<ul>
+<li><p><strong>Colours:</strong> blue is SVM (<code>svm_rbf</code>), green is random forest (<code>rand_forest</code>), and red is XGBoost (<code>boost_tree</code>).</p></li>
+<li><p><strong>SVM dominates:</strong> the largest weights, roughly 10 to 15, are on SVM members. This is clearest in BOMBAY, DERMASON and SIRA, so the RBF-kernel SVM separates these classes best.</p></li>
+<li><p><strong>Tree models play a supporting role:</strong> random forest and XGBoost get smaller weights, mostly in classes that overlap more.</p></li>
+<li><p><strong>Mixed classes:</strong> CALI and HOROZ draw on all three model types, and SEKER leans on SVM and random forest.</p></li>
+<li><p><strong>BARBUNYA:</strong> it shows almost no weight, with only a tiny random forest bar. The panel is cut off at the left edge, so some bars may be hidden. Check this before concluding that little was needed for this class.</p></li>
+<li><p><strong>Sparsity:</strong> many members have no weight at all. This comes from the penalty in <code>blend_predictions()</code>, which keeps a few useful members and drops redundant ones.</p></li>
+<li><p><strong>Overall:</strong> the stack is built mainly on the SVM, with random forest and XGBoost added where the SVM alone struggles.</p></li>
+</ul>
+<p><em>Evaluating the Final Model</em></p>
+<p>Now, let’s check the prediction accuracy of the ensemble model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Test-set accuracy: stack vs members</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>bean_test <span class="sc">|&gt;</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Class) <span class="sc">|&gt;</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(<span class="fu">predict</span>(bean_stack, bean_test, <span class="at">type =</span> <span class="st">"class"</span>, <span class="at">members =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">".pred_class"</span>), <span class="at">names_to =</span> <span class="st">"model"</span>, <span class="at">values_to =</span> <span class="st">"pred"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred =</span> <span class="fu">factor</span>(pred, <span class="at">levels =</span> <span class="fu">levels</span>(Class))) <span class="sc">|&gt;</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(model) <span class="sc">|&gt;</span></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">accuracy</span>(<span class="at">truth =</span> Class, <span class="at">estimate =</span> pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  model                                         .metric  .estimator .estimate
+  &lt;chr&gt;                                         &lt;chr&gt;    &lt;chr&gt;          &lt;dbl&gt;
+1 .pred_class                                   accuracy multiclass     0.925
+2 .pred_class_norm_Random_Forestpre0_mod0_post0 accuracy multiclass     0.923
+3 .pred_class_norm_SVM_RBFpre0_mod0_post0       accuracy multiclass     0.683
+4 .pred_class_norm_XGBoostpre0_mod0_post0       accuracy multiclass     0.924</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict on the unseen 20% hold-out test set</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>ensemble_preds <span class="ot">&lt;-</span> <span class="fu">predict</span>(bean_stack, <span class="at">new_data =</span> bean_test) <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(bean_test <span class="sc">|&gt;</span> <span class="fu">select</span>(Class))</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Final Hold-Out Test Accuracy &amp; Confusion Matrix</span></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a><span class="fu">accuracy</span>(ensemble_preds, <span class="at">truth =</span> Class, <span class="at">estimate =</span> .pred_class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  .metric  .estimator .estimate
+  &lt;chr&gt;    &lt;chr&gt;          &lt;dbl&gt;
+1 accuracy multiclass     0.925</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">conf_mat</span>(ensemble_preds, <span class="at">truth =</span> Class, <span class="at">estimate =</span> .pred_class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Truth
+Prediction BARBUNYA BOMBAY CALI DERMASON HOROZ SEKER SIRA
+  BARBUNYA      235      0    8        0     2     6    3
+  BOMBAY          0     95    0        0     0     0    0
+  CALI           11      0  315        0     7     0    4
+  DERMASON        0      0    0      663     0     7   49
+  HOROZ           0      0    9        0   377     0    7
+  SEKER           2      0    0        9     0   385    9
+  SIRA            4      0    0       47     8    11  451</code></pre>
+</div>
+</div>
+<p>We achieve 92.3% accuracy with ensemble model (the final model). In the confusion matrix, we can see the observations which are mis-classified by the final model.</p>
+<p>After final model, we can either go back to the top of the process to re-run the entire workflow with some tweaks and see if model improves or not.</p>
+<p>After choosing the final model, we can deploy the model using a shiny application and hosting server. Now, when you feed new data to the shiny app, it takes the output and sends to the machine learning model (the final model), process it and sends the outout to the interface.</p>
+<p><img src="shiny.jpg" class="img-fluid"></p>
+<p>Here is an Shiny App - <a href="https://aks10000.shinyapps.io/EquityResearchApp/">Equity Research App</a> You can checckout to see how deployment of model works. Open the app, click on forecast to se how model produces the next 180 days forecast. Change the script from the sidebar menu and again see the app popping up with new set of forecast for the new script chosen.</p>
+<p>Another Shiny app- <img src="https://amitasharma.shinyapps.io/BikeSharing/" class="img-fluid" alt="Prediction App"></p>
+<p>Check out the prediction tab on the sidebar of app to see how model hosting works.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./block-II-unit-2-part-1.html" class="pagination-link" aria-label="Block II Unit 2 Part 1">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 1</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./block-II-unit-3.html" class="pagination-link" aria-label="Block II Unit 3">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Block II Unit 3</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
