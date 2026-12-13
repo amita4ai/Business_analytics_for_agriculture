@@ -1,5 +1,215 @@
----
-title: "block-II-unit-2-part-4"
-format: html
----
+# Block II Unit 2 Part 4
+
+:::{.callout title = "Chapter Outline"}
+
+Forecasting models (AR, MA, ARMA and ARIMA)
+
+:::
+
+Forecasting models are useful to predict the values for a time series in future horizon. A time series is a data recorded on regular uniform period gaps.
+
+In this chapter we discuss these forecasting models:
+
+- Auto-Regressive (AR)
+- Moving Average (MV)
+- Auto-Regressive Moving Average (ARMA)
+- Auto-Regressive Integrated Moving Average (ARIMA)
+
+Let's understand time series and forecasting model with a case study.
+
+### The problem
+
+A water authority wants to forecast the annual level of Lake Huron to plan shoreline and navigation work. We use the built-in `LakeHuron` data (level in feet, 1875–1972). We fit models on 1875–1962 and test them on the last 10 years, 1963–1972.
+
+```{r data}
+x     <- LakeHuron
+
+train <- window(x, end = 1962)
+
+test  <- window(x, start = 1963)
+
+h     <- length(test)
+
+plot(x, ylab = "Level (feet)", main = "Lake Huron, 1875-1972")
+abline(v = 1962.5, lty = 2)
+
+```
+
+### Test of Stationarity
+
+A very important characteristic of a time series is stationarity. 
+
+![](ts.png)
+_Source: https://www.leoniemonigatti.com/blog/stationarity-in-time-series.html_
+
+A time series is called stationary when mean, variance and covariance is independent of time. In the above plots, the 2nd row plots shows that the time series which are independent of time with respect to mean, variance and covariance. 
+
+We can check stationarity of a time series using Unit Root Test or Phillips-Perron test has a null hypothesis of a unit root (non-stationarity). Let's check if our data is a stationary time series or not.
+
+
+```{r identify}
+
+PP.test(train)
+par(mfrow = c(1, 2))
+
+```
+
+The result of unit root test suggests that time series is stationary as the p > 0.05. 
+
+We can also use Auto-Correlation Function and Partial Auto_Correlation Function to derive the conclusion about stationarity of the time series.
+
+```{r}
+
+acf(train, main = "ACF")
+
+pacf(train, main = "PACF")
+
+par(mfrow = c(1, 1))
+
+```
+
+The p-value is about 0.046, so stationarity is supported, though only marginally.
+
+The ACF tails off and the PACF cuts off after about lag 2, which suggests AR(2).
+
+| Model | ACF | PACF |
+|:------|:----|:-----|
+| AR(p) | tails off | cuts off after lag p |
+| MA(q) | cuts off after lag q | tails off |
+| ARMA(p,q) | tails off | tails off |
+
+*Model 1: AR(2)*
+
+$$y_t - \mu = \phi_1 (y_{t-1}-\mu) + \phi_2 (y_{t-2}-\mu) + e_t$$
+
+Let's build AR model:
+
+```{r ar}
+
+ar_fit <- arima(train, order = c(2, 0, 0))
+ar_fit
+
+```
+
+In the `order = c(2,0,0)` , the first number i.e. 2 represents that order is 2 for Auto-Regressive (AR) model. 
+
+*Model 2: MA(2)*
+
+$$y_t = \mu + e_t + \theta_1 e_{t-1} + \theta_2 e_{t-2}$$
+
+The analysis of PACF also suggests order 2 for Moving Average model:
+
+```{r ma}
+ma_fit <- arima(train, order = c(0, 0, 2))
+ma_fit
+```
+
+Now, we create third model (ARMA) where we put AR and MA models together.
+
+*Model 3: ARMA(2,2)*
+
+$$y_t - \mu = \phi_1 (y_{t-1}-\mu) + e_t + \theta_1 e_{t-1}$$
+
+```{r arma}
+arma_fit <- arima(train, order = c(2, 0, 2))
+arma_fit
+```
+
+# Diagnostics and comparison
+
+Here, we evaluate all three models - AR, MA and ARMA using various measures like RMSE, MAE, AIC, etc. 
+
+Good residuals behave like white noise (Ljung-Box p-value above 0.05).
+
+```{r compare}
+models <- list("AR(2)" = ar_fit, "MA(2)" = ma_fit, "ARMA(2,2)" = arma_fit)
+
+score <- function(fit, actual, fitdf) {
+  e <- actual - predict(fit, n.ahead = length(actual))$pred
+  c(AIC  = AIC(fit),
+    RMSE = sqrt(mean(e^2)),
+    MAE  = mean(abs(e)),
+    LB_p = Box.test(residuals(fit), 10, "Ljung-Box", fitdf = fitdf)$p.value)
+}
+
+round(t(mapply(score, models, list(test), c(2, 2, 2))), 3)
+
+```
+
+
+ARMA(2,2) has the best in-sample fit, while AR(2) forecasts the test years slightly better. MA(2) fails the residual check. A naive forecast (repeat the 1962 value)
+has an RMSE of 1.42, so AR and ARMA add value and MA does not.
+
+Now, let us forecast: 
+
+```{r forecast}
+fc <- predict(arma_fit, n.ahead = h)
+
+plot(x, xlim = c(1930, 1972), ylab = "Level (feet)", main = "ARMA(1,1) forecast")
+lines(fc$pred, col = "blue", lwd = 2)
+lines(fc$pred + 1.96 * fc$se, col = "blue", lty = 2)
+lines(fc$pred - 1.96 * fc$se, col = "blue", lty = 2)
+```
+
+*Model 4: ARIMA*
+
+`LakeHuron` needs little or no differencing, so we use `WWWusage` (number of users connected to a server each minute, 100 observations) to show ARIMA.
+
+We train on the first 90 minutes and test on the last 10.
+
+```{r www}
+y <- WWWusage
+
+a <- window(y, end = 90)
+
+b <- window(y, start = 91)
+
+par(mfrow = c(1, 2))
+plot(a, main = "Original")
+plot(diff(a), main = "First difference")
+
+par(mfrow = c(1, 1))
+
+PP.test(a)
+
+PP.test(diff(a))
+
+```
+
+The original series is clearly non-stationary (p = 0.87). Differencing helps, but the p-value of 0.12 does not firmly reject a unit root. We take d = 1 and check
+the residuals carefully.
+
+```{r arima}
+orders <- list(c(1,1,0), c(3,1,0), c(1,1,1), c(2,1,2))
+
+res <- t(sapply(orders, function(o)
+  score(arima(a, order = o), b, fitdf = o[1] + o[3])))
+
+rownames(res) <- sapply(orders, function(o) paste0("ARIMA(", 
+                                                   paste(o,collapse = ","), ")"))
+round(res, 3)
+
+best <- arima(a, order = c(3, 1, 0))
+fc2  <- predict(best, n.ahead = 10)
+plot(y, ylab = "Users", main = "ARIMA(3,1,0) forecast")
+lines(fc2$pred, col = "red", lwd = 2)
+lines(fc2$pred + 1.96 * fc2$se, col = "red", lty = 2)
+lines(fc2$pred - 1.96 * fc2$se, col = "red", lty = 2)
+
+```
+
+ARIMA(3,1,0) has the lowest AIC (462.5) and the lowest test RMSE (17.4), and its residuals pass the Ljung-Box test (p = 0.95). A naive forecast gives an RMSE of 34.4.
+
+
+- For Lake Huron, AR(2) or ARMA(1,1) is a sound choice.
+- For server usage, ARIMA(3,1,0) performs best among the orders tried.
+- These results rest on one 10-step test window each. Rolling-origin validation would give a firmer comparison.
+
+:::{.callout topic="Assignment"}
+
+1. Fit AR(1) to `LakeHuron` and compare it with AR(2).
+2. Fit ARIMA(2,1,0) to `LakeHuron`. Does differencing improve the forecast?
+3. Try d = 2 for `WWWusage` and comment on the results.
+
+:::
 
