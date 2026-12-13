@@ -1,10 +1,333 @@
-# block II Unit 2 Part 3
+# Block II Unit 2 Part 3
 
-:::{.callout title="Chapter Outline"}
-
+::: {.callout title="Chapter Outline"}
 Unsupervised machine learning—basic framework, concept of clustering, k-means, c-means, hierarchical clustering, hidden Markov models
-
 :::
 
 ## Unsupervised machine learning—basic framework, concept of clustering, k-means, c-means, hierarchical clustering
 
+Unsupervised machine learning is collection of machine learning technique that are used to segment the data based on crtieria. Let's understand it by simple example. A hospital receives number of patients every day.
+
+Some patients come for OPD consultation, some come for a day care treatment, some come for minor operations and some may come for major operations. 
+
+How a doctor decides which customer comes for which type of hospital services? By asking the questions to the patients, reading diagnostic (reports if any), patient's history and previous admissions in the hospital. After doing all this, doctor categorizes the patient based on his own experience. 
+
+This is a simple example of unsupervised machine learning. Similarly, a retails store can categorize its customers in various categories based on purchasing habits, purchasing frequency, mode of purchasing (online, offline or quick delivery), etc. 
+
+A bank can decide to offer new products to the selected customers from its all customer database. Bank can choose a set of criteria to segment its database and segment them into these categories - Very High Propensity to Buy, High Propensity to Buy, Moderate Propensity to Buy, Low Propensity to Buy and Very Low Propensity to Buy. Now, tell which set of customers should be contacted first to get early success for the new products. 
+
+There are various techniques which can be used for unsupervised machine learning. These techniques are primarily divided into three categories:
+
+- 1. Clustering
+- 2. Association Rules
+- 3. Dimentionality Reduction
+
+```{r setup, include=FALSE}
+#| echo: false
+
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(knitr)
+library(kableExtra)
+
+show_table <- function(df, main, dark, light) {
+  df[3:4] <- lapply(df[3:4], function(x) gsub("\n", "<br>", x, fixed = TRUE))
+  kbl(df, escape = FALSE,
+      col.names = c("Algorithm", "Description & Application", "Advantages", "Disadvantages")) |>
+    kable_styling(bootstrap_options = c("bordered", "condensed"), full_width = TRUE, font_size = 13) |>
+    column_spec(1, width = "14%", bold = TRUE, background = dark) |>
+    column_spec(2, width = "32%", background = light) |>
+    column_spec(3:4, width = "27%", background = light) |>
+    row_spec(0, bold = TRUE, color = "white", background = main)
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-unsuper
+#| tbl-cap: "Unsupervised Categories and Techniques"
+
+show_table(data.frame(
+  Algorithm = c("K-Means", "DBSCAN", "HDBSCAN", "Agglomerative Hierarchical Clustering", "OPTICS", "Gaussian Mixture Models"),
+  Description = c(
+    "Most common clustering approach which assumes that the closer data points are to each other, the more similar they are. It determines K clusters based on Euclidean distances.",
+    "Density-Based Spatial Clustering of Applications with Noise can handle non-linear cluster structures, purely based on density. It can differentiate and separate regions with varying degrees of density, thereby creating clusters.",
+    "Family of the density-based algorithms and has roughly two steps: finding the core distance of each point, and expands clusters from them. It extends DBSCAN by converting it into a hierarchical clustering algorithm.",
+    "Uses hierarchical clustering to determine the distance between samples based on the metric, and pairs are merged into clusters using the linkage type.",
+    "Family of the density-based algorithms where it finds core sample of high density and expands clusters from them. It operates with a core distance (ε) and reachability distance.",
+    "Gaussian Mixture Models (GMM) leverages probabilistic models to detect clusters using a mixture of normal (gaussian) distributions."
+  ),
+  Advantages = c(
+    "1. Scales to large datasets\n2. Interpretable & explainable results\n3. Can generate tight clusters",
+    "1. No assumption on the expected number of clusters\n2. Can handle noisy data and outliers\n3. No assumptions on the shapes and sizes of the clusters\n4. Can identify clusters with different densities",
+    "1. No assumption on the expected number of clusters\n2. Can handle noisy data and outliers\n3. No assumptions on the shapes and sizes of the clusters\n4. Can identify clusters with different densities",
+    "1. There is no need to specify the number of clusters\n2. With the right linkage, it can be used for the detection of outliers\n3. Interpretable results using dendrograms",
+    "1. No assumption on the expected number of clusters\n2. Can handle noisy data and outliers\n3. No assumptions on the shapes and sizes of the clusters\n4. Can identify clusters with different densities\n5. Not required to define a fixed radius as in DBSCAN",
+    "1. Provides uncertainty measures for each observation\n2. Can identify overlapping clusters"
+  ),
+  Disadvantages = c(
+    "1. Requires defining the expected number of clusters in advance\n2. Not suitable to identify clusters with non-convex shapes",
+    "1. Requires optimization of two parameters\n2. Can struggle in case of very high dimensional data",
+    "1. Mapping of unseen objects in HDBSCAN is not straightforward\n2. Can be computationally expensive",
+    "1. Specifying metric and linkage types requires good understanding of the statistical properties of the data\n2. Not straightforward to optimize\n3. Can be computationally expensive for large datasets",
+    "1. It only produces a cluster ordering\n2. Does not work well in case of very high dimensional data\n3. Slower than DBSCAN",
+    "1. Requires defining the expected number of clusters or mixture components in advance\n2. The covariance type needs to be defined for the mixture of components"
+  )
+), "#00bfff", "#c4f4fd", "#e8fbff")
+```
+
+```{r}
+#| echo: false
+
+
+show_table(data.frame(
+  Algorithm = c("Apriori algorithm", "FP-growth algorithm", "FP-Max Algorithm", "Eclat", "Hypergeometric Networks"),
+  Description = c(
+    "The Apriori algorithm uses the join and prune step iteratively to identify the most frequent itemset in the given dataset. Prior knowledge (apriori) of frequent itemset properties is used in the process.",
+    "Frequent Pattern growth (FP-growth) is an improvement on the Apriori algorithm for finding frequent itemsets. It generates a conditional FP-Tree for every item in the data.",
+    "A variant of Frequent pattern growth that is focused on finding maximal itemsets.",
+    "Equivalence Class Clustering and Bottom-Up Lattice Traversal (Eclat) applies a Depth-First Search of a graph procedure. This is a more efficient and scalable version of the Apriori algorithm.",
+    "HNet learns the Association from datasets with mixed data types (discrete and continuous variables) and with unknown functions. Associations are statistically tested using the hypergeometric distribution for finding frequent itemset."
+  ),
+  Advantages = c(
+    "1. Explainable & interpretable results\n2. Exhaustive approach based on the confidence and support",
+    "1. Explainable & interpretable results\n2. Smaller memory footprint than the Apriori algorithm",
+    "1. Explainable & interpretable results\n2. Smaller memory footprint than the Apriori and FP-growth algorithms",
+    "1. Explainable & interpretable results\n2. Computationally faster compared to the Apriori algorithm",
+    "1. Explainable & interpretable results\n2. More robust against spurious associations as it uses statistical inferences\n3. Can associate discrete (itemsets) in combination with continuous measurements\n4. Can handle missing values"
+  ),
+  Disadvantages = c(
+    "1. Requires repeated scans of the dataset\n2. Can generate a very large number of candidate itemsets\n3. Computationally expensive for large datasets or low support thresholds",
+    "1. More complex algorithm to build than Apriori\n2. Can result in many (incremental) overlapping/trivial itemsets",
+    "1. More complex algorithm to build than Apriori",
+    "1. Can provide only a subset of results in contrast to the Apriori algorithm and its variants",
+    "1. Computationally intensive for very large datasets"
+  )
+), "#00c853", "#b9fbd0", "#e6fff0")
+```
+
+```{r}
+#| echo: false
+
+show_table(data.frame(
+  Algorithm = c("PCA", "t-SNE", "UMAP", "ICA", "PaCMAP"),
+  Description = c(
+    "Principal Component Analysis (PCA) is a feature extraction approach that uses a linear function to reduce dimensionality in datasets by minimizing information loss.",
+    "t-distributed Stochastic Neighbor Embedding is a non-linear dimensionality reduction method that converts similarities between data points to joint probabilities using the Student t-distribution in the low-dimensional space.",
+    "Uniform Manifold Approximation and Projection (UMAP) constructs a high-dimensional graph representation of the data then optimizes a low-dimensional graph to be as structurally similar as possible.",
+    "Independent Component Analysis (ICA) is a linear dimensionality reduction method that aims to separate a multivariate signal into additive subcomponents under the assumption that independent components are non-gaussian. Where PCA “compresses” the data, ICA “separates” the information.",
+    "Pairwise Controlled Manifold Approximation (PaCMAP) is a dimensionality reduction method that optimizes low-dimensional embeddings using three kinds of point pairs: neighbor pairs, mid-near pair, and further pairs."
+  ),
+  Advantages = c(
+    "1. Explainable & interpretable results\n2. New unseen datapoints can be mapped into the existing PCA space\n3. Can be used as a dimensionality reduction technique as a preliminary step to other machine learning tasks\n4. Helps reduce overfitting\n5. Helps remove correlated features",
+    "1. Helps preserve the relationships seen in high dimensionality\n2. Easy to visualize the structure of high dimensional data in 2 or 3 dimensions\n3. Very effective for visualizing clusters or groups of data points and their relative proximities",
+    "1. It can be used as a general-purpose dimension reduction technique as a preliminary step to other machine learning tasks\n2. Can be very effective for visualizing clusters or groups of data points and their relative proximities\n3. Able to handle high dimensional sparse datasets",
+    "1. Can separate multivariate signals into its subcomponents\n2. Clear aim of the method: only applicable if there are multiple independent generators of information to uncover\n3. Can extract hidden factors in the data by transforming a set of variables to a new set that is maximally independent",
+    "1. It can preserve both local and global structure of the data in original space\n2. Performance is relatively robust within reasonable parameter choices"
+  ),
+  Disadvantages = c(
+    "1. Sensitive to outliers\n2. Requires data standardization",
+    "1. The cost function is not convex, different initializations can get different results\n2. Computationally intensive for large datasets\n3. Default parameters do not always achieve the best results",
+    "1. Default parameters do not always achieve the best results",
+    "1. Without any prior knowledge, determination of the number of independent components or sources can be difficult\n2. PCA is often required as a pre-processing step",
+    "1. Parameters have been tuned on smaller datasets and it is yet unknown how it behaves and extends to very high-dimensional datasets"
+  )
+), "#ff9800", "#ffe0b2", "#fff3e0")
+```
+
+We discuss one technique from each category: k-Means and Hierachical from Clustering, Apriori Algorithm from Association Rule and Independent Component Analysis from Dimensionality Reduction. 
+
+### k-Means Clustering
+
+k-means clustering is an unsupervised machine learning algorithm that groups unlabeled data into a pre-defined number (K) of distinct clusters based on how similar their features are.
+
+
+How It Works in 4 Steps:
+
+- 1. Pick K: Choose the number of clusters you want to find (e.g., K = 3).
+- 2. Place Centroids: The algorithm randomly drops K center points (centroids) into your data.
+- 3. Assign Points: Every data point is assigned to its closest centroid based on straight-line (Euclidean) distance.
+- 4. Update & Repeat: Each centroid moves to the average center of its assigned points. Steps 3 and 4 repeat until the clusters stop changing.
+
+_(Note: Because K-means relies on distance, you should almost always scale your numeric variables first so features with larger numbers don't dominate the clustering.)_
+
+Let's see how k-means cluster can identify the three species of `Iris` flower. We have already practiced with this dataset. In the dataset, sepal length, sepal width, petal length and petal width are given for three species - `Satosa, Virginica and Versicolor`. 
+
+```{r}
+
+str(iris)
+
+```
+
+There are `r nrow(iris)` observations and 50 observations for each species of `Iris` flower. Let's see if unsupervised machine learning can categorize them. We will not show Species column to the `k-mean` algorithm and will try to cluster the observations into three clusters. We will label each observation with `predicted_species` and will compare with actual Species of the observation. To run `k-means clustering`, we remove species column and the dataset should contain only numeric variables and these variables are scaled.
+
+```{r}
+
+# 1. Prepare the data (keep only numeric columns and scale them)
+iris_scaled <- scale(iris[, 1:4])
+
+head(iris_scaled)
+
+```
+
+We need to take a decision on how many optimal number of clusters should we build k-means model? For this we iterate from 1 to 10 centers and draw silhouette and elbow chart to decide the number of clusters:
+
+```{r}
+
+library(ggplot2)
+library(cluster) # Required for silhouette()
+
+# Test K from 1 to 10
+set.seed(123)
+k_values <- 1:10
+wss <- numeric(length(k_values))
+sil_width <- numeric(length(k_values))
+
+for (k in k_values) {
+  km <- kmeans(iris_scaled, centers = k, nstart = 25)
+  wss[k] <- km$tot.withinss
+  
+  # Silhouette score requires at least 2 clusters
+  if (k > 1) {
+    ss <- silhouette(km$cluster, dist(iris_scaled))
+    sil_width[k] <- mean(ss[, 3])
+  } else {
+    sil_width[k] <- NA
+  }
+}
+
+metrics_df <- data.frame(K = k_values, WSS = wss, Silhouette = sil_width)
+
+# Plot 1: Elbow Method
+ggplot(metrics_df, aes(x = K, y = WSS)) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(color = "steelblue", size = 3) +
+  scale_x_continuous(breaks = 1:10) +
+  labs(title = "Elbow Method for Optimal K",
+       x = "Number of Clusters (K)",
+       y = "Total Within-Cluster Sum of Squares") +
+  theme_minimal()
+
+```
+
+In the elbow chart, we see the sudden change of angle at no. of clusters 2 and 3. We can choose 3 clusters intituitively. 
+
+```{r}
+# Plot 2: Silhouette Method
+ggplot(na.omit(metrics_df), aes(x = K, y = Silhouette)) +
+  geom_line(color = "darkgreen", linewidth = 1) +
+  geom_point(color = "darkgreen", size = 3) +
+  scale_x_continuous(breaks = 2:10) +
+  labs(title = "Silhouette Method for Optimal K",
+       x = "Number of Clusters (K)",
+       y = "Average Silhouette Width") +
+  theme_minimal()
+
+```
+
+The silhouette plot suggests no. of clusters 5 and 6 as the line changes angle sharply here. By deciding number cluster, we want to partition data into three groups i.e. clusters.
+
+It is not necessary that we take decision based only on these two charts. We can completely ignore these charts and can take our own number of clusters. Now, we build unsupervised machine learning model using `k-means` algorithm for three clusters:
+
+```{r}
+
+# 2. Run K-means clustering
+set.seed(123) # Ensures reproducible results
+km_res <- kmeans(iris_scaled, centers = 3, nstart = 25)
+
+# 3. Inspect the results
+print(km_res$size)    # Number of flowers in each cluster
+
+```
+
+In original data, we know that there are 50 observations for each species of `Iris` formula. `k-means` model also separates the observations in three groups having 50, 53 and 47 observations which is very near to real number of observations for each species.
+
+Let's check observation by observation:
+
+```{r}
+
+# 4. Compare clusters against actual species
+table(Cluster = km_res$cluster, Species = iris$Species)
+
+```
+
+`k-means` algorithm classified `setosa` species 100% correctly, while it has miss-classification cases for `versicolor` and `virginica species`. 
+
+Let's also observe through the visualization:
+
+```{r}
+# 5. Simple base R visualization
+plot(iris[, c("Petal.Length", "Petal.Width")], 
+     col = km_res$cluster, 
+     pch = 19, 
+     main = "K-Means Clustering on Iris Data")
+points(aggregate(iris[, c("Petal.Length", "Petal.Width")], 
+                 by = list(km_res$cluster), mean)[, 2:3], 
+       col = 1:3, pch = 8, cex = 2, lwd = 2)
+
+```
+
+
+```{r}
+
+library(factoextra)
+
+fviz_cluster(km_res, data = iris_scaled)
+
+```
+
+In the above chart, we can see the clusters are bounded with colored area. This shows clustering more clearly. To check why there is an overlap and miss-classification we can use Principle Component Analysis and overlay the directional arrows of principle components over the clusters made by k-means model:
+
+```{r}
+
+# 2. Run PCA on the scaled data
+pca_res <- prcomp(iris_scaled, scale. = FALSE)
+
+# Calculate % of variance explained for axis labels
+var_explained <- round(100 * (pca_res$sdev^2 / sum(pca_res$sdev^2)), 1)
+
+# 3. Extract PCA coordinates for flowers and centroids
+pca_df <- as.data.frame(pca_res$x[, 1:2])
+pca_df$Cluster <- as.factor(km_res$cluster)
+
+centers_pca <- aggregate(cbind(PC1, PC2) ~ Cluster, data = pca_df, FUN = mean)
+
+# 4. Extract variable loadings (arrows) and scale them to fit the plot
+loadings_df <- as.data.frame(pca_res$rotation[, 1:2])
+loadings_df$Variable <- rownames(loadings_df)
+arrow_scale <- 2.5 # Adjusts arrow length for readability
+
+# 5. Build the ggplot2 biplot
+ggplot(pca_df, aes(x = PC1, y = PC2, color = Cluster)) +
+  # Plot individual flowers and cluster ellipses
+  geom_point(size = 2.5, alpha = 0.8) +
+  stat_ellipse(aes(fill = Cluster), geom = "polygon", alpha = 0.15, show.legend = FALSE) +
+  
+  # Plot cluster centroids
+  geom_point(data = centers_pca, aes(x = PC1, y = PC2),
+             color = "black", shape = 8, size = 4, stroke = 1.5) +
+  
+  # Add arrows showing how the 4 original variables influence the axes
+  geom_segment(data = loadings_df,
+               aes(x = 0, y = 0, xend = PC1 * arrow_scale, yend = PC2 * arrow_scale),
+               arrow = arrow(length = unit(0.2, "cm")),
+               color = "gray30", linewidth = 0.8, inherit.aes = FALSE) +
+  geom_text(data = loadings_df,
+            aes(x = PC1 * (arrow_scale + 0.3), y = PC2 * (arrow_scale + 0.3), label = Variable),
+            color = "gray20", size = 3.5, fontface = "bold", inherit.aes = FALSE) +
+  
+  # Labels and theme
+  labs(title = "K-Means Clusters on Iris Data (PCA Biplot)",
+       subtitle = "Arrows show the direction and strength of all 4 original variables",
+       x = paste0("PC1 (", var_explained[1], "% variance)"),
+       y = paste0("PC2 (", var_explained[2], "% variance)")) +
+  theme_minimal()
+
+```
+
+In this plot, we can that `Petal.length` and `Petal.Width` arrows are overlapping and are in the same direction which gives us the hint on miss-classification. We can see the overlap between cluster 2 and 3.
+
+:::{.callout title = "Assignment"}
+
+Open Claude AI, upload the plot of PCA and Clusters. Ask the LLM that how we can improve the clustering between group 2 and 3, give at least five measures. Develop the code, run it in RStudio and see if there is any improvement.
+
+:::
