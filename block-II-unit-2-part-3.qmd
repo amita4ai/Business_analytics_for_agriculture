@@ -8,19 +8,27 @@ Unsupervised machine learning—basic framework, concept of clustering, k-means,
 
 Unsupervised machine learning is collection of machine learning technique that are used to segment the data based on crtieria. Let's understand it by simple example. A hospital receives number of patients every day.
 
-Some patients come for OPD consultation, some come for a day care treatment, some come for minor operations and some may come for major operations. 
+Some patients come for OPD consultation, some come for a day care treatment, some come for minor operations and some may come for major operations.
 
-How a doctor decides which customer comes for which type of hospital services? By asking the questions to the patients, reading diagnostic (reports if any), patient's history and previous admissions in the hospital. After doing all this, doctor categorizes the patient based on his own experience. 
+How a doctor decides which customer comes for which type of hospital services? By asking the questions to the patients, reading diagnostic (reports if any), patient's history and previous admissions in the hospital. After doing all this, doctor categorizes the patient based on his own experience.
 
-This is a simple example of unsupervised machine learning. Similarly, a retails store can categorize its customers in various categories based on purchasing habits, purchasing frequency, mode of purchasing (online, offline or quick delivery), etc. 
+This is a simple example of unsupervised machine learning. Similarly, a retails store can categorize its customers in various categories based on purchasing habits, purchasing frequency, mode of purchasing (online, offline or quick delivery), etc.
 
-A bank can decide to offer new products to the selected customers from its all customer database. Bank can choose a set of criteria to segment its database and segment them into these categories - Very High Propensity to Buy, High Propensity to Buy, Moderate Propensity to Buy, Low Propensity to Buy and Very Low Propensity to Buy. Now, tell which set of customers should be contacted first to get early success for the new products. 
+A bank can decide to offer new products to the selected customers from its all customer database. Bank can choose a set of criteria to segment its database and segment them into these categories - Very High Propensity to Buy, High Propensity to Buy, Moderate Propensity to Buy, Low Propensity to Buy and Very Low Propensity to Buy. Now, tell which set of customers should be contacted first to get early success for the new products.
 
 There are various techniques which can be used for unsupervised machine learning. These techniques are primarily divided into three categories:
 
-- 1. Clustering
-- 2. Association Rules
-- 3. Dimentionality Reduction
+- 
+
+  1.  Clustering
+
+- 
+
+  2.  Association Rules
+
+- 
+
+  3.  Dimentionality Reduction
 
 ```{r setup, include=FALSE}
 #| echo: false
@@ -140,17 +148,27 @@ We discuss three technique: k-means, c-means and Hierachical Clustering.
 
 k-means clustering is an unsupervised machine learning algorithm that groups unlabeled data into a pre-defined number (K) of distinct clusters based on how similar their features are.
 
-
 How It Works in 4 Steps:
 
-- 1. Pick K: Choose the number of clusters you want to find (e.g., K = 3).
-- 2. Place Centroids: The algorithm randomly drops K center points (centroids) into your data.
-- 3. Assign Points: Every data point is assigned to its closest centroid based on straight-line (Euclidean) distance.
-- 4. Update & Repeat: Each centroid moves to the average center of its assigned points. Steps 3 and 4 repeat until the clusters stop changing.
+- 
 
-_(Note: Because K-means relies on distance, you should almost always scale your numeric variables first so features with larger numbers don't dominate the clustering.)_
+  1.  Pick K: Choose the number of clusters you want to find (e.g., K = 3).
 
-Let's see how k-means cluster can identify the three species of `Iris` flower. We have already practiced with this dataset. In the dataset, sepal length, sepal width, petal length and petal width are given for three species - `Satosa, Virginica and Versicolor`. 
+- 
+
+  2.  Place Centroids: The algorithm randomly drops K center points (centroids) into your data.
+
+- 
+
+  3.  Assign Points: Every data point is assigned to its closest centroid based on straight-line (Euclidean) distance.
+
+- 
+
+  4.  Update & Repeat: Each centroid moves to the average center of its assigned points. Steps 3 and 4 repeat until the clusters stop changing.
+
+*(Note: Because K-means relies on distance, you should almost always scale your numeric variables first so features with larger numbers don't dominate the clustering.)*
+
+Let's see how k-means cluster can identify the three species of `Iris` flower. We have already practiced with this dataset. In the dataset, sepal length, sepal width, petal length and petal width are given for three species - `Satosa, Virginica and Versicolor`.
 
 ```{r}
 
@@ -209,7 +227,7 @@ ggplot(metrics_df, aes(x = K, y = WSS)) +
 
 ```
 
-In the elbow chart, we see the sudden change of angle at no. of clusters 2 and 3. We can choose 3 clusters intituitively. 
+In the elbow chart, we see the sudden change of angle at no. of clusters 2 and 3. We can choose 3 clusters intituitively.
 
 ```{r}
 # Plot 2: Silhouette Method
@@ -250,7 +268,7 @@ table(Cluster = km_res$cluster, Species = iris$Species)
 
 ```
 
-`k-means` algorithm classified `setosa` species 100% correctly, while it has miss-classification cases for `versicolor` and `virginica species`. 
+`k-means` algorithm classified `setosa` species 100% correctly, while it has miss-classification cases for `versicolor` and `virginica species`.
 
 Let's also observe through the visualization:
 
@@ -265,7 +283,6 @@ points(aggregate(iris[, c("Petal.Length", "Petal.Width")],
        col = 1:3, pch = 8, cex = 2, lwd = 2)
 
 ```
-
 
 ```{r}
 
@@ -326,11 +343,11 @@ ggplot(pca_df, aes(x = PC1, y = PC2, color = Cluster)) +
 
 In this plot, we can that `Petal.length` and `Petal.Width` arrows are overlapping and are in the same direction which gives us the hint on miss-classification. We can see the overlap between cluster 2 and 3.
 
-:::{.callout title = "Assignment"}
+\:::{.callout title = "Assignment"}
 
 Open Claude AI, upload the plot of PCA and Clusters. Ask the LLM that how we can improve the clustering between group 2 and 3, give at least five measures. Develop the code, run it in RStudio and see if there is any improvement.
 
-:::
+\:::
 
 ### Heirarchical Clustering
 
@@ -375,7 +392,7 @@ table(Cluster = hc_clusters, Species = iris$Species)
 
 ```
 
-We can see that H-Clustering has maximum miss-classification for versicolor species.  
+We can see that H-Clustering has maximum miss-classification for versicolor species.
 
 Let's check the clusters visually also:
 
@@ -447,105 +464,258 @@ ggplot(iris_fcm, aes(x = Petal.Length, y = Petal.Width,
 
 ```
 
-The membership certainty ranges between 0 and 1. If an observation is near to its cluster, it will have darker shade in the plot. 
+The membership certainty ranges between 0 and 1. If an observation is near to its cluster, it will have darker shade in the plot.
 
-In the ggplot2 chart above, points in the overlap zone between Clusters 2 and 3 appear visibly faded because their top membership score drops to ~0.50–0.65, whereas clear setosa flowers stay at ~0.98–1.00.
+In the ggplot2 chart above, points in the overlap zone between Clusters 2 and 3 appear visibly faded because their top membership score drops to \~0.50–0.65, whereas clear setosa flowers stay at \~0.98–1.00.
 
 How we can improve the model? we can try following measures:
 
 • m (Fuzzifier, default 2): Controls how "soft" the cluster boundaries are. m = 1 behaves like hard K-means; higher values (e.g., m = 2.5 or 3) make memberships more spread out across clusters.
 
-• fcm_res$membership: A matrix showing the exact probability (summing to 1 across each row) that each flower belongs to Cluster 1, 2, or 3.
+• fcm_res\$membership: A matrix showing the exact probability (summing to 1 across each row) that each flower belongs to Cluster 1, 2, or 3.
 
-• fcm_res$cluster: The "hard" assignment based on whichever cluster has the highest membership probability.
+• fcm_res\$cluster: The "hard" assignment based on whichever cluster has the highest membership probability.
 
 ## Hidden Markov Model
 
-In many real-world scenarios, the behavior we observe on the surface is driven by underlying conditions that we cannot directly measure. A Hidden Markov Model (HMM) is a statistical and machine learning framework designed specifically to uncover these invisible drivers from sequential or time-series data. Unlike traditional clustering algorithms—which treat every row of data as an independent, static snapshot—an HMM explicitly respects the chronological order of events. It operates on the assumption that a system moves through a series of unobserved, or "hidden," states over time, and that each hidden state leaves behind a distinct statistical footprint in the data we can observe.
+In many real-world scenarios, the behavior we observe on the surface is driven by underlying conditions that we cannot directly measure. A Hidden Markov Model (HMM) is a statistical and machine learning framework designed specifically to uncover these invisible drivers from sequential or time-series data.
 
-To understand how an HMM works, consider the relationship between two layers: the hidden state layer and the observation layer. In a customer analytics context, you cannot directly look inside a user's mind to know their true loyalty or intent; their true relationship with your product (such as being Engaged, At-Risk, or Dormant) remains hidden. What you can see in your database are measurable actions—such as weekly app clicks, login frequency, or purchase counts. An HMM bridges this gap by modeling the sequence of visible actions to deduce the most probable sequence of invisible behavioral phases the customer experienced.
-
-Every Hidden Markov Model is governed by three core probability components:
-
-1. Initial State Probabilities (π): The likelihood of the system starting in a particular hidden state at the very beginning of the timeline (e.g., a new user starting in the Engaged state during Week 1).
-
-2. Transition Probabilities (A): A matrix capturing the dynamics of change—specifically, the probability of moving from one hidden state to another from one time step to the next (e.g., the chance that an Engaged user slips into an At-Risk state next week, versus remaining Engaged). This relies on the Markov Property, meaning the next state depends only on the current state, not the distant past.
-
-3. Emission Probabilities (B): The probability distribution linking each hidden state to the observable data (e.g., an Engaged user typically generates high click counts, whereas a Dormant user generates near-zero clicks).
-
-![](hmm.jpg)
-
-Once an HMM is trained on sequential data—typically using the Expectation-Maximization (Baum-Welch) algorithm to learn the optimal transition and emission parameters—analysts use decoding algorithms like the Viterbi algorithm to reconstruct the exact path of hidden states over time. This makes HMMs uniquely valuable for early churn detection, predictive maintenance, financial regime modeling, and bioinformatics, as they allow organizations to spot subtle shifts in underlying behavior before a final outcome (like permanent customer churn) actually occurs.
-
-We use the dataset that the ataset tracks a single user across 52 consecutive weeks (week = 1 to 52) and records one primary observable metric: clicks, representing the total number of app interactions logged during each week. Because click counts are non-negative integers occurring over fixed time intervals, the observations are generated using a Poisson distribution with varying rate parameters (λ) to reflect four distinct behavioral phases across the year:
-
-• Weeks 1–18 (Initial High Engagement): The user is actively exploring and utilizing the app, generating an average of λ = 15 clicks per week.
-
-• Weeks 19–32 (Gradual Disengagement / At-Risk): Activity drops noticeably as interest wanes or friction occurs, averaging λ = 4 clicks per week.
-
-• Weeks 33–44 (Dormancy): The user becomes nearly inactive, logging an average of λ = 0.5 clicks per week (mostly zeros with occasional accidental or minimal opens).
-
-• Weeks 45–52 (Win-Back / Re-engagement): Following a presumed marketing campaign or feature update, the user returns to active usage, averaging λ = 12 clicks per week.
-While the true behavioral phases are deliberately embedded into the simulation, the HMM is given only the raw weekly click counts (clicks) without any phase labels. The modeling objective is to test whether a 3-state Poisson HMM can automatically detect the transition points and classify each week into its corresponding hidden state (Engaged, At-Risk, or Dormant).
+Unlike traditional clustering algorithms—which treat every row of data as an independent, static snapshot—an HMM explicitly respects the chronological order of events. It operates on the assumption that a system moves through a series of unobserved, or "hidden," states over time, and that each hidden state leaves behind a distinct statistical footprint in the data we can observe.
 
 ```{r}
 
-customer_behavior = read.csv("customer_behavior.csv", header = TRUE, stringsAsFactors = FALSE)
+library(markovchain)
+library(HMM)
 
-head(customer_behavior)
+farm_data = read.csv("farm_data.csv", header = TRUE, stringsAsFactors = FALSE)
+
+head(farm_data)
 
 ```
 
-In the dataset, there are three columns - week, clicks and State. The number of observations is `r nrow(customer_behavior)`. 
-
-Clicks are categorized into three states - Engaged, At-Risk and Dormant. 
+We build initital Hidden Markov Model by categorizing the weather into three stages -`dry_cool`, `rain` and `warm_dry`.
 
 ```{r}
 
-table(customer_behavior$State)
+# 2. Initialize HMM
+
+S <- c("dry_cool", "rain", "warm_dry")
+
+V_labels <- c("H", "L", "M")
+
+V <- farm_data$sensor_obs
 
 ```
 
-There are 17 app users in the At-Risk stage, 12 in the Dormant stage and 23 in the Engaged stage. 
-
-The Engaged stage means app user is regularly using the app. The At-Risk stage means the app user is at risk to transit from Engaged stage to Dorment stage.
+Now, we fit Markov chain model and calculate transition probability matrix:
 
 ```{r}
 
-library(depmixS4)
+# Transition Probability Matrix (A)
+transition <- markovchainFit(data = farm_data$weather_state)
 
-set.seed(123)
+A <- as.matrix(transition$estimate@transitionMatrix)[S, S]
 
-model <- depmix(clicks ~ 1, data = customer_df, nstates = 3, family = poisson())
+A
 
-fit_model <- fit(model, verbose = FALSE)
+```
 
-fit_model
+This transition probability matrix (A) describes the day-to-day probability of moving from today's weather state (rows) to tomorrow's weather state (columns), with each row summing to 100%.
+
+*Row-by-Row Breakdown*
+
+From `dry_cool` (Row 1):
+
+- 50.0% chance tomorrow stays `dry_cool`.
+- 40.0% chance it transitions to `rain`—this is the highest next-day rain risk of any starting state.
+- 10.0% chance it warms up to `warm_dry`.
+
+From `rain` (Row 2):
+
+- 45.5% chance it clears into `warm_dry`.
+- 36.4% chance it clears into `dry_cool`.
+- 18.2% chance of consecutive `rain` days.
+
+Overall, there is an 81.8% chance that a rainy day clears up by the following day.
+
+From `warm_dry` (Row 3):
+
+- 76.6% chance tomorrow remains `warm_dry`, making it the most persistent ("sticky") weather state in the model.
+- 19.1% chance of shifting to `rain`.
+- 4.3% chance of cooling down to `dry_cool`.
+
+*Practical Takeaway for the Agri-App*
+
+Multi-day dry windows: Once the farm enters a `warm_dry` stretch, it is likely to hold for several days (76.6% persistence), giving farmers a reliable window for harvesting, spraying, or scheduling irrigation.
+
+Rain alerts: `dry_cool` days act as the primary warning sign for incoming wet weather (40.0% chance of rain the next day), whereas `rain` itself tends to be short-lived rather than forming long multi-day storms.
+
+```{r}
+
+# Emission Probability Matrix (B)
+e_table <- table(
+  factor(farm_data$weather_state, levels = S),
+  factor(farm_data$sensor_obs, levels = V_labels)
+)
+B <- unclass(prop.table(e_table, margin = 1))
 
 ```
 
 ```{r}
 
-customer_df$State <- factor(posterior(fit_model, type = "viterbi")$state)
+# Initial Probability Distribution (pi)
+pi <- as.numeric(prop.table(table(factor(farm_data$weather_state, levels = S))))
+names(pi) <- S
 
-summary(fit_model)
+hmm_agri <- initHMM(S, V_labels, startProbs = pi, transProbs = A, emissionProbs = B)
+
+```
+
+```{r}
+
+# 3. Viterbi Decoding
+
+decoded_states <- viterbi(hmm_agri, V)
+
+accuracy <- mean(decoded_states == farm_data$weather_state)
+
+cat(sprintf("Viterbi Decoding Accuracy: %.1f%%\n\n", accuracy * 100))
 
 ```
 
 
 ```{r}
 
-ggplot(customer_df, aes(x = week, y = clicks, color = State)) +
-  geom_line(color = "gray80") +
-  geom_point(size = 3) +
-  labs(title = "Detected Customer States (HMM)",
-       x = "Week",
-       y = "Weekly App Clicks") +
-  theme_minimal()
+# Compare actual vs. Viterbi-decoded weather states (first 10 days)
+results <- data.frame(
+  Date = farm_data$date,
+  Sensor = V,
+  Actual = farm_data$weather_state,
+  Viterbi_Decoded = decoded_states
+)
+print(head(results, 10), row.names = FALSE)
 
 ```
 
+```{r}
 
+table(results$Actual, results$Viterbi_Decoded)
 
+```
 
+```{r}
 
+library(gifski)
+library(gganimate)
+
+# ------------------------------------------------------------------------------
+# 1. Transition Matrix (A) & Steady-State Baseline
+# ------------------------------------------------------------------------------
+S <- c("dry_cool", "rain", "warm_dry")
+
+A <- matrix(
+  c(0.50000000, 0.4000000, 0.1000000,
+    0.36363636, 0.1818182, 0.4545455,
+    0.04255319, 0.1914894, 0.7659574),
+  nrow = 3, byrow = TRUE,
+  dimnames = list(S, S)
+)
+
+mc <- new("markovchain", states = S, transitionMatrix = A)
+steady_pct <- as.numeric(steadyStates(mc)) * 100
+
+steady_df <- data.frame(
+  Forecast_State = factor(S, levels = S),
+  Steady_Pct = steady_pct
+)
+
+# ------------------------------------------------------------------------------
+# 2. Build 7-Day Convergence Data (Day 0 to Day +7)
+# ------------------------------------------------------------------------------
+horizon <- 7
+rows_list <- list()
+
+for (start_state in S) {
+  p <- as.numeric(S == start_state) # Day 0: 100% in the starting state
+  
+  rows_list[[length(rows_list) + 1]] <- data.frame(
+    Start_State = paste("If Today Is:", start_state),
+    Day = 0,
+    Forecast_State = S,
+    Probability = p * 100
+  )
+  
+  for (k in 1:horizon) {
+    p <- as.numeric(p %*% A)
+    rows_list[[length(rows_list) + 1]] <- data.frame(
+      Start_State = paste("If Today Is:", start_state),
+      Day = k,
+      Forecast_State = S,
+      Probability = p * 100
+    )
+  }
+}
+
+conv_df <- do.call(rbind, rows_list)
+conv_df$Forecast_State <- factor(conv_df$Forecast_State, levels = S)
+
+# ------------------------------------------------------------------------------
+# 3. Animated ggplot
+# ------------------------------------------------------------------------------
+state_colors <- c(
+  "dry_cool" = "#74add1",
+  "rain"     = "#4575b4",
+  "warm_dry" = "#fdae61"
+)
+
+# p_anim <- ggplot(conv_df, aes(x = Day, y = Probability, color = Forecast_State, group = Forecast_State)) +
+#   geom_hline(
+#     data = steady_df,
+#     aes(yintercept = Steady_Pct, color = Forecast_State),
+#     linetype = "dashed", linewidth = 0.7, alpha = 0.7
+#   ) +
+#   geom_line(linewidth = 1.2) +
+#   geom_point(size = 2.8) +
+#   facet_wrap(~ Start_State, ncol = 3) +
+#   scale_color_manual(
+#     values = state_colors,
+#     labels = c("Dry & Cool", "Rain", "Warm & Dry"),
+#     name = "Weather State"
+#   ) +
+#   scale_x_continuous(breaks = 0:7) +
+#   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+#   labs(
+#     title = "7-Day Weather Probability Convergence (Day +{round(frame_along)})",
+#     subtitle = "Dashed lines show long-run steady-state baselines (21.7% dry_cool, 23.5% rain, 54.8% warm_dry)",
+#     x = "Forecast Horizon (Days Ahead)",
+#     y = "Probability (%)"
+#   ) +
+#   theme_minimal(base_size = 12) +
+#   theme(
+#     legend.position = "bottom",
+#     panel.grid.minor = element_blank(),
+#     strip.text = element_text(face = "bold")
+#   ) +
+#   transition_reveal(Day)
+# 
+# # Render and save as GIF
+# anim <- animate(
+#   p_anim,
+#   nframes = 80,
+#   fps = 12,
+#   width = 950,
+#   height = 420,
+#   renderer = gifski_renderer()
+# )
+
+#anim_save("hmm_7day_convergence.gif", animation = anim)
+
+```
+
+![](hmm_7day_convergence.gif)
+
+*What the Animation Shows*
+
+- Day 0 → Day +3: Each panel starts at 100% for today's weather state, showing strong separation early on (such as the 40.0% Day +1 rain spike after a `dry_cool` day, or 76.6% persistence for `warm_dry`).
+
+- Day +4 → Day +7: All three curves visibly flatten out onto the dashed steady-state lines, illustrating why short-range farm advisories should focus on the first 3 days while Days +5 to +7 reflect seasonal averages.
