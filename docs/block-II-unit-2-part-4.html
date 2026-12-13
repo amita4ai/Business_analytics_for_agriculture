@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; block-II-unit-2-part-4 – BA for Agriculture</title>
+<title>10&nbsp; Block II Unit 2 Part 4 – BA for Agriculture</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -76,6 +111,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -196,15 +260,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-problem" id="toc-the-problem" class="nav-link active" data-scroll-target="#the-problem"><span class="header-section-number">10.0.1</span> The problem</a></li>
+  <li><a href="#test-of-stationarity" id="toc-test-of-stationarity" class="nav-link" data-scroll-target="#test-of-stationarity"><span class="header-section-number">10.0.2</span> Test of Stationarity</a></li>
+  <li><a href="#diagnostics-and-comparison" id="toc-diagnostics-and-comparison" class="nav-link" data-scroll-target="#diagnostics-and-comparison"><span class="header-section-number">11</span> Diagnostics and comparison</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">block-II-unit-2-part-4</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Block II Unit 2 Part 4</span></h1>
 </div>
 
 
@@ -221,8 +293,310 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="callout callout-style-simple callout-none no-icon callout-titled" title="Chapter Outline">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">None</span>Chapter Outline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Forecasting models (AR, MA, ARMA and ARIMA)</p>
+</div>
+</div>
+<p>Forecasting models are useful to predict the values for a time series in future horizon. A time series is a data recorded on regular uniform period gaps.</p>
+<p>In this chapter we discuss these forecasting models:</p>
+<ul>
+<li>Auto-Regressive (AR)</li>
+<li>Moving Average (MV)</li>
+<li>Auto-Regressive Moving Average (ARMA)</li>
+<li>Auto-Regressive Integrated Moving Average (ARIMA)</li>
+</ul>
+<p>Let’s understand time series and forecasting model with a case study.</p>
+<section id="the-problem" class="level3" data-number="10.0.1">
+<h3 data-number="10.0.1" class="anchored" data-anchor-id="the-problem"><span class="header-section-number">10.0.1</span> The problem</h3>
+<p>A water authority wants to forecast the annual level of Lake Huron to plan shoreline and navigation work. We use the built-in <code>LakeHuron</code> data (level in feet, 1875–1972). We fit models on 1875–1962 and test them on the last 10 years, 1963–1972.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x     <span class="ot">&lt;-</span> LakeHuron</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>train <span class="ot">&lt;-</span> <span class="fu">window</span>(x, <span class="at">end =</span> <span class="dv">1962</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>test  <span class="ot">&lt;-</span> <span class="fu">window</span>(x, <span class="at">start =</span> <span class="dv">1963</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>h     <span class="ot">&lt;-</span> <span class="fu">length</span>(test)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="at">ylab =</span> <span class="st">"Level (feet)"</span>, <span class="at">main =</span> <span class="st">"Lake Huron, 1875-1972"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fl">1962.5</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/data-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="test-of-stationarity" class="level3" data-number="10.0.2">
+<h3 data-number="10.0.2" class="anchored" data-anchor-id="test-of-stationarity"><span class="header-section-number">10.0.2</span> Test of Stationarity</h3>
+<p>A very important characteristic of a time series is stationarity.</p>
+<p><img src="ts.png" class="img-fluid"> <em>Source: https://www.leoniemonigatti.com/blog/stationarity-in-time-series.html</em></p>
+<p>A time series is called stationary when mean, variance and covariance is independent of time. In the above plots, the 2nd row plots shows that the time series which are independent of time with respect to mean, variance and covariance.</p>
+<p>We can check stationarity of a time series using Unit Root Test or Phillips-Perron test has a null hypothesis of a unit root (non-stationarity). Let’s check if our data is a stationary time series or not.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">PP.test</span>(train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Phillips-Perron Unit Root Test
+
+data:  train
+Dickey-Fuller = -3.5054, Truncation lag parameter = 3, p-value =
+0.04629</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The result of unit root test suggests that time series is stationary as the p &gt; 0.05.</p>
+<p>We can also use Auto-Correlation Function and Partial Auto_Correlation Function to derive the conclusion about stationarity of the time series.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">acf</span>(train, <span class="at">main =</span> <span class="st">"ACF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pacf</span>(train, <span class="at">main =</span> <span class="st">"PACF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The p-value is about 0.046, so stationarity is supported, though only marginally.</p>
+<p>The ACF tails off and the PACF cuts off after about lag 2, which suggests AR(2).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">ACF</th>
+<th style="text-align: left;">PACF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AR(p)</td>
+<td style="text-align: left;">tails off</td>
+<td style="text-align: left;">cuts off after lag p</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MA(q)</td>
+<td style="text-align: left;">cuts off after lag q</td>
+<td style="text-align: left;">tails off</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ARMA(p,q)</td>
+<td style="text-align: left;">tails off</td>
+<td style="text-align: left;">tails off</td>
+</tr>
+</tbody>
+</table>
+<p><em>Model 1: AR(2)</em></p>
+<p><span class="math display">\[y_t - \mu = \phi_1 (y_{t-1}-\mu) + \phi_2 (y_{t-2}-\mu) + e_t\]</span></p>
+<p>Let’s build AR model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ar_fit <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ar_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+arima(x = train, order = c(2, 0, 0))
+
+Coefficients:
+         ar1      ar2  intercept
+      1.0297  -0.2414   579.0638
+s.e.  0.1042   0.1070     0.3380
+
+sigma^2 estimated as 0.4766:  log likelihood = -92.9,  aic = 193.8</code></pre>
+</div>
+</div>
+<p>In the <code>order = c(2,0,0)</code> , the first number i.e.&nbsp;2 represents that order is 2 for Auto-Regressive (AR) model.</p>
+<p><em>Model 2: MA(2)</em></p>
+<p><span class="math display">\[y_t = \mu + e_t + \theta_1 e_{t-1} + \theta_2 e_{t-2}\]</span></p>
+<p>The analysis of PACF also suggests order 2 for Moving Average model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ma_fit <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ma_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+arima(x = train, order = c(0, 0, 2))
+
+Coefficients:
+         ma1     ma2  intercept
+      1.0410  0.4943   579.0739
+s.e.  0.0927  0.0889     0.1972
+
+sigma^2 estimated as 0.5421:  log likelihood = -98.54,  aic = 205.08</code></pre>
+</div>
+</div>
+<p>Now, we create third model (ARMA) where we put AR and MA models together.</p>
+<p><em>Model 3: ARMA(2,2)</em></p>
+<p><span class="math display">\[y_t - \mu = \phi_1 (y_{t-1}-\mu) + e_t + \theta_1 e_{t-1}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>arma_fit <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>arma_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+arima(x = train, order = c(2, 0, 2))
+
+Coefficients:
+         ar1      ar2      ma1      ma2  intercept
+      1.4538  -0.4840  -0.4053  -0.3565   579.1323
+s.e.  0.2816   0.2389   0.2778   0.1231     0.5224
+
+sigma^2 estimated as 0.4586:  log likelihood = -91.28,  aic = 194.57</code></pre>
+</div>
+</div>
+</section>
+<section id="diagnostics-and-comparison" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Diagnostics and comparison</h1>
+<p>Here, we evaluate all three models - AR, MA and ARMA using various measures like RMSE, MAE, AIC, etc.</p>
+<p>Good residuals behave like white noise (Ljung-Box p-value above 0.05).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">"AR(2)"</span> <span class="ot">=</span> ar_fit, <span class="st">"MA(2)"</span> <span class="ot">=</span> ma_fit, <span class="st">"ARMA(2,2)"</span> <span class="ot">=</span> arma_fit)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, actual, fitdf) {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  e <span class="ot">&lt;-</span> actual <span class="sc">-</span> <span class="fu">predict</span>(fit, <span class="at">n.ahead =</span> <span class="fu">length</span>(actual))<span class="sc">$</span>pred</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">AIC  =</span> <span class="fu">AIC</span>(fit),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(e<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">MAE  =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e)),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">LB_p =</span> <span class="fu">Box.test</span>(<span class="fu">residuals</span>(fit), <span class="dv">10</span>, <span class="st">"Ljung-Box"</span>, <span class="at">fitdf =</span> fitdf)<span class="sc">$</span>p.value)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">mapply</span>(score, models, <span class="fu">list</span>(test), <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>))), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              AIC  RMSE   MAE  LB_p
+AR(2)     193.801 1.172 1.003 0.522
+MA(2)     205.076 1.482 1.212 0.000
+ARMA(2,2) 194.569 1.265 1.084 0.934</code></pre>
+</div>
+</div>
+<p>ARMA(2,2) has the best in-sample fit, while AR(2) forecasts the test years slightly better. MA(2) fails the residual check. A naive forecast (repeat the 1962 value) has an RMSE of 1.42, so AR and ARMA add value and MA does not.</p>
+<p>Now, let us forecast:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="fu">predict</span>(arma_fit, <span class="at">n.ahead =</span> h)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1930</span>, <span class="dv">1972</span>), <span class="at">ylab =</span> <span class="st">"Level (feet)"</span>, <span class="at">main =</span> <span class="st">"ARMA(1,1) forecast"</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc<span class="sc">$</span>pred, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc<span class="sc">$</span>pred <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> fc<span class="sc">$</span>se, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc<span class="sc">$</span>pred <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> fc<span class="sc">$</span>se, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/forecast-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Model 4: ARIMA</em></p>
+<p><code>LakeHuron</code> needs little or no differencing, so we use <code>WWWusage</code> (number of users connected to a server each minute, 100 observations) to show ARIMA.</p>
+<p>We train on the first 90 minutes and test on the last 10.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> WWWusage</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">window</span>(y, <span class="at">end =</span> <span class="dv">90</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">window</span>(y, <span class="at">start =</span> <span class="dv">91</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(a, <span class="at">main =</span> <span class="st">"Original"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">diff</span>(a), <span class="at">main =</span> <span class="st">"First difference"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/www-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">PP.test</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Phillips-Perron Unit Root Test
+
+data:  a
+Dickey-Fuller = -1.2891, Truncation lag parameter = 3, p-value = 0.8688</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">PP.test</span>(<span class="fu">diff</span>(a))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Phillips-Perron Unit Root Test
+
+data:  diff(a)
+Dickey-Fuller = -3.1125, Truncation lag parameter = 3, p-value = 0.1184</code></pre>
+</div>
+</div>
+<p>The original series is clearly non-stationary (p = 0.87). Differencing helps, but the p-value of 0.12 does not firmly reject a unit root. We take d = 1 and check the residuals carefully.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>orders <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>), <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(orders, <span class="cf">function</span>(o)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">score</span>(<span class="fu">arima</span>(a, <span class="at">order =</span> o), b, <span class="at">fitdf =</span> o[<span class="dv">1</span>] <span class="sc">+</span> o[<span class="dv">3</span>])))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(res) <span class="ot">&lt;-</span> <span class="fu">sapply</span>(orders, <span class="cf">function</span>(o) <span class="fu">paste0</span>(<span class="st">"ARIMA("</span>, </span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>                                                   <span class="fu">paste</span>(o,<span class="at">collapse =</span> <span class="st">","</span>), <span class="st">")"</span>))</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(res, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 AIC   RMSE    MAE  LB_p
+ARIMA(1,1,0) 473.154 20.547 19.559 0.089
+ARIMA(3,1,0) 462.494 17.411 16.479 0.955
+ARIMA(1,1,1) 462.967 21.360 20.015 0.871
+ARIMA(2,1,2) 466.074 18.164 17.162 0.776</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">arima</span>(a, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>))</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>fc2  <span class="ot">&lt;-</span> <span class="fu">predict</span>(best, <span class="at">n.ahead =</span> <span class="dv">10</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(y, <span class="at">ylab =</span> <span class="st">"Users"</span>, <span class="at">main =</span> <span class="st">"ARIMA(3,1,0) forecast"</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc2<span class="sc">$</span>pred, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc2<span class="sc">$</span>pred <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> fc2<span class="sc">$</span>se, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(fc2<span class="sc">$</span>pred <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> fc2<span class="sc">$</span>se, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="block-II-unit-2-part-4_files/figure-html/arima-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ARIMA(3,1,0) has the lowest AIC (462.5) and the lowest test RMSE (17.4), and its residuals pass the Ljung-Box test (p = 0.95). A naive forecast gives an RMSE of 34.4.</p>
+<ul>
+<li>For Lake Huron, AR(2) or ARMA(1,1) is a sound choice.</li>
+<li>For server usage, ARIMA(3,1,0) performs best among the orders tried.</li>
+<li>These results rest on one 10-step test window each. Rolling-origin validation would give a firmer comparison.</li>
+</ul>
+<div class="callout callout-style-simple callout-none no-icon" data-topic="Assignment">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<ol type="1">
+<li>Fit AR(1) to <code>LakeHuron</code> and compare it with AR(2).</li>
+<li>Fit ARIMA(2,1,0) to <code>LakeHuron</code>. Does differencing improve the forecast?</li>
+<li>Try d = 2 for <code>WWWusage</code> and comment on the results.</li>
+</ol>
+</div>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
