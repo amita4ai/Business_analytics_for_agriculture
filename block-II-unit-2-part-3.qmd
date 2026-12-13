@@ -134,7 +134,7 @@ show_table(data.frame(
 ), "#ff9800", "#ffe0b2", "#fff3e0")
 ```
 
-We discuss one technique from each category: k-Means and Hierachical from Clustering, Apriori Algorithm from Association Rule and Independent Component Analysis from Dimensionality Reduction. 
+We discuss three technique: k-means, c-means and Hierachical Clustering.
 
 ### k-Means Clustering
 
@@ -331,3 +331,221 @@ In this plot, we can that `Petal.length` and `Petal.Width` arrows are overlappin
 Open Claude AI, upload the plot of PCA and Clusters. Ask the LLM that how we can improve the clustering between group 2 and 3, give at least five measures. Develop the code, run it in RStudio and see if there is any improvement.
 
 :::
+
+### Heirarchical Clustering
+
+When we learnt k-means clustering, we need to decide number of centers around which clusters will be reckoned off. The heirarchical clustering (H-Clustering) does not require re-defined number of centers. H-Clustering creates tree-like structure (a dendrogram) for creating clusters based on various methods. Before applying any method, we calculate a distance matrix using `Euclidean distance`. Let's create distance matrix:
+
+```{r}
+
+dist_matrix <- dist(iris_scaled, method = "euclidean")
+
+head(dist_matrix)
+
+```
+
+Now, we run H-CLustering algorithm:
+
+```{r}
+
+hc_res <- hclust(dist_matrix, method = "ward.D2")
+
+hc_res
+
+```
+
+Now let's build dendrogram to see the clusters:
+
+```{r}
+
+plot(hc_res, labels = FALSE, hang = -1, 
+     main = "Hierarchical Clustering Dendrogram (Ward's Method)",
+     xlab = "Flowers", sub = "")
+# Draw boxes around 3 clusters
+rect.hclust(hc_res, k = 3, border = c("red", "blue", "darkgreen"))
+
+```
+
+Now, we compare the clusters with actual clusters:
+
+```{r}
+
+hc_clusters <- cutree(hc_res, k = 3)
+table(Cluster = hc_clusters, Species = iris$Species)
+
+```
+
+We can see that H-Clustering has maximum miss-classification for versicolor species.  
+
+Let's check the clusters visually also:
+
+```{r}
+
+iris_hc <- iris
+iris_hc$Cluster <- as.factor(hc_clusters)
+
+ggplot(iris_hc, aes(x = Petal.Length, y = Petal.Width, color = Cluster)) +
+  geom_point(size = 2.5, alpha = 0.8) +
+  stat_ellipse(aes(fill = Cluster), geom = "polygon", alpha = 0.15, show.legend = FALSE) +
+  labs(title = "Hierarchical Clustering (K = 3) on Iris Dataset",
+       subtitle = "Using Euclidean distance and Ward.D2 linkage",
+       x = "Petal Length (cm)",
+       y = "Petal Width (cm)") +
+  theme_minimal()
+
+
+```
+
+### C-Means Clustering
+
+```{r}
+
+library(e1071)
+
+set.seed(123)
+fcm_res <- cmeans(iris_scaled, centers = 3, m = 2)
+
+fcm_res$cluster
+
+```
+
+Let's inspect soft membership probabilities (first 6 flowers)
+
+```{r}
+
+round(head(fcm_res$membership), 3)
+
+```
+
+Let's compare clusters vs actual data:
+
+```{r}
+
+table(Cluster = fcm_res$cluster, Species = iris$Species)
+
+```
+
+Visualize clusters + membership certainty with ggplot2
+
+```{r}
+
+iris_fcm <- iris
+
+iris_fcm$Cluster <- as.factor(fcm_res$cluster)
+
+iris_fcm$Certainty <- apply(fcm_res$membership, 1, max)
+
+ggplot(iris_fcm, aes(x = Petal.Length, y = Petal.Width, 
+                     color = Cluster, alpha = Certainty)) +
+  geom_point(size = 3) +
+  scale_alpha_continuous(range = c(0.25, 1), name = "Membership\nCertainty") +
+  labs(title = "Fuzzy C-Means Clustering (C = 3) on Iris Dataset",
+       subtitle = "Faded points indicate overlapping flowers with split cluster membership",
+       x = "Petal Length (cm)",
+       y = "Petal Width (cm)") +
+  theme_minimal()
+
+```
+
+The membership certainty ranges between 0 and 1. If an observation is near to its cluster, it will have darker shade in the plot. 
+
+In the ggplot2 chart above, points in the overlap zone between Clusters 2 and 3 appear visibly faded because their top membership score drops to ~0.50–0.65, whereas clear setosa flowers stay at ~0.98–1.00.
+
+How we can improve the model? we can try following measures:
+
+• m (Fuzzifier, default 2): Controls how "soft" the cluster boundaries are. m = 1 behaves like hard K-means; higher values (e.g., m = 2.5 or 3) make memberships more spread out across clusters.
+
+• fcm_res$membership: A matrix showing the exact probability (summing to 1 across each row) that each flower belongs to Cluster 1, 2, or 3.
+
+• fcm_res$cluster: The "hard" assignment based on whichever cluster has the highest membership probability.
+
+## Hidden Markov Model
+
+In many real-world scenarios, the behavior we observe on the surface is driven by underlying conditions that we cannot directly measure. A Hidden Markov Model (HMM) is a statistical and machine learning framework designed specifically to uncover these invisible drivers from sequential or time-series data. Unlike traditional clustering algorithms—which treat every row of data as an independent, static snapshot—an HMM explicitly respects the chronological order of events. It operates on the assumption that a system moves through a series of unobserved, or "hidden," states over time, and that each hidden state leaves behind a distinct statistical footprint in the data we can observe.
+
+To understand how an HMM works, consider the relationship between two layers: the hidden state layer and the observation layer. In a customer analytics context, you cannot directly look inside a user's mind to know their true loyalty or intent; their true relationship with your product (such as being Engaged, At-Risk, or Dormant) remains hidden. What you can see in your database are measurable actions—such as weekly app clicks, login frequency, or purchase counts. An HMM bridges this gap by modeling the sequence of visible actions to deduce the most probable sequence of invisible behavioral phases the customer experienced.
+
+Every Hidden Markov Model is governed by three core probability components:
+
+1. Initial State Probabilities (π): The likelihood of the system starting in a particular hidden state at the very beginning of the timeline (e.g., a new user starting in the Engaged state during Week 1).
+
+2. Transition Probabilities (A): A matrix capturing the dynamics of change—specifically, the probability of moving from one hidden state to another from one time step to the next (e.g., the chance that an Engaged user slips into an At-Risk state next week, versus remaining Engaged). This relies on the Markov Property, meaning the next state depends only on the current state, not the distant past.
+
+3. Emission Probabilities (B): The probability distribution linking each hidden state to the observable data (e.g., an Engaged user typically generates high click counts, whereas a Dormant user generates near-zero clicks).
+
+![](hmm.jpg)
+
+Once an HMM is trained on sequential data—typically using the Expectation-Maximization (Baum-Welch) algorithm to learn the optimal transition and emission parameters—analysts use decoding algorithms like the Viterbi algorithm to reconstruct the exact path of hidden states over time. This makes HMMs uniquely valuable for early churn detection, predictive maintenance, financial regime modeling, and bioinformatics, as they allow organizations to spot subtle shifts in underlying behavior before a final outcome (like permanent customer churn) actually occurs.
+
+We use the dataset that the ataset tracks a single user across 52 consecutive weeks (week = 1 to 52) and records one primary observable metric: clicks, representing the total number of app interactions logged during each week. Because click counts are non-negative integers occurring over fixed time intervals, the observations are generated using a Poisson distribution with varying rate parameters (λ) to reflect four distinct behavioral phases across the year:
+
+• Weeks 1–18 (Initial High Engagement): The user is actively exploring and utilizing the app, generating an average of λ = 15 clicks per week.
+
+• Weeks 19–32 (Gradual Disengagement / At-Risk): Activity drops noticeably as interest wanes or friction occurs, averaging λ = 4 clicks per week.
+
+• Weeks 33–44 (Dormancy): The user becomes nearly inactive, logging an average of λ = 0.5 clicks per week (mostly zeros with occasional accidental or minimal opens).
+
+• Weeks 45–52 (Win-Back / Re-engagement): Following a presumed marketing campaign or feature update, the user returns to active usage, averaging λ = 12 clicks per week.
+While the true behavioral phases are deliberately embedded into the simulation, the HMM is given only the raw weekly click counts (clicks) without any phase labels. The modeling objective is to test whether a 3-state Poisson HMM can automatically detect the transition points and classify each week into its corresponding hidden state (Engaged, At-Risk, or Dormant).
+
+```{r}
+
+customer_behavior = read.csv("customer_behavior.csv", header = TRUE, stringsAsFactors = FALSE)
+
+head(customer_behavior)
+
+```
+
+In the dataset, there are three columns - week, clicks and State. The number of observations is `r nrow(customer_behavior)`. 
+
+Clicks are categorized into three states - Engaged, At-Risk and Dormant. 
+
+```{r}
+
+table(customer_behavior$State)
+
+```
+
+There are 17 app users in the At-Risk stage, 12 in the Dormant stage and 23 in the Engaged stage. 
+
+The Engaged stage means app user is regularly using the app. The At-Risk stage means the app user is at risk to transit from Engaged stage to Dorment stage.
+
+```{r}
+
+library(depmixS4)
+
+set.seed(123)
+
+model <- depmix(clicks ~ 1, data = customer_df, nstates = 3, family = poisson())
+
+fit_model <- fit(model, verbose = FALSE)
+
+fit_model
+
+```
+
+```{r}
+
+customer_df$State <- factor(posterior(fit_model, type = "viterbi")$state)
+
+summary(fit_model)
+
+```
+
+
+```{r}
+
+ggplot(customer_df, aes(x = week, y = clicks, color = State)) +
+  geom_line(color = "gray80") +
+  geom_point(size = 3) +
+  labs(title = "Detected Customer States (HMM)",
+       x = "Week",
+       y = "Weekly App Clicks") +
+  theme_minimal()
+
+```
+
+
+
+
+
