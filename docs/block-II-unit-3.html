@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Block II Unit 3 – BA for Agriculture</title>
+<title>11&nbsp; Bblock II Unit 3 – BA for Agriculture</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -48,6 +83,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -88,7 +125,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./block-II-unit-3.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Block II Unit 3</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./block-II-unit-3.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bblock II Unit 3</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -176,7 +213,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./block-II-unit-3.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Block II Unit 3</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bblock II Unit 3</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -196,15 +233,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#basic-framework" id="toc-basic-framework" class="nav-link active" data-scroll-target="#basic-framework"><span class="header-section-number">11.1</span> Basic Framework</a>
+  <ul class="collapse">
+  <li><a href="#components-of-a-artificial-neural-network" id="toc-components-of-a-artificial-neural-network" class="nav-link" data-scroll-target="#components-of-a-artificial-neural-network"><span class="header-section-number">11.1.1</span> Components of a artificial neural network</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Block II Unit 3</span></h1>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bblock II Unit 3</span></h1>
 </div>
 
 
@@ -221,21 +267,140 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled" title="Chatper Outline">
+<div class="callout callout-style-simple callout-none no-icon callout-titled" title="Chapter Outline">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Chatper Outline
+<span class="screen-reader-only">None</span>Chapter Outline
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Deep learning: Basic framework of neural nets, types of neural nets, computer vision, object detection and localization, gradient descent optimization for loss function, regularization L1 and L2, feed forward neural nets, back propagation, recurrent neural nets, convolutional neural nets, reinforcement neural net, concurrent net, introduction to IoT.</p>
 </div>
 </div>
+<p><em>Deep Learning</em> is a type of machine learning where computer programs learn patterns from lots of examples using layered “neural networks” inspired by the human brain. Instead of needing a person to spell out every rule or clue, the system figures out what matters on its own as data passes through each layer.</p>
+<p>Deep learning is called “deep” because it uses neural networks with many layers stacked between the input and output—often called hidden layers—rather than just one or two.</p>
+<p><img src="deep.jpeg" class="img-fluid"> <em>Source: https://www.alltius.ai/glossary/what-is-deep-learning</em></p>
+<section id="basic-framework" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="basic-framework"><span class="header-section-number">11.1</span> Basic Framework</h2>
+<p>Why “Deep” Matters??</p>
+<p>• Layer count: Early or simple neural networks were “shallow” with only one or a few layers, whereas deep networks stack many layers (sometimes dozens or hundreds).</p>
+<p>• Step-by-step abstraction: Data passes through each layer and gets transformed into more abstract representations.</p>
+<p>• Building blocks of complexity: Early layers pick up basic patterns (like edges or simple sounds), middle layers combine those into shapes or syllables, and deeper layers recognize high-level concepts (like faces, objects, or meaning).</p>
+<p>Let’s understand the mechanics from these explainer YouTube videos:</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="https://youtube.com/shorts/kQl45ophSVQ?si=w5lGAUsW0qe0xtdG"></video></div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="https://youtube.com/shorts/Dbcx2_MO0LM?si=iUulVDVQ2ZIuhiRv"></video></div>
+<section id="components-of-a-artificial-neural-network" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="components-of-a-artificial-neural-network"><span class="header-section-number">11.1.1</span> Components of a artificial neural network</h3>
+<p>Basic neural network is made of multiple neural layers. There are three types of layers:</p>
+<ul>
+<li>Input Layer</li>
+<li>Hidden Layer(s)</li>
+<li>Output Layer</li>
+</ul>
+<p>The Input layer takes the data from input. Input can be anything - a data, an image, an audio, a video, a text, etc. Each part of input layer is extracted as feature by input layer without any weights and passed on to the first hidden layer.</p>
+<p>The hidden layer, through the network of activation functions process each feature’s numerical value and decides whether to pass the feature’s numerical value to the next hidden layer or output layer.</p>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+</div>
+<p><img src="image_input_layer.gif" id="fig-ann" class="img-fluid"> In <span class="quarto-unresolved-ref">?fig-ann</span>, we have only one hidden layer but we can have as many as we can imagine and it should contributing to the output prediction accuracy.</p>
+<p>Each hidden layer has nodes which are actually activation functions that allow or disallow the feature value from previous layer to the next layer.</p>
+<p>Activation function works like a switch on or switch off. When switched on, the value passed through the layer and vice versa.</p>
+<p>Many tech companies like Google created pre-trained artificial neural networks which are trained on massive datasets. Google also created opensource Tensorflow, a deep learning engine that is used extensively in deep learning. It is built on python language.</p>
+<p><img src="tensor.png" class="img-fluid"></p>
+<p>To learn about TensorFlow, you can visit this link: <a href="https://opensource.google/projects/tensorflow">TensorFlow</a>.</p>
+<p>As we know that TensorFlow is built in python. We need a bridge package in R to work with this. Therefore, library <code>keras3</code> is developed. The package has set of commands with syntax similar to R and translates this into python and send the python commands to TensorFlow to build the neural network.</p>
+<p>If you know python or keen to learn python, you can directly use python code in RStudio it self by typing python in the braces for the command chunk as shown in the following chunk (remove # sign, it is put here to de-activate the command chunk as it is empty):</p>
+<pre><code>```{#python}
+
+#### Any random command
+
+</code></pre>
+<pre><code>
+## Types of Deep Learning/Artificial Neural Network (ANN)
+
+| Architecture | Full Name | How It Processes Data | Best Used For |
+|:---|:---|:---|:---|
+| **FNN / MLP** | Feedforward Neural Network / Multilayer Perceptron | Passes data strictly forward from input to output through dense, fully connected layers without loops. | Tabular data, basic classification, and regression tasks. |
+| **CNN** | Convolutional Neural Network | Uses sliding filters (kernels) and pooling layers to detect local spatial features like edges, textures, and shapes. | Image classification, object detection, facial recognition, and video analysis. |
+| **RNN** | Recurrent Neural Network | Maintains an internal "memory" (hidden state) by feeding outputs from previous steps back into the current step. | Short sequences, speech recognition, and basic time-series forecasting. |
+| **LSTM / GRU** | Long Short-Term Memory / Gated Recurrent Unit | Specialized RNNs that use internal "gates" to decide which past information to keep or forget over long spans. | Longer time-series data, sensor streams, and sequential anomaly detection. |
+| **Transformer** | Transformer Network | Processes entire sequences at once using **self-attention** to weigh how every element relates to every other element. | Large language models (LLMs), translation, text summarization, and modern vision models (ViT). |
+| **Autoencoder** | Autoencoder (AE / VAE) | Compresses input data into a compact latent bottleneck (encoder) and reconstructs it back out (decoder). | Dimensionality reduction, denoising images, anomaly detection, and synthetic data generation. |
+| **GAN** | Generative Adversarial Network | Pits two networks against each other: a **Generator** that creates fake data and a **Discriminator** that spots fakes. | Photorealistic image generation, style transfer, and data augmentation. |
+| **Diffusion** | Diffusion Model | Learns to gradually remove random noise from data step-by-step to generate sharp, detailed outputs. | High-resolution AI image, video, and audio generation. |
+| **GNN** | Graph Neural Network | Passes messages between connected nodes and edges rather than grids or sequences. | Social networks, molecular/drug discovery, recommendation engines, and fraud detection. |
+
+We will discuss selected applications of different types of ANNs. 
+
+## Computer Vision
+
+The computer vision (CV) is ANN application using the Convolutional Neural Network (CNN). CV application takes images as input data. 
+
+Let's learn CNN and CV application by an example.
+
+### Case Study | Automated Clothing Classification
+
+An e-commerce warehouse wants to automatically sort incoming product photos into 10 clothing categories (T-shirts, trousers, sneakers, bags, etc.) instead of tagging them manually.
+
+![](cv.jfif)
+
+Before writing code for CNN, we need a python installed in our computer/laptop. Follow these commands once(to run these commands, remove # signs. The installation will take some time 5-30 min. to install, so, be patient), restart the computer and remove these commands after installing:
 
 
+::: {.cell}
+
+```{.r .cell-code}
+library(reticulate)
+
+# 1. Install a standalone Python distribution managed by reticulate
+# install_python()
+
+# 2. Create a dedicated virtual environment and install TensorFlow/Keras
+# keras3::install_keras(envname = "r-keras")</code></pre>
+<p>:::</p>
+<p>When installing python, keep wifi connection and the installation may take several trials. So, be patient and do multiple times if required. You may see may different types error while installing so correct those errors using AI or visit <a href="https://stackoverflow.com/">stackoverflow website</a> to search the solutions from the data science community.</p>
+<section id="dataset" class="level4" data-number="11.1.1.1">
+<h4 data-number="11.1.1.1" class="anchored" data-anchor-id="dataset"><span class="header-section-number">11.1.1.1</span> Dataset</h4>
+<p>We use Fashion-MNIST image dataset (built directly into Keras, so no manual downloads are needed). It contains 70,000 grayscale product images (28 × 28 pixels) split into 60,000 training images and 10,000 test images. In <span class="quarto-unresolved-ref">?fig-fasion</span>, we can see the grayscale images of each category:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(keras3)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load the Fashion-MNIST dataset</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>fashion <span class="ot">&lt;-</span> <span class="fu">dataset_fashion_mnist</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Some Python package requirements declared via `py_require()` are not installed in the selected Python environment: (C:/Users/USER/OneDrive/Documents/.virtualenvs/r-keras/Scripts/python.exe)
+  numpy numpy&lt;2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> fashion<span class="sc">$</span>train<span class="sc">$</span>x</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> fashion<span class="sc">$</span>train<span class="sc">$</span>y</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>class_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"T-shirt/top"</span>, <span class="st">"Trouser"</span>, <span class="st">"Pullover"</span>, <span class="st">"Dress"</span>, <span class="st">"Coat"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Sandal"</span>, <span class="st">"Shirt"</span>, <span class="st">"Sneaker"</span>, <span class="st">"Bag"</span>, <span class="st">"Ankle boot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="fashion.png" class="img-fluid"></p>
+
+
+</section>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -651,6 +816,8 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

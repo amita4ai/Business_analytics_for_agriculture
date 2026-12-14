@@ -1,7 +1,259 @@
-# Block II Unit 3
+# Bblock II Unit 3
 
-:::{.callout-note title="Chatper Outline"}
+:::{.callout title = "Chapter Outline"}
 
 Deep learning: Basic framework of neural nets, types of neural nets, computer vision, object detection and localization, gradient descent optimization for loss function, regularization L1 and L2, feed forward neural nets, back propagation, recurrent neural nets, convolutional neural nets, reinforcement neural net, concurrent net, introduction to IoT.
 
 :::
+
+*Deep Learning* is a type of machine learning where computer programs learn patterns from lots of examples using layered "neural networks" inspired by the human brain. Instead of needing a person to spell out every rule or clue, the system figures out what matters on its own as data passes through each layer.
+
+Deep learning is called "deep" because it uses neural networks with many layers stacked between the input and output—often called hidden layers—rather than just one or two.
+
+![](deep.jpeg)
+_Source: https://www.alltius.ai/glossary/what-is-deep-learning_
+
+## Basic Framework
+
+Why "Deep" Matters??
+
+• Layer count: Early or simple neural networks were "shallow" with only one or a few layers, whereas deep networks stack many layers (sometimes dozens or hundreds).
+
+• Step-by-step abstraction: Data passes through each layer and gets transformed into more abstract representations.
+
+• Building blocks of complexity: Early layers pick up basic patterns (like edges or simple sounds), middle layers combine those into shapes or syllables, and deeper layers recognize high-level concepts (like faces, objects, or meaning).
+
+Let's understand the mechanics from these explainer YouTube videos:
+
+{{< video https://youtube.com/shorts/kQl45ophSVQ?si=w5lGAUsW0qe0xtdG >}}
+
+{{< video https://youtube.com/shorts/Dbcx2_MO0LM?si=iUulVDVQ2ZIuhiRv >}}
+
+### Components of a artificial neural network
+
+Basic neural network is made of multiple neural layers. There are three types of layers:
+
+- Input Layer
+- Hidden Layer(s)
+- Output Layer
+
+The Input layer takes the data from input. Input can be anything - a data, an image, an audio, a video, a text, etc. Each part of input layer is extracted as feature by input layer without any weights and passed on to the first hidden layer.
+
+The hidden layer, through the network of activation functions process each feature's numerical value and decides whether to pass the feature's numerical value to the next hidden layer or output layer. 
+
+```{r}
+#| echo: false
+
+library(ggplot2)
+library(gganimate)
+library(dplyr)
+
+# 1. Define static coordinates for the 3-stage flow:
+# Stage 1 (x = 1): Raw 2x2 Image Pixels (RGB values)
+# Stage 2 (x = 2.2): Input Layer Nodes (holding normalized pixel intensities)
+# Stage 3 (x = 3.6): Hidden Layer 1 (Convolutional / Feature filters)
+nodes <- tibble(
+  stage = c(rep("Raw Pixel Grid", 4), rep("Input Layer\n(No Weights)", 4), rep("Hidden Layer 1\n(Feature Filters)", 3)),
+  x = c(rep(1.0, 4), rep(2.2, 4), rep(3.6, 3)),
+  y = c(4, 3, 2, 1,   4, 3, 2, 1,   3.5, 2.5, 1.5),
+  label = c(
+    "Pixel (0,0): R=0.82", "Pixel (0,1): G=0.45", "Pixel (1,0): B=0.91", "Pixel (1,1): R=0.12",
+    "x₁ = 0.82", "x₂ = 0.45", "x₃ = 0.91", "x₄ = 0.12",
+    "Filter 1: Edges", "Filter 2: Color", "Filter 3: Texture"
+  ),
+  fill_col = c(
+    "#e41a1c", "#4daf4a", "#377eb8", "#e41a1c", # RGB pixel colors
+    rep("#2b8cbe", 4),                          # Input nodes
+    rep("#e34a33", 3)                           # Hidden nodes
+  ),
+  shape_type = c(rep(22, 4), rep(21, 4), rep(21, 3)) # Squares for pixels, circles for neurons
+)
+
+# 2. Build static connection lines
+# 1-to-1 formatting from Raw Pixels -> Input Layer
+edges_raw_to_in <- tibble(
+  x = 1.0, y = c(4, 3, 2, 1),
+  xend = 2.2, yend = c(4, 3, 2, 1)
+)
+
+# Fully connected weighted paths from Input Layer -> Hidden Layer 1
+edges_in_to_hid <- expand.grid(y_start = c(4, 3, 2, 1), y_end = c(3.5, 2.5, 1.5)) %>%
+  mutate(x = 2.2, xend = 3.6)
+
+all_edges <- bind_rows(edges_raw_to_in, edges_in_to_hid)
+
+# 3. Create animated signal pulses moving along the edges across 20 time steps
+n_steps <- 20
+
+# Phase 1 (Steps 1-10): Pixels enter the Input Layer
+pulses_phase1 <- edges_raw_to_in %>%
+  tidyr::crossing(step = 1:10) %>%
+  mutate(
+    progress = (step - 1) / 9,
+    px = x + (xend - x) * progress,
+    py = y + (yend - y) * progress,
+    phase_label = "Step 1: Image pixels are flattened/structured into numerical Input Layer slots"
+  )
+
+# Phase 2 (Steps 11-20): Input Layer passes values to Hidden Layer 1
+pulses_phase2 <- edges_in_to_hid %>%
+  tidyr::crossing(step = 11:20) %>%
+  mutate(
+    progress = (step - 11) / 9,
+    px = x + (xend - x) * progress,
+    py = y_start + (y_end - y_start) * progress,
+    phase_label = "Step 2: Input values travel along weighted paths into Hidden Layer filters"
+  )
+
+pulses <- bind_rows(pulses_phase1, pulses_phase2)
+
+# 4. Build the ggplot + gganimate object
+p <- ggplot() +
+  # Static edges
+  geom_segment(
+    data = all_edges,
+    aes(x = x, y = y, xend = xend, yend = yend),
+    color = "grey75", linewidth = 0.7
+  ) +
+  # Animated signal dots
+  geom_point(
+    data = pulses,
+    aes(x = px, y = py, group = interaction(x, y, xend, yend)),
+    color = "#ff9900", size = 3.5
+  ) +
+  # Static nodes (pixels & neurons)
+  geom_point(
+    data = nodes,
+    aes(x = x, y = y, fill = fill_col, shape = shape_type),
+    size = 11, color = "white", stroke = 1.5
+  ) +
+  scale_fill_identity() +
+  scale_shape_identity() +
+  # Node labels
+  geom_text(
+    data = nodes,
+    aes(x = x, y = y - 0.35, label = label),
+    size = 3.3, fontface = "bold", color = "grey20"
+  ) +
+  # Column headers
+  annotate("text", x = c(1.0, 2.2, 3.6), y = 4.65,
+           label = c("Raw Image Pixels\n(RGB Channels)", "Input Layer\n(Holds Values Only)", "First Hidden Layer\n(Learns Features)"),
+           fontface = "bold", size = 4, color = "grey15") +
+  # Dynamic subtitle showing current step
+  labs(
+    title = "How an Image Enters a Neural Network",
+    subtitle = "{closest_state}"
+  ) +
+  coord_cartesian(xlim = c(0.5, 4.1), ylim = c(0.4, 5.0)) +
+  theme_void(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, margin = margin(t = 10, b = 4)),
+    plot.subtitle = element_text(hjust = 0.5, color = "#2b8cbe", face = "italic", margin = margin(b = 10)),
+    plot.background = element_rect(fill = "white", color = NA)
+  ) +
+  transition_states(phase_label, transition_length = 1, state_length = 1) +
+  # Smooth continuous motion using step
+  transition_manual(step)
+
+# anim_save(
+#   filename = "image_input_layer.gif",
+#   animation = animate(p, nframes = 40, fps = 12, width = 760, height = 420, renderer = gifski_renderer())
+# )
+
+```
+
+![](image_input_layer.gif){#fig-ann}
+In @fig-ann, we have only one hidden layer but we can have as many as we can imagine and it should contributing to the output prediction accuracy. 
+
+Each hidden layer has nodes which are actually activation functions that allow or disallow the feature value from previous layer to the next layer. 
+
+Activation function works like a switch on or switch off. When switched on, the value passed through the layer and vice versa. 
+
+Many tech companies like Google created pre-trained artificial neural networks which are trained on massive datasets. Google also created opensource Tensorflow, a deep learning engine that is used extensively in deep learning. It is built on python language. 
+
+![](tensor.png)
+
+To learn about TensorFlow, you can visit this link: [TensorFlow](https://opensource.google/projects/tensorflow).
+
+As we know that TensorFlow is built in python. We need a bridge package in R to work with this. Therefore, library `keras3` is developed. The package has set of commands with syntax similar to R and translates this into python and send the python commands to TensorFlow to build the neural network.
+
+If you know python or keen to learn python, you can directly use python code in RStudio it self by typing python in the braces for the command chunk as shown in the following chunk (remove # sign, it is put here to de-activate the command chunk as it is empty):
+```
+```{#python}
+
+#### Any random command
+
+
+```
+
+```
+
+## Types of Deep Learning/Artificial Neural Network (ANN)
+
+| Architecture | Full Name | How It Processes Data | Best Used For |
+|:---|:---|:---|:---|
+| **FNN / MLP** | Feedforward Neural Network / Multilayer Perceptron | Passes data strictly forward from input to output through dense, fully connected layers without loops. | Tabular data, basic classification, and regression tasks. |
+| **CNN** | Convolutional Neural Network | Uses sliding filters (kernels) and pooling layers to detect local spatial features like edges, textures, and shapes. | Image classification, object detection, facial recognition, and video analysis. |
+| **RNN** | Recurrent Neural Network | Maintains an internal "memory" (hidden state) by feeding outputs from previous steps back into the current step. | Short sequences, speech recognition, and basic time-series forecasting. |
+| **LSTM / GRU** | Long Short-Term Memory / Gated Recurrent Unit | Specialized RNNs that use internal "gates" to decide which past information to keep or forget over long spans. | Longer time-series data, sensor streams, and sequential anomaly detection. |
+| **Transformer** | Transformer Network | Processes entire sequences at once using **self-attention** to weigh how every element relates to every other element. | Large language models (LLMs), translation, text summarization, and modern vision models (ViT). |
+| **Autoencoder** | Autoencoder (AE / VAE) | Compresses input data into a compact latent bottleneck (encoder) and reconstructs it back out (decoder). | Dimensionality reduction, denoising images, anomaly detection, and synthetic data generation. |
+| **GAN** | Generative Adversarial Network | Pits two networks against each other: a **Generator** that creates fake data and a **Discriminator** that spots fakes. | Photorealistic image generation, style transfer, and data augmentation. |
+| **Diffusion** | Diffusion Model | Learns to gradually remove random noise from data step-by-step to generate sharp, detailed outputs. | High-resolution AI image, video, and audio generation. |
+| **GNN** | Graph Neural Network | Passes messages between connected nodes and edges rather than grids or sequences. | Social networks, molecular/drug discovery, recommendation engines, and fraud detection. |
+
+We will discuss selected applications of different types of ANNs. 
+
+## Computer Vision
+
+The computer vision (CV) is ANN application using the Convolutional Neural Network (CNN). CV application takes images as input data. 
+
+Let's learn CNN and CV application by an example.
+
+### Case Study | Automated Clothing Classification
+
+An e-commerce warehouse wants to automatically sort incoming product photos into 10 clothing categories (T-shirts, trousers, sneakers, bags, etc.) instead of tagging them manually.
+
+![](cv.jfif)
+
+Before writing code for CNN, we need a python installed in our computer/laptop. Follow these commands once(to run these commands, remove # signs. The installation will take some time 5-30 min. to install, so, be patient), restart the computer and remove these commands after installing:
+
+```{r}
+
+library(reticulate)
+
+# 1. Install a standalone Python distribution managed by reticulate
+# install_python()
+
+# 2. Create a dedicated virtual environment and install TensorFlow/Keras
+# keras3::install_keras(envname = "r-keras")
+
+```
+
+When installing python, keep wifi connection and the installation may take several trials. So, be patient and do multiple times if required. You may see may different types error while installing so correct those errors using AI or visit [stackoverflow website](https://stackoverflow.com/) to search the solutions from the data science community. 
+
+#### Dataset
+
+We use Fashion-MNIST image dataset (built directly into Keras, so no manual downloads are needed). It contains 70,000 grayscale product images (28 × 28 pixels) split into 60,000 training images and 10,000 test images. In @fig-fasion, we can see the grayscale images of each category:
+
+```{r}
+#| label: fig-fasion
+#| fig-cap: "5 Random Images from Each Category of Cloths | MNIST dataset available with keras3 package"
+
+library(keras3)
+library(dplyr)
+library(ggplot2)
+
+# 1. Load the Fashion-MNIST dataset
+fashion <- dataset_fashion_mnist()
+x_train <- fashion$train$x
+y_train <- fashion$train$y
+
+class_names <- c("T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
+                 "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot")
+
+```
+
+![](fashion.png)
+
+
