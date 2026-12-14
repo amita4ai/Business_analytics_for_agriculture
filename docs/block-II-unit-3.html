@@ -391,11 +391,226 @@ library(reticulate)
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> fashion<span class="sc">$</span>train<span class="sc">$</span>x</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> fashion<span class="sc">$</span>train<span class="sc">$</span>y</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>class_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"T-shirt/top"</span>, <span class="st">"Trouser"</span>, <span class="st">"Pullover"</span>, <span class="st">"Dress"</span>, <span class="st">"Coat"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Sandal"</span>, <span class="st">"Shirt"</span>, <span class="st">"Sneaker"</span>, <span class="st">"Bag"</span>, <span class="st">"Ankle boot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>x_test  <span class="ot">&lt;-</span> fashion<span class="sc">$</span>test<span class="sc">$</span>x</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>y_test  <span class="ot">&lt;-</span> fashion<span class="sc">$</span>test<span class="sc">$</span>y</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>class_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"T-shirt/top"</span>, <span class="st">"Trouser"</span>, <span class="st">"Pullover"</span>, <span class="st">"Dress"</span>, <span class="st">"Coat"</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Sandal"</span>, <span class="st">"Shirt"</span>, <span class="st">"Sneaker"</span>, <span class="st">"Bag"</span>, <span class="st">"Ankle boot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><img src="fashion.png" class="img-fluid"></p>
+<p>The data is divided into <code>x_train, y_train, x_test</code> and <code>y_test</code>. The dataset <code>x_train</code> contains the predictors i.e.&nbsp;images to train the deep learning model. The dataset <code>y_train</code> contains the corresponding label for each image.</p>
+<p>Similarly, the dataset <code>x_test</code> contains the images that are not shown to the deep learning model and used for evaluating the deep learning model. The dataset <code>y_test</code> contains the corresponding label for each image of the <code>x_test</code> dataset.</p>
+<p>Each image is made up of pixels. To color any image, three layers - Red, Blue and Green are combined together. These layers are called channels. To set the transparency, alpha channel is also added in the image. Image with only three channels are represented with RGB and with transparency channel it is represented with RGBa.</p>
+<p><img src="rgba.jfif" class="img-fluid"></p>
+<p>Each cell of three RGB channels have value between 0 and 255. The value 0 in pixel shows no color at all and 255 means full color in the pixel. If all RGB have 0,0,0 values in the cell, it makes black color and if all RGB have 255, 255, 255 in the cell, it makes pure white color. Transparency channel value zero represents complete transparency and value 255 represents complete opaque in the cell.</p>
+<p>In the next line of codes, we change the pixel value of each cell of images in train and test data between 0 and 1 by dividing the pixel value by 255.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> <span class="fu">array_reshape</span>(x_train <span class="sc">/</span> <span class="dv">255</span>, <span class="fu">c</span>(<span class="fu">nrow</span>(x_train), <span class="dv">28</span>, <span class="dv">28</span>, <span class="dv">1</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x_test  <span class="ot">&lt;-</span> <span class="fu">array_reshape</span>(x_test <span class="sc">/</span> <span class="dv">255</span>,  <span class="fu">c</span>(<span class="fu">nrow</span>(x_test), <span class="dv">28</span>, <span class="dv">28</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Images in the data are of 28X28 pixels with 1 transparency layer.</p>
+<p>Now, we build deep learning model:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">keras_model_sequential</span>(<span class="at">input_shape =</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">28</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># First convolutional block: detects basic edges and textures</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_conv_2d</span>(<span class="at">filters =</span> <span class="dv">32</span>, <span class="at">kernel_size =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>), <span class="at">activation =</span> <span class="st">"relu"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_max_pooling_2d</span>(<span class="at">pool_size =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Second convolutional block: combines edges into shapes (sleeves, soles, collars)</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_conv_2d</span>(<span class="at">filters =</span> <span class="dv">64</span>, <span class="at">kernel_size =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>), <span class="at">activation =</span> <span class="st">"relu"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_max_pooling_2d</span>(<span class="at">pool_size =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Flatten 2D feature maps into a 1D vector for classification</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_flatten</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">64</span>, <span class="at">activation =</span> <span class="st">"relu"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Output layer: 10 probabilities (one per clothing category)</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">10</span>, <span class="at">activation =</span> <span class="st">"softmax"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Let’s understand each layer of the deep learning model:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Layer in Code</th>
+<th style="text-align: left;">Output Shape</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>input_shape = c(28, 28, 1)</code></td>
+<td style="text-align: left;"><code>(28, 28, 1)</code></td>
+<td style="text-align: left;">Defines the entry format: a 28×28 pixel grid with 1 grayscale channel. No learning happens here.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>layer_conv_2d(filters = 32, kernel_size = c(3, 3), activation = "relu")</code></td>
+<td style="text-align: left;"><code>(26, 26, 32)</code></td>
+<td style="text-align: left;">Slides <strong>32</strong> different <code>3×3</code> pattern detectors across the image to spot basic edges, lines, and corners. <code>relu</code> sets negative values to <code>0</code> so the network can learn nonlinear patterns.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>layer_max_pooling_2d(pool_size = c(2, 2))</code></td>
+<td style="text-align: left;"><code>(13, 13, 32)</code></td>
+<td style="text-align: left;">Looks at every <code>2×2</code> patch and keeps only the <strong>highest value</strong>, cutting height and width in half while preserving the strongest detected edges.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>layer_conv_2d(filters = 64, kernel_size = c(3, 3), activation = "relu")</code></td>
+<td style="text-align: left;"><code>(11, 11, 64)</code></td>
+<td style="text-align: left;">Slides <strong>64</strong> new <code>3×3</code> filters across those 32 edge maps, combining simple edges into complex shapes like collars, sleeves, straps, or shoe soles.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>layer_max_pooling_2d(pool_size = c(2, 2))</code></td>
+<td style="text-align: left;"><code>(5, 5, 64)</code></td>
+<td style="text-align: left;">Shrinks the spatial size in half again (rounding down <code>11/2</code> to <code>5</code>), reducing computation and making the model less sensitive to slight shifts in item position.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>layer_flatten()</code></td>
+<td style="text-align: left;"><code>(1600)</code></td>
+<td style="text-align: left;">Unrolls the <code>5 × 5 × 64</code> 3D cube of numbers into a single flat 1D vector (<code>5 × 5 × 64 = 1,600</code> numbers) so standard dense layers can read it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>layer_dense(units = 64, activation = "relu")</code></td>
+<td style="text-align: left;"><code>(64)</code></td>
+<td style="text-align: left;">Connects all 1,600 extracted features to <strong>64 neurons</strong> that weigh which combinations of shapes indicate a specific clothing item.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>layer_dense(units = 10, activation = "softmax")</code></td>
+<td style="text-align: left;"><code>(10)</code></td>
+<td style="text-align: left;">Outputs <strong>10 numbers between 0 and 1 that sum to 1.0</strong> (<code>softmax</code>), representing the model’s predicted probability for each of the 10 clothing categories.</td>
+</tr>
+</tbody>
+</table>
+<p>In the code we can see that each layer is joined to the next layer using pipe operator <code>%&gt;%</code>. We can add more layers to improve the model but it will require more computing power.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Model: "sequential"
+┌───────────────────────────────────┬──────────────────────────┬───────────────
+│ Layer (type)                      │ Output Shape             │       Param # 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ conv2d (Conv2D)                   │ (None, 26, 26, 32)       │           320 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ max_pooling2d (MaxPooling2D)      │ (None, 13, 13, 32)       │             0 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ conv2d_1 (Conv2D)                 │ (None, 11, 11, 64)       │        18,496 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ max_pooling2d_1 (MaxPooling2D)    │ (None, 5, 5, 64)         │             0 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ flatten (Flatten)                 │ (None, 1600)             │             0 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ dense (Dense)                     │ (None, 64)               │       102,464 
+├───────────────────────────────────┼──────────────────────────┼───────────────
+│ dense_1 (Dense)                   │ (None, 10)               │           650 
+└───────────────────────────────────┴──────────────────────────┴───────────────
+ Total params: 121,930 (476.29 KB)
+ Trainable params: 121,930 (476.29 KB)
+ Non-trainable params: 0 (0.00 B)</code></pre>
+</div>
+</div>
+<p>We can see that with present model we built, the total parameters that will be computed are 2.43 lakh. If we add more layers, the amount of parameters increases exponentially and will require more processing power and RAM.</p>
+<p>Let’s run the model and check how it builds the history of accuracy and loss on both training an testing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Compile the Model</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>model <span class="sc">%&gt;%</span> <span class="fu">compile</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">optimizer =</span> <span class="st">"adam"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">loss =</span> <span class="st">"sparse_categorical_crossentropy"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">metrics =</span> <span class="fu">c</span>(<span class="st">"accuracy"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Train the Model (5 epochs runs quickly on a standard CPU)</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>history <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">fit</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  x_train, y_train,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">epochs =</span> <span class="dv">5</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">batch_size =</span> <span class="dv">128</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">validation_split =</span> <span class="fl">0.2</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Epoch 1/5
+375/375 - 14s - 37ms/step - accuracy: 0.7874 - loss: 0.6028 - val_accuracy: 0.8422 - val_loss: 0.4315
+Epoch 2/5
+375/375 - 11s - 28ms/step - accuracy: 0.8646 - loss: 0.3805 - val_accuracy: 0.8765 - val_loss: 0.3548
+Epoch 3/5
+375/375 - 10s - 28ms/step - accuracy: 0.8759 - loss: 0.3414 - val_accuracy: 0.8767 - val_loss: 0.3393
+Epoch 4/5
+375/375 - 10s - 28ms/step - accuracy: 0.8882 - loss: 0.3097 - val_accuracy: 0.8756 - val_loss: 0.3461
+Epoch 5/5
+375/375 - 11s - 28ms/step - accuracy: 0.8919 - loss: 0.2947 - val_accuracy: 0.8905 - val_loss: 0.3077</code></pre>
+</div>
+</div>
+<p>For robust model building, we split the data in 20% for testing and 80% training by setting <code>validation_split = 0.2</code>. The model building process is repeated 5 times with random split every time. The <code>batch_size</code> means model takes 128 images for processing at one time.</p>
+<p>The graph shows progress on two measures of model efficacy: accuracy and loss. Loss is the error model is making while predicting right label for the image. Accuracy is converse to loss, how much accurately model is classifying the images with label correctly.</p>
+<p>The blue line represent the accuracy derived on training data and green line represents the accuracy on validation data.</p>
+<p>The overall accuracy of the model on training set is 89.9% and on validation set is 89.12%.</p>
+<p>Now, let’s evaluate the model on test data which will split at the start:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Evaluate on Unseen Test Images</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">evaluate</span>(x_test, y_test, <span class="at">verbose =</span> <span class="dv">0</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test Accuracy:"</span>, <span class="fu">round</span>(score<span class="sc">$</span>accuracy <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Test Accuracy: 88.86 %</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Predict on a Single Test Image</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>preds <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">predict</span>(x_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, , , , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1/1 - 0s - 78ms/step</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>predicted_classes <span class="ot">&lt;-</span> class_names[<span class="fu">max.col</span>(preds)]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>actual_classes    <span class="ot">&lt;-</span> class_names[y_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Actual =</span> actual_classes, <span class="at">Predicted =</span> predicted_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Actual  Predicted
+1 Ankle boot Ankle boot
+2   Pullover   Pullover
+3    Trouser    Trouser
+4    Trouser    Trouser
+5      Shirt      Shirt</code></pre>
+</div>
+</div>
+<p>Let’s calculate confusion matrix to understand model performance better:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Predict probabilities across all 10,000 test images</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>test_probs <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">predict</span>(x_test, <span class="at">verbose =</span> <span class="dv">0</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Convert probabilities to predicted class names (1 to 10)</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>pred_labels <span class="ot">&lt;-</span> <span class="fu">factor</span>(class_names[<span class="fu">max.col</span>(test_probs)], <span class="at">levels =</span> class_names)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>true_labels <span class="ot">&lt;-</span> <span class="fu">factor</span>(class_names[y_test <span class="sc">+</span> <span class="dv">1</span>], <span class="at">levels =</span> class_names)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Create the raw 10x10 Confusion Matrix table</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>cm_table <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="at">Actual =</span> true_labels, <span class="at">Predicted =</span> pred_labels)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cm_table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Predicted
+Actual        T-shirt/top Trouser Pullover Dress Coat Sandal Shirt Sneaker Bag
+  T-shirt/top         890       0       16    15    6      2    57       0  14
+  Trouser               3     965        1    20    6      0     2       0   3
+  Pullover             15       0      832     7   77      0    63       0   6
+  Dress                22       3       16   857   61      0    27       0  14
+  Coat                  1       1       50    11  879      0    53       0   5
+  Sandal                0       0        0     1    0    964     0      23   2
+  Shirt               174       0       79    15  102      0   600       0  30
+  Sneaker               0       0        0     0    0      8     0     970   3
+  Bag                   1       0        3     1    6      1     2       4 982
+  Ankle boot            0       0        0     0    0      4     0      48   1
+             Predicted
+Actual        Ankle boot
+  T-shirt/top          0
+  Trouser              0
+  Pullover             0
+  Dress                0
+  Coat                 0
+  Sandal              10
+  Shirt                0
+  Sneaker             19
+  Bag                  0
+  Ankle boot         947</code></pre>
+</div>
+</div>
 
 
 </section>

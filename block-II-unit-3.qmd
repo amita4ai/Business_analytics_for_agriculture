@@ -1,4 +1,4 @@
-# Bblock II Unit 3
+# Block II Unit 3
 
 :::{.callout title = "Chapter Outline"}
 
@@ -236,7 +236,7 @@ When installing python, keep wifi connection and the installation may take sever
 
 We use Fashion-MNIST image dataset (built directly into Keras, so no manual downloads are needed). It contains 70,000 grayscale product images (28 × 28 pixels) split into 60,000 training images and 10,000 test images. In @fig-fasion, we can see the grayscale images of each category:
 
-```{r}
+```{r , cache=TRUE}
 #| label: fig-fasion
 #| fig-cap: "5 Random Images from Each Category of Cloths | MNIST dataset available with keras3 package"
 
@@ -248,6 +248,8 @@ library(ggplot2)
 fashion <- dataset_fashion_mnist()
 x_train <- fashion$train$x
 y_train <- fashion$train$y
+x_test  <- fashion$test$x
+y_test  <- fashion$test$y
 
 class_names <- c("T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
                  "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot")
@@ -255,5 +257,136 @@ class_names <- c("T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
 ```
 
 ![](fashion.png)
+
+The data is divided into `x_train, y_train, x_test` and `y_test`. The dataset `x_train` contains the predictors i.e. images to train the deep learning model. The dataset `y_train` contains the corresponding label for each image. 
+
+Similarly, the dataset `x_test` contains the images that are not shown to the deep learning model and used for evaluating the deep learning model. The dataset `y_test` contains the corresponding label for each image of the `x_test` dataset. 
+
+Each image is made up of pixels. To color any image, three layers - Red, Blue and Green are combined together. These layers are called channels. To set the transparency, alpha channel is also added in the image. Image with only three channels are represented with RGB and with transparency channel it is represented with RGBa. 
+
+![](rgba.jfif)
+
+
+Each cell of three RGB channels have value between 0 and 255. The value 0 in pixel shows no color at all and 255 means full color in the pixel. If all RGB have 0,0,0 values in the cell, it makes black color and if all RGB have 255, 255, 255 in the cell, it makes pure white color. Transparency channel value zero represents complete transparency and value 255 represents complete opaque in the cell. 
+
+In the next line of codes, we change the pixel value of each cell of images in train and test data between 0 and 1 by dividing the pixel value by 255.
+
+```{r}
+
+x_train <- array_reshape(x_train / 255, c(nrow(x_train), 28, 28, 1))
+
+x_test  <- array_reshape(x_test / 255,  c(nrow(x_test), 28, 28, 1))
+
+```
+
+Images in the data are of 28X28 pixels with 1 transparency layer. 
+
+Now, we build deep learning model:
+
+```{r , cache=TRUE}
+
+model <- keras_model_sequential(input_shape = c(28, 28, 1)) %>%
+  # First convolutional block: detects basic edges and textures
+  layer_conv_2d(filters = 32, kernel_size = c(3, 3), activation = "relu") %>%
+  layer_max_pooling_2d(pool_size = c(2, 2)) %>%
+  
+  # Second convolutional block: combines edges into shapes (sleeves, soles, collars)
+  layer_conv_2d(filters = 64, kernel_size = c(3, 3), activation = "relu") %>%
+  layer_max_pooling_2d(pool_size = c(2, 2)) %>%
+  
+  # Flatten 2D feature maps into a 1D vector for classification
+  layer_flatten() %>%
+  layer_dense(units = 64, activation = "relu") %>%
+  
+  # Output layer: 10 probabilities (one per clothing category)
+  layer_dense(units = 10, activation = "softmax")
+
+```
+
+Let's understand each layer of the deep learning model:
+
+| Layer in Code | Output Shape | What It Does |
+|:---|:---|:---|
+| `input_shape = c(28, 28, 1)` | `(28, 28, 1)` | Defines the entry format: a 28×28 pixel grid with 1 grayscale channel. No learning happens here. |
+| `layer_conv_2d(filters = 32, kernel_size = c(3, 3), activation = "relu")` | `(26, 26, 32)` | Slides **32** different `3×3` pattern detectors across the image to spot basic edges, lines, and corners. `relu` sets negative values to `0` so the network can learn nonlinear patterns. |
+| `layer_max_pooling_2d(pool_size = c(2, 2))` | `(13, 13, 32)` | Looks at every `2×2` patch and keeps only the **highest value**, cutting height and width in half while preserving the strongest detected edges. |
+| `layer_conv_2d(filters = 64, kernel_size = c(3, 3), activation = "relu")` | `(11, 11, 64)` | Slides **64** new `3×3` filters across those 32 edge maps, combining simple edges into complex shapes like collars, sleeves, straps, or shoe soles. |
+| `layer_max_pooling_2d(pool_size = c(2, 2))` | `(5, 5, 64)` | Shrinks the spatial size in half again (rounding down `11/2` to `5`), reducing computation and making the model less sensitive to slight shifts in item position. |
+| `layer_flatten()` | `(1600)` | Unrolls the `5 × 5 × 64` 3D cube of numbers into a single flat 1D vector (`5 × 5 × 64 = 1,600` numbers) so standard dense layers can read it. |
+| `layer_dense(units = 64, activation = "relu")` | `(64)` | Connects all 1,600 extracted features to **64 neurons** that weigh which combinations of shapes indicate a specific clothing item. |
+| `layer_dense(units = 10, activation = "softmax")` | `(10)` | Outputs **10 numbers between 0 and 1 that sum to 1.0** (`softmax`), representing the model's predicted probability for each of the 10 clothing categories. |
+
+In the code we can see that each layer is joined to the next layer using pipe operator `%>%`. We can add more layers to improve the model but it will require more computing power. 
+
+```{r}
+
+summary(model)
+
+```
+
+We can see that with present model we built, the total parameters that will be computed are 2.43 lakh. If we add more layers, the amount of parameters increases exponentially and will require more processing power and RAM.  
+
+Let's run the model and check how it builds the history of accuracy and loss on both training an testing. 
+
+```{r , cache=TRUE}
+
+# 4. Compile the Model
+model %>% compile(
+  optimizer = "adam",
+  loss = "sparse_categorical_crossentropy",
+  metrics = c("accuracy")
+)
+
+# 5. Train the Model (5 epochs runs quickly on a standard CPU)
+history <- model %>% fit(
+  x_train, y_train,
+  epochs = 5,
+  batch_size = 128,
+  validation_split = 0.2
+)
+
+```
+
+For robust model building, we split the data in 20% for testing and 80% training by setting `validation_split = 0.2`. The model building process is repeated 5 times with random split every time. The `batch_size` means model takes 128 images for processing at one time.  
+
+The graph shows progress on two measures of model efficacy: accuracy and loss. Loss is the error model is making while predicting right label for the image. Accuracy is converse to loss, how much accurately model is classifying the images with label correctly.
+
+The blue line represent the accuracy derived on training data and green line represents the accuracy on validation data. 
+
+The overall accuracy of the model on training set is 89.9% and on validation set is 89.12%. 
+
+Now, let's evaluate the model on test data which will split at the start:
+
+```{r}
+
+# 6. Evaluate on Unseen Test Images
+score <- model %>% evaluate(x_test, y_test, verbose = 0)
+cat("Test Accuracy:", round(score$accuracy * 100, 2), "%\n")
+
+# 7. Predict on a Single Test Image
+preds <- model %>% predict(x_test[1:5, , , , drop = FALSE])
+predicted_classes <- class_names[max.col(preds)]
+actual_classes    <- class_names[y_test[1:5] + 1]
+
+data.frame(Actual = actual_classes, Predicted = predicted_classes)
+
+```
+
+Let's calculate confusion matrix to understand model performance better:
+
+```{r}
+
+# 1. Predict probabilities across all 10,000 test images
+test_probs <- model %>% predict(x_test, verbose = 0)
+
+# 2. Convert probabilities to predicted class names (1 to 10)
+pred_labels <- factor(class_names[max.col(test_probs)], levels = class_names)
+true_labels <- factor(class_names[y_test + 1], levels = class_names)
+
+# 3. Create the raw 10x10 Confusion Matrix table
+cm_table <- table(Actual = true_labels, Predicted = pred_labels)
+print(cm_table)
+
+```
 
 
