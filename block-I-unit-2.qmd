@@ -599,9 +599,9 @@ Use any inbuilt dataset in R and create 5 different visuals using `ggplot2` pack
 
 ### 3D static Plots, 3D Interactive Plots and Map Plots
 
-Sometimes, we need 3D plots to explain complext relationship. To build interactive 3D plots, we can use  libraries - `plotly`, `rgl`,`rayshader`, `threejs`, and `echarts4r`. To build static 3D charts, we can use libraries - `plot3D`, `scatterplot3d`, and `lattice`. 
+Sometimes, we need 3D plots to explain complext relationship. To build interactive 3D plots, we can use libraries - `plotly`, `rgl`,`rayshader`, `threejs`, and `echarts4r`. To build static 3D charts, we can use libraries - `plot3D`, `scatterplot3d`, and `lattice`.
 
-A special category of plots are map based plots mostly used in GIS based plots. For geo-spatial plots, we can use libraries - `leaflet`, `'tmap`, `mapview`, `mapdeck` and `plotly`. 
+A special category of plots are map based plots mostly used in GIS based plots. For geo-spatial plots, we can use libraries - `leaflet`, `'tmap`, `mapview`, `mapdeck` and `plotly`.
 
 We will use `plotly` library to make 3D static, 3D Interactive and Map Plot:
 
@@ -644,7 +644,7 @@ scatter3D(
 
 ```
 
-To change to view of the plot, you van manipulate `theta` and `phi` parameters of the plot command chunck. Experiment with `theta` values - 25, 45, 90, 120 and `phi` values - 5,10,30,50,60 and see how 3D plto changes.  
+To change to view of the plot, you van manipulate `theta` and `phi` parameters of the plot command chunck. Experiment with `theta` values - 25, 45, 90, 120 and `phi` values - 5,10,30,50,60 and see how 3D plto changes.
 
 Now, we make an interactive 3D plot:
 
@@ -687,7 +687,6 @@ fig <- plot_ly(
 fig
 
 ```
-
 
 ### Animation Plots
 
@@ -752,7 +751,7 @@ p1 <- ggplot(gapminder,
 
 ![](gapminder_bubbles.gif)
 
-Here, we can see how Life Expectancy and GDP of the continents is shifting as the time period progresses (See in the title of the plot) and Size of the circle represents the population size at a specific year. The trail of the circle shows the direction of the movement. 
+Here, we can see how Life Expectancy and GDP of the continents is shifting as the time period progresses (See in the title of the plot) and Size of the circle represents the population size at a specific year. The trail of the circle shows the direction of the movement.
 
 ```{r}
 
@@ -802,8 +801,7 @@ p2 <- ggplot() +
 
 ```
 
-![](wine_quantile_sweep.gif)
-Here, we can see the quantile regression in action. The regression line shifts as per the quality score of the wine. As line moves, the correlation between Alcohol (% val) and Quality Score as per thie shift in Quality Score is shown innthe title of the animated plot. 
+![](wine_quantile_sweep.gif) Here, we can see the quantile regression in action. The regression line shifts as per the quality score of the wine. As line moves, the correlation between Alcohol (% val) and Quality Score as per thie shift in Quality Score is shown innthe title of the animated plot.
 
 ### Map Plot
 
@@ -862,7 +860,7 @@ map
 
 ```
 
-Here, we map India's population Vs. State and this map is interactive. 
+Here, we map India's population Vs. State and this map is interactive.
 
 Apart from this, there are many packages we can use to make stunning advance level graphics. Package `rayshader` is useful to build fantastic 3D interactive plots with sum light effects. It is extensively used in urban planning. A sample picture from `rayshader` is shown here:
 
@@ -870,15 +868,14 @@ Apart from this, there are many packages we can use to make stunning advance lev
 
 To see how sun light angle interacts with this 3D plot, [click here](https://www.rayshader.com/)
 
-Here is the profile of Milo who is an data visualisation expert uses `rayshader` package and earn decent income while working at home. Visit his website to take inspiration - [Click Here](https://milosmakesmaps.com/en-inr). 
+Here is the profile of Milo who is an data visualisation expert uses `rayshader` package and earn decent income while working at home. Visit his website to take inspiration - [Click Here](https://milosmakesmaps.com/en-inr).
 
 Check insipring profile of Data Visualization Expert - Pat Schloss: [Click Here](https://www.youtube.com/c/riffomonasproject).
 
 You can gain advance level visualization skills to build fantastic career as a Data Visualization Expert.
 
-
 | Level | Category | Package | Primary Use Case |
-| :--- | :--- | :--- | :--- |
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | **Basic** | Core Plotting | `graphics` | Built-in base R plotting (`plot()`, `hist()`, `boxplot()`). |
 | **Basic** | Multivariate | `lattice` | Built-in Trellis graphics for conditioned multi-panel plots. |
 | **Basic** | Grammar of Graphics | `ggplot2` | Industry-standard layered plotting system. |
@@ -910,7 +907,6 @@ You can gain advance level visualization skills to build fantastic career as a D
 | **Interactive & Spatial** | 3D Rendering | `rayshader` | Transforms 2D maps and `ggplot2` charts into ray-traced 3D models. |
 | **Interactive & Spatial** | Web Dashboards | `shiny` | Builds full reactive web applications and interactive data dashboards. |
 | **Tables as Viz** | Styled Tables | `gt` & `gtExtras` | Creates publication tables with embedded sparklines and bar charts. |
-
 
 ------------------------------------------------------------------------
 

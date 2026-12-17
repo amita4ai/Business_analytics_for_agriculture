@@ -318,12 +318,12 @@ window.Quarto = {
 <ul>
 <li>Bivariate model and Multivariate model</li>
 </ul>
-<p><code>Bivariate model</code> is used when you have only one predictor variable (X) to estimate or classify Y, see <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>.</p>
+<p><code>Bivariate model</code> is used when you have only one predictor variable (X) to estimate or classify Y, see <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span class="quarto-unresolved-ref">eq-bivariate</span></a>.</p>
 <p><span id="eq-bivariate"><span class="math display">\[ Y = \beta_0 + \beta_1 * X + e  \tag{8.1}\]</span></span></p>
-<p>In <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>:</p>
+<p>In <a href="#eq-bivariate" class="quarto-xref">Equation&nbsp;<span class="quarto-unresolved-ref">eq-bivariate</span></a>:</p>
 <p><span class="math inline">\(Y\)</span> = Manifest/decision variable <span class="math inline">\(\beta_0\)</span> = Intercept <span class="math inline">\(\beta_1\)</span> = Regression Coefficient <span class="math inline">\(X\)</span> = Predictor variable <span class="math inline">\(e\)</span> = Error Term (Difference between predicted <span class="math inline">\(Y\)</span> and actual <span class="math inline">\(Y\)</span>)</p>
 <p>The Y and X are given in the training dataset. We estimate intercept and regression coefficient using a machine learning algorithm. The error term is calculated by deducting the predicted <span class="math inline">\(Y\)</span> from actual <span class="math inline">\(Y\)</span>.</p>
-<p>Let’s say, we get following bivariate model, see <a href="#eq-fitted" class="quarto-xref">Equation&nbsp;<span>8.2</span></a>:</p>
+<p>Let’s say, we get following bivariate model, see <a href="#eq-fitted" class="quarto-xref">Equation&nbsp;<span class="quarto-unresolved-ref">eq-fitted</span></a>:</p>
 <p><span id="eq-fitted"><span class="math display">\[ \hat{Y} = 2 + 3X  \tag{8.2}\]</span></span></p>
 <p>Now, we calculate <span class="math inline">\(\hat{Y}\)</span> and compare ith with actual Y:</p>
 <table class="caption-top table">
@@ -382,7 +382,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p>We see that there is always be difference between predicted <span class="math inline">\(Y\)</span> and actual <span class="math inline">\(Y\)</span> and we can not achieve 100% accuracy, there will always be some residual error.</p>
-<p>We can not remove the error completely no matter whatsover machine learning algorithm we apply however we can substantially reduce the error term by using multiple regression model. In multiple regression model, we one than one predictor is used to estimate <span class="math inline">\(Y\)</span>, see <a href="#eq-multi" class="quarto-xref">Equation&nbsp;<span>8.3</span></a>:</p>
+<p>We can not remove the error completely no matter whatsover machine learning algorithm we apply however we can substantially reduce the error term by using multiple regression model. In multiple regression model, we one than one predictor is used to estimate <span class="math inline">\(Y\)</span>, see <a href="#eq-multi" class="quarto-xref">Equation&nbsp;<span class="quarto-unresolved-ref">eq-multi</span></a>:</p>
 <p><span id="eq-multi"><span class="math display">\[ Y = \beta_0 + \beta_1 * X_1 + \beta_2 * X_2 + \beta_3 * X_3 + ....... + \beta_{n-1} * X_{n-1} + \beta_n * X_n + e           \tag{8.3}\]</span></span></p>
 <p>Remember that it is not guaranteed that the error reduces by introducing more number of predictors in the model equation but this generally reduces the error because variation in <span class="math inline">\(Y\)</span> can not be fully explained by just one predictor (<span class="math inline">\(X\)</span>). Generally, there are multiple predictors introduce variance in the <span class="math inline">\(Y\)</span>.</p>
 <div class="callout callout-style-simple callout-none no-icon callout-titled" title="Assignment">
@@ -398,14 +398,14 @@ window.Quarto = {
 <p>“Discuss the predictors for Gomato’s decline in orders post Diwali festival and surge in orders with”Twiggy”.</p>
 </div>
 </div>
-<p>Sometimes, even multiple regression model does not help in reducing errors. Then, we resort to using multiple models for the same dataset, set of <span class="math inline">\(Y\)</span> and predictors <span class="math inline">\(X_i\)</span>. Let’s say we get 11 models from different machine learning models using the same dataset as shown in <span class="quarto-unresolved-ref">?fig-multiplemodels</span>:</p>
-<p><img src="multiple.jfif" id="fig-multiplemodels" class="img-fluid"> In <span class="quarto-unresolved-ref">?fig-multiplemodels</span>, each model using a machine learning algorithm trains on predictors and Y given and create the predicted Y using a specific method (averaging, voting, weighted average,etc.). Check the <span class="quarto-unresolved-ref">?fig-multiple2</span>:</p>
+<p>Sometimes, even multiple regression model does not help in reducing errors. Then, we resort to using multiple models for the same dataset, set of <span class="math inline">\(Y\)</span> and predictors <span class="math inline">\(X_i\)</span>. Let’s say we get 11 models from different machine learning models using the same dataset as shown in <a href="#fig-multiplemodels" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-multiplemodels</span></a>:</p>
+<p><img src="multiple.jfif" id="fig-multiplemodels" class="img-fluid"> In <a href="#fig-multiplemodels" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-multiplemodels</span></a>, each model using a machine learning algorithm trains on predictors and Y given and create the predicted Y using a specific method (averaging, voting, weighted average,etc.). Check the <a href="#fig-multiple2" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-multiple2</span></a>:</p>
 <p><img src="single2multiple.jpg" id="fig-multiple2" class="img-fluid"> Now, let’s understand the multiple machine learning model and ensemble model in detail.</p>
 </section>
 <section id="multiple-machine-learning-models-and-ensemble-models" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="multiple-machine-learning-models-and-ensemble-models"><span class="header-section-number">8.2</span> Multiple Machine Learning Models and Ensemble Models</h2>
 <p>So far, we have understood how to apply single model on the dataset. Now, we apply multiple models on same dataset. We will cover support vector machines, naïve Bayes, nearest neighbors, decision trees,random forest, and ensemble methods. We will not go into mathematical complexity of these models as it is beyond the coverage of the syllabus. If anyone interested in learning these algorithms in depth, I suggest you can enrol in NTPEL courses.</p>
-<p>Once models are built it is not not necessary that the model will not make error in predicting <span class="math inline">\(Y\)</span>. The error may come due to many factors but we always aim to reduce the error so that predicted <span class="math inline">\(Y\)</span> becomes as close as possible to actual <span class="math inline">\(Y\)</span>. To improve the model performance, we will also use k-fold validation and gradient boosting algorithm. K-fold validation means we will rerun the model building K times (K-folds) and in each run, we will split the dataset through stratified random sampling, see <a href="#fig-folds" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>:</p>
+<p>Once models are built it is not not necessary that the model will not make error in predicting <span class="math inline">\(Y\)</span>. The error may come due to many factors but we always aim to reduce the error so that predicted <span class="math inline">\(Y\)</span> becomes as close as possible to actual <span class="math inline">\(Y\)</span>. To improve the model performance, we will also use k-fold validation and gradient boosting algorithm. K-fold validation means we will rerun the model building K times (K-folds) and in each run, we will split the dataset through stratified random sampling, see <a href="#fig-folds" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-folds</span></a>:</p>
 <div id="fig-folds" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-folds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

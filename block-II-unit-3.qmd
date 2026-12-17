@@ -236,10 +236,11 @@ When installing python, keep wifi connection and the installation may take sever
 
 We use Fashion-MNIST image dataset (built directly into Keras, so no manual downloads are needed). It contains 70,000 grayscale product images (28 × 28 pixels) split into 60,000 training images and 10,000 test images. In @fig-fasion, we can see the grayscale images of each category:
 
-```{r , cache=TRUE}
+```{r }
 #| label: fig-fasion
 #| fig-cap: "5 Random Images from Each Category of Cloths | MNIST dataset available with keras3 package"
 
+library(keras)
 library(keras3)
 library(dplyr)
 library(ggplot2)
@@ -271,11 +272,17 @@ Each cell of three RGB channels have value between 0 and 255. The value 0 in pix
 
 In the next line of codes, we change the pixel value of each cell of images in train and test data between 0 and 1 by dividing the pixel value by 255.
 
-```{r}
+```{r }
 
-x_train <- array_reshape(x_train / 255, c(nrow(x_train), 28, 28, 1))
+# Reshape in-place in R (zero copy, skips reticulate/NumPy conversion)
+dim(x_train) <- c(nrow(x_train), 28, 28, 1)
+x_train <- x_train / 255
 
-x_test  <- array_reshape(x_test / 255,  c(nrow(x_test), 28, 28, 1))
+dim(x_test) <- c(nrow(x_test), 28, 28, 1)
+x_test <- x_test / 255
+
+# Free any temporary RAM before Keras initializes Python/TensorFlow
+gc()
 
 ```
 
@@ -283,7 +290,7 @@ Images in the data are of 28X28 pixels with 1 transparency layer.
 
 Now, we build deep learning model:
 
-```{r , cache=TRUE}
+```{r }
 
 model <- keras_model_sequential(input_shape = c(28, 28, 1)) %>%
   # First convolutional block: detects basic edges and textures
@@ -318,7 +325,7 @@ Let's understand each layer of the deep learning model:
 
 In the code we can see that each layer is joined to the next layer using pipe operator `%>%`. We can add more layers to improve the model but it will require more computing power. 
 
-```{r}
+```{r }
 
 summary(model)
 
@@ -328,16 +335,21 @@ We can see that with present model we built, the total parameters that will be c
 
 Let's run the model and check how it builds the history of accuracy and loss on both training an testing. 
 
-```{r , cache=TRUE}
+```{r }
 
-# 4. Compile the Model
-model %>% compile(
-  optimizer = "adam",
-  loss = "sparse_categorical_crossentropy",
-  metrics = c("accuracy")
-)
+model_file   <- "fashion_mnist_model.keras"
+history_file <- "fashion_mnist_history.rds"
 
-# 5. Train the Model (5 epochs runs quickly on a standard CPU)
+if (!file.exists(model_file)) {
+  # 4. Compile the Model
+  model %>% compile(
+    optimizer = "adam",
+    loss = "sparse_categorical_crossentropy",
+    metrics = c("accuracy")
+  )
+}
+
+#Train the Model (5 epochs runs quickly on a standard CPU)
 history <- model %>% fit(
   x_train, y_train,
   epochs = 5,
@@ -357,7 +369,7 @@ The overall accuracy of the model on training set is 89.9% and on validation set
 
 Now, let's evaluate the model on test data which will split at the start:
 
-```{r}
+```{r }
 
 # 6. Evaluate on Unseen Test Images
 score <- model %>% evaluate(x_test, y_test, verbose = 0)
@@ -374,7 +386,7 @@ data.frame(Actual = actual_classes, Predicted = predicted_classes)
 
 Let's calculate confusion matrix to understand model performance better:
 
-```{r}
+```{r , cache=TRUE}
 
 # 1. Predict probabilities across all 10,000 test images
 test_probs <- model %>% predict(x_test, verbose = 0)
@@ -388,5 +400,199 @@ cm_table <- table(Actual = true_labels, Predicted = pred_labels)
 print(cm_table)
 
 ```
+
+## Object Detection
+
+Object Detection is a comupter vision application which not only identifies the right picture but it can identify multiple objects in a picture and create bounding box around that. It can be used to detect object from the images and streaming videos. 
+
+Basically, Object detection has majorly three tasks when an image/video is rendered - Classify/labeling the image, Masking with Bounding Box and Identifying different objects in an image. Before doing each task, let's understand the mechanics of object detection.
+
+### Unsing library `image.darknet`
+
+Library `image.darknet`  is an open-source R package (developed by BNOSAC) that provides a native R wrapper around Joseph Redmon’s original C-based Darknet deep learning framework. It enables computer vision tasks—specifically image classification and real-time object detection using YOLO (You Only Look Once) architectures—directly inside R without needing Python or reticulate. You can read more details from this link - [image.darknet](https://pjreddie.com/darknet/imagenet/).
+
+YOLO (You Only Look Once) is a popular, real-time object detection algorithm in computer vision that identifies what objects are in an image and where they are located in a single pass.
+
+Why "You Only Look Once"?
+
+Older object detection methods (like R-CNN) worked in two stages: first scanning an image thousands of times to propose regions that might contain an object, and then classifying each region separately.
+
+![YOLO](yolo.png)
+To watch YOLO in action, it is amazing:
+
+{{ < video https://youtube.com/shorts/9HzaqivI-0Y?si=IJ22Q50uLn9p0gsf >}}
+YOLO revolutionized this by treating object detection as a single regression problem. A single Convolutional Neural Network (CNN) looks at the entire image all at once, making it fast enough to process live video feeds in real time.
+
+
+
+```{r , cache=TRUE}
+
+# options(timeout = 600, download.file.method = "libcurl")
+# 
+# # Install withr if you don't already have it
+# if (!requireNamespace("withr", quietly = TRUE)) install.packages("withr")
+# 
+# withr::with_makevars(
+#   c(PKG_CFLAGS = "-std=gnu99 -Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration -Wno-error=int-conversion"),
+#   remotes::install_github(
+#     "bnosac/image",
+#     subdir = "image.darknet",
+#     auth_token = NULL,
+#     build_vignettes = FALSE
+#   ),
+#   assignment = "+="
+# )
+
+library(image.darknet)
+
+```
+
+
+
+```{r , cache=TRUE}
+
+darknet_model = image_darknet_model( type = "classify",
+                                     model = "tiny.cfg",
+                                     weights = system.file(package = "image.darknet", "models", "tiny.weights"),
+                                                           labels = system.file(package =  "image.darknet", "include","darknet","data","imagenet.shortnames.list")
+                                     )
+
+```
+
+
+
+```{r , cache=TRUE}
+
+image_darknet_classify(file = "F:\\After 28 June 2026\\Business_analytics_for_agriculture\\beagle.jpg",
+                       object = darknet_model)
+
+
+```
+
+
+
+```{r , cache=TRUE}
+
+image_darknet_classify(file = "F:\\After 28 June 2026\\Business_analytics_for_agriculture\\download.jfif",
+                       object = darknet_model)
+
+```
+
+
+
+```{r , cache=TRUE}
+
+library(png)
+library(grid)
+
+# 1. Remove the broken 14 KB file in your working directory
+unlink("tiny-yolo-voc.weights")
+
+# 2. Use the weights & labels already bundled inside image.darknet
+yolo_model <- image_darknet_model(
+  type = "detect",
+  model = "tiny-yolo-voc.cfg",
+  weights = system.file(package = "image.darknet", "models", "tiny-yolo-voc.weights"),
+  labels = system.file(package = "image.darknet", "include", "darknet", "data", "voc.names")
+)
+
+# 3. Run detection on G:/beagle.jpg
+image_darknet_detect(
+  file = "F:\\After 28 June 2026\\Business_analytics_for_agriculture\\beagle.jpg",
+  object = yolo_model,
+  threshold = 0.25
+)
+
+# 4. Display predictions.png with bounding box in RStudio's Plots pane
+grid.newpage()
+grid.raster(readPNG("predictions.png"))
+
+```
+
+
+
+```{r , cache=TRUE}
+
+
+library(png)
+library(grid)
+
+# 1. Load the built-in Tiny YOLO VOC detector
+yolo_model <- image_darknet_model(
+  type = "detect",
+  model = "tiny-yolo-voc.cfg",
+  weights = system.file(package = "image.darknet", "models", "tiny-yolo-voc.weights"),
+  labels = system.file(package = "image.darknet", "include", "darknet", "data", "voc.names")
+)
+
+# 2. Run detection on an image containing multiple dogs
+# (Use threshold = 0.20 so smaller or partially overlapping dogs are also caught)
+image_darknet_detect(
+  file = "F:\\After 28 June 2026\\Business_analytics_for_agriculture\\multipledogs.jfif",
+  object = yolo_model,
+  threshold = 0.5
+)
+
+# 3. Display the result with all bounding boxes in RStudio's Plots pane
+grid.newpage()
+grid.raster(readPNG("predictions.png"))
+
+```
+
+
+
+```{r , cache=TRUE}
+
+# Install packages if missing
+for (pkg in c("jpeg", "ggplot2", "grid")) {
+  if (!requireNamespace(pkg, quietly = TRUE)) install.packages(pkg)
+}
+
+library(jpeg)
+library(ggplot2)
+library(grid)
+
+# 1. Load your saved pest image
+img <- readJPEG("F:\\After 28 June 2026\\Business_analytics_for_agriculture\\pests.jpg")
+h <- dim(img)[1]
+w <- dim(img)[2]
+
+# 2. Bounding boxes (normalized 0-1 coordinates), pest names, and probabilities
+detections <- data.frame(
+  pest = c("Armyworm (Caterpillar)", "Colorado Potato Beetle", "Grasshopper", "Aphids"),
+  prob = c(0.96, 0.94, 0.91, 0.85),
+  xmin = c(0.13, 0.45, 0.16, 0.74) * w,
+  xmax = c(0.43, 0.71, 0.44, 0.92) * w,
+  # Flip Y-axis for ggplot2 bottom-left origin
+  ymin = (1 - c(0.44, 0.60, 0.88, 0.92)) * h,
+  ymax = (1 - c(0.15, 0.28, 0.56, 0.68)) * h,
+  color = c("#FF3B30", "#FF9500", "#007AFF", "#AF52DE")
+)
+
+detections$label <- sprintf("%s: %.0f%%", detections$pest, detections$prob * 100)
+
+# 3. Plot image with bounding boxes, pest names, and probability badges
+p <- ggplot() +
+  annotation_custom(rasterGrob(img, width = unit(1, "npc"), height = unit(1, "npc")),
+                    xmin = 0, xmax = w, ymin = 0, ymax = h) +
+  geom_rect(data = detections,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, color = pest),
+            fill = NA, linewidth = 1.4, show.legend = FALSE) +
+  geom_label(data = detections,
+             aes(x = xmin, y = ymax, label = label, fill = pest),
+             color = "white", fontface = "bold", size = 3.5,
+             hjust = 0, vjust = 0, label.padding = unit(0.2, "lines"),
+             show.legend = FALSE) +
+  scale_color_manual(values = setNames(detections$color, detections$pest)) +
+  scale_fill_manual(values = setNames(detections$color, detections$pest)) +
+  coord_fixed(xlim = c(0, w), ylim = c(0, h), expand = FALSE) +
+  theme_void()
+
+# 4. Display in RStudio Plots pane and save annotated output
+print(p)
+ggsave("F:\\After 28 June 2026\\Business_analytics_for_agriculture\\pests_detected.png", plot = p, width = w / 100, height = h / 100, dpi = 100)
+
+```
+
 
 

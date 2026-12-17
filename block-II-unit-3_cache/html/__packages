@@ -2,4 +2,6 @@ ggplot2
 gganimate
 dplyr
 reticulate
+keras
 keras3
+image.darknet
