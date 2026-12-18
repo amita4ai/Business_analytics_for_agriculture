@@ -401,3 +401,4 @@ print(cm_table)
 
 ```
 
+We can see that CNN model has decent accuracy (~90%) 
