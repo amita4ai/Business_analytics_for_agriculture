@@ -1,0 +1,58 @@
+# Block II Unit 3 Part 3
+
+:::{.callout title = "Chapter Outline"}
+
+Gradient descent optimization for loss function, regularization L1 and L2, feed forward neural nets, back propagation, recurrent neural nets, convolutional neural nets, reinforcement neural net, concurrent net, introduction to IoT.
+
+:::
+
+## Gradient Decent Optimization
+
+A deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error). 
+
+![](gradient.webp)
+Source: https://www.geeksforgeeks.org/machine-learning/different-variants-of-gradient-descent/
+
+In the image, we see Y measuring Cost (Loss) and X measuring theta represent parameters of the model. Theta is the deduction introduced after n iteration of gradient decent. Magnitude of theta gets smaller and smaller as the model improves and at the the lowest point of plot, no further improvement is possible subject to the model architecture. If we change the model architecture, the lowest point shifts. The cost (Y axis) is basically the error model is making. 
+
+At the start, cost is high and as the theta reduces after n trials, the cost reduces. The gap between two iteration of gradient boosting is decided by the learning rate. 
+
+An optimal learning rate is important to get the minimum possible cost. If learning rate is more than optimal learning rate, the model may not reach its minimum cost level and if learning rate is lower than optimal learning rate, the process becomes too slow and will take longer time to reach and will need higher computing power due to increase in number of iterations.  
+
+## L1 and L2 Regularisation
+
+*L1 and L2 regularization are techniques used to prevent a machine learning model from overfitting by adding a penalty for overly large weights to the loss function.*
+
+When a model memorizes training data too closely—picking up random noise instead of the true pattern—it performs poorly on new data. Regularization acts like a "complexity tax" during training (such as during gradient descent), forcing the model to keep its weights small and simple.
+
+### How They Work
+
+Instead of only minimizing prediction error, the model minimizes a combined objective:
+
+$$\text{Total Loss} = \text{Prediction Error} + \lambda \times \text{Weight Penalty}$$
+
+* **$\lambda$ (Lambda):** A tuning parameter that controls how strict the penalty is. A higher $\lambda$ forces simpler models.
+
+### L1 Regularization (Lasso)
+
+* **The Penalty:** Adds the **sum of the absolute values** of the weights ($\lambda \sum |w|$).
+* **Simple Analogy:** Imagine packing a suitcase with a strict item-count limit. To fit everything in, you have to completely leave behind non-essential items.
+* **Key Effect (Feature Selection):** L1 pushes the weights of less important features all the way down to **exact zero**. This effectively deletes useless features from the model, making it smaller and easier to interpret.
+
+### L2 Regularization (Ridge)
+
+* **The Penalty:** Adds the **sum of the squared values** of the weights ($\lambda \sum w^2$).
+* **Simple Analogy:** Imagine packing a suitcase where heavy items are taxed exponentially. Instead of bringing one massive brick, you bring several tiny pebbles so no single item weighs too much.
+* **Key Effect (Weight Decay):** L2 shrinks all weights smoothly toward zero, **without actually hitting zero**. It prevents any single feature from dominating predictions, creating a smoother, more stable model.
+
+### Quick Comparison
+
+| Feature | L1 Regularization (Lasso) | L2 Regularization (Ridge) |
+| :--- | :--- | :--- |
+| **Penalty Formula** | Sum of absolute weights ($\sum |w|$) | Sum of squared weights ($\sum w^2$) |
+| **Impact on Weights** | Shrinks unimportant weights to **exact 0** | Shrinks all weights to **near 0** (never exact 0) |
+| **Feature Selection** | **Yes** (drops useless features automatically) | **No** (keeps all features with small weights) |
+| **Best Used When** | You have many features and suspect many are irrelevant | Most features contribute a little bit to the prediction |
+
+> **Note:** Combining both L1 and L2 penalties together is known as **Elastic Net** regularization.
+

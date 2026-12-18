@@ -438,5 +438,25 @@
     "crumbs": [
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Block II Unit 3 Part 2</span>"
     ]
+  },
+  {
+    "objectID": "block-II-unit-3-part-3.html",
+    "href": "block-II-unit-3-part-3.html",
+    "title": "13  Block II Unit Part 3",
+    "section": "",
+    "text": "13.1 Gradient Decent Optimization\nA deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error).\nSource: https://www.geeksforgeeks.org/machine-learning/different-variants-of-gradient-descent/\nIn the image, we see Y measuring Cost (Loss) and X measuring theta represent parameters of the model. Theta is the deduction introduced after n iteration of gradient decent. Magnitude of theta gets smaller and smaller as the model improves and at the the lowest point of plot, no further improvement is possible subject to the model architecture. If we change the model architecture, the lowest point shifts. The cost (Y axis) is basically the error model is making.\nAt the start, cost is high and as the theta reduces after n trials, the cost reduces. The gap between two iteration of gradient boosting is decided by the learning rate.\nAn optimal learning rate is important to get the minimum possible cost. If learning rate is more than optimal learning rate, the model may not reach its minimum cost level and if learning rate is lower than optimal learning rate, the process becomes too slow and will take longer time to reach and will need higher computing power due to increase in number of iterations.",
+    "crumbs": [
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Block II Unit 3 Part 3</span>"
+    ]
+  },
+  {
+    "objectID": "block-II-unit-3-part-3.html#l1-and-l2-regularisation",
+    "href": "block-II-unit-3-part-3.html#l1-and-l2-regularisation",
+    "title": "13  Block II Unit 3 Part 3",
+    "section": "13.2 L1 and L2 Regularisation",
+    "text": "13.2 L1 and L2 Regularisation\nL1 and L2 regularization are techniques used to prevent a machine learning model from overfitting by adding a penalty for overly large weights to the loss function.\nWhen a model memorizes training data too closely—picking up random noise instead of the true pattern—it performs poorly on new data. Regularization acts like a “complexity tax” during training (such as during gradient descent), forcing the model to keep its weights small and simple.\n\n13.2.1 How They Work\nInstead of only minimizing prediction error, the model minimizes a combined objective:\n\\[\\text{Total Loss} = \\text{Prediction Error} + \\lambda \\times \\text{Weight Penalty}\\]\n\n\\(\\lambda\\) (Lambda): A tuning parameter that controls how strict the penalty is. A higher \\(\\lambda\\) forces simpler models.\n\n\n\n13.2.2 L1 Regularization (Lasso)\n\nThe Penalty: Adds the sum of the absolute values of the weights (\\(\\lambda \\sum |w|\\)).\nSimple Analogy: Imagine packing a suitcase with a strict item-count limit. To fit everything in, you have to completely leave behind non-essential items.\nKey Effect (Feature Selection): L1 pushes the weights of less important features all the way down to exact zero. This effectively deletes useless features from the model, making it smaller and easier to interpret.\n\n\n\n13.2.3 L2 Regularization (Ridge)\n\nThe Penalty: Adds the sum of the squared values of the weights (\\(\\lambda \\sum w^2\\)).\nSimple Analogy: Imagine packing a suitcase where heavy items are taxed exponentially. Instead of bringing one massive brick, you bring several tiny pebbles so no single item weighs too much.\nKey Effect (Weight Decay): L2 shrinks all weights smoothly toward zero, without actually hitting zero. It prevents any single feature from dominating predictions, creating a smoother, more stable model.\n\n\n\n13.2.4 Quick Comparison\n\n\n\n\n\n\n\n\nFeature\nL1 Regularization (Lasso)\nL2 Regularization (Ridge)\n\n\n\n\nPenalty Formula\nSum of absolute weights (\\(\\sum |w|\\))\nSum of squared weights (\\(\\sum w^2\\))\n\n\nImpact on Weights\nShrinks unimportant weights to exact 0\nShrinks all weights to near 0 (never exact 0)\n\n\nFeature Selection\nYes (drops useless features automatically)\nNo (keeps all features with small weights)\n\n\nBest Used When\nYou have many features and suspect many are irrelevant\nMost features contribute a little bit to the prediction\n\n\n\n\nNote: Combining both L1 and L2 penalties together is known as Elastic Net regularization.",
+    "crumbs": [
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Block II Unit 3 Part 3</span>"
+    ]
   }
 ]
