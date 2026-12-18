@@ -6,7 +6,7 @@ Object Detection is a comupter vision application which not only identifies the 
 
 Basically, Object detection has majorly three tasks when an image/video is rendered - Classify/labeling the image, Masking with Bounding Box and Identifying different objects in an image. Before doing each task, let's understand the mechanics of object detection.
 
-### Unsing library `image.darknet`
+### Using library `image.darknet`
 
 Library `image.darknet` is an open-source R package (developed by BNOSAC) that provides a native R wrapper around Joseph Redmon’s original C-based Darknet deep learning framework. It enables computer vision tasks—specifically image classification and real-time object detection using YOLO (You Only Look Once) architectures—directly inside R without needing Python or reticulate. You can read more details from this link - [image.darknet](https://pjreddie.com/darknet/imagenet/).
 
