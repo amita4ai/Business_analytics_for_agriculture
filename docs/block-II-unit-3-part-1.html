@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./projects.html" rel="next">
+<link href="./block-II-unit-3-part-2.html" rel="next">
 <link href="./block-II-unit-2-part-4.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -218,8 +218,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-3-part-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Block II Unit 3 Part 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./projects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Projects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Projects</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -549,8 +555,8 @@ Attaching package: 'keras3'</code></pre>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">gc</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           used  (Mb) gc trigger   (Mb)  max used  (Mb)
-Ncells  2562357 136.9    4561825  243.7   4561825 243.7
-Vcells 86812567 662.4  150180904 1145.8 114308678 872.2</code></pre>
+Ncells  2562359 136.9    4562022  243.7   4562022 243.7
+Vcells 86812639 662.4  150181008 1145.8 114308750 872.2</code></pre>
 </div>
 </div>
 <p>Images in the data are of 28X28 pixels with 1 transparency layer.</p>
@@ -680,15 +686,15 @@ Vcells 86812567 662.4  150180904 1145.8 114308678 872.2</code></pre>
 <span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Epoch 1/5
-375/375 - 13s - 35ms/step - accuracy: 0.7868 - loss: 0.5994 - val_accuracy: 0.8512 - val_loss: 0.4152
+375/375 - 15s - 41ms/step - accuracy: 0.7894 - loss: 0.6012 - val_accuracy: 0.8516 - val_loss: 0.4193
 Epoch 2/5
-375/375 - 11s - 28ms/step - accuracy: 0.8653 - loss: 0.3783 - val_accuracy: 0.8743 - val_loss: 0.3571
+375/375 - 13s - 34ms/step - accuracy: 0.8638 - loss: 0.3781 - val_accuracy: 0.8581 - val_loss: 0.3882
 Epoch 3/5
-375/375 - 11s - 28ms/step - accuracy: 0.8794 - loss: 0.3332 - val_accuracy: 0.8784 - val_loss: 0.3363
+375/375 - 12s - 33ms/step - accuracy: 0.8806 - loss: 0.3294 - val_accuracy: 0.8782 - val_loss: 0.3352
 Epoch 4/5
-375/375 - 11s - 29ms/step - accuracy: 0.8913 - loss: 0.3059 - val_accuracy: 0.8814 - val_loss: 0.3309
+375/375 - 12s - 33ms/step - accuracy: 0.8907 - loss: 0.3018 - val_accuracy: 0.8892 - val_loss: 0.3040
 Epoch 5/5
-375/375 - 11s - 28ms/step - accuracy: 0.8969 - loss: 0.2832 - val_accuracy: 0.8947 - val_loss: 0.2928</code></pre>
+375/375 - 13s - 34ms/step - accuracy: 0.8967 - loss: 0.2804 - val_accuracy: 0.8875 - val_loss: 0.3113</code></pre>
 </div>
 </div>
 <p>For robust model building, we split the data in 20% for testing and 80% training by setting <code>validation_split = 0.2</code>. The model building process is repeated 5 times with random split every time. The <code>batch_size</code> means model takes 128 images for processing at one time.</p>
@@ -701,12 +707,12 @@ Epoch 5/5
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">evaluate</span>(x_test, y_test, <span class="at">verbose =</span> <span class="dv">0</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test Accuracy:"</span>, <span class="fu">round</span>(score<span class="sc">$</span>accuracy <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Test Accuracy: 89.24 %</code></pre>
+<pre><code>Test Accuracy: 88.01 %</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Predict on a Single Test Image</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>preds <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">predict</span>(x_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, , , , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>1/1 - 0s - 109ms/step</code></pre>
+<pre><code>1/1 - 0s - 83ms/step</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>predicted_classes <span class="ot">&lt;-</span> class_names[<span class="fu">max.col</span>(preds)]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>actual_classes    <span class="ot">&lt;-</span> class_names[y_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="sc">+</span> <span class="dv">1</span>]</span>
@@ -1175,8 +1181,8 @@ Actual        Ankle boot
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./projects.html" class="pagination-link" aria-label="Projects">
-        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Projects</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./block-II-unit-3-part-2.html" class="pagination-link" aria-label="Block II Unit 3 Part 2">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Block II Unit 3 Part 2</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -1,17 +1,14 @@
----
-title: "block-II-unit-3-Part-2"
-format: html
----
+# Block II Unit 3 Part 2
 
 ## Object Detection
 
-Object Detection is a comupter vision application which not only identifies the right picture but it can identify multiple objects in a picture and create bounding box around that. It can be used to detect object from the images and streaming videos. 
+Object Detection is a comupter vision application which not only identifies the right picture but it can identify multiple objects in a picture and create bounding box around that. It can be used to detect object from the images and streaming videos.
 
 Basically, Object detection has majorly three tasks when an image/video is rendered - Classify/labeling the image, Masking with Bounding Box and Identifying different objects in an image. Before doing each task, let's understand the mechanics of object detection.
 
 ### Unsing library `image.darknet`
 
-Library `image.darknet`  is an open-source R package (developed by BNOSAC) that provides a native R wrapper around Joseph Redmon’s original C-based Darknet deep learning framework. It enables computer vision tasks—specifically image classification and real-time object detection using YOLO (You Only Look Once) architectures—directly inside R without needing Python or reticulate. You can read more details from this link - [image.darknet](https://pjreddie.com/darknet/imagenet/).
+Library `image.darknet` is an open-source R package (developed by BNOSAC) that provides a native R wrapper around Joseph Redmon’s original C-based Darknet deep learning framework. It enables computer vision tasks—specifically image classification and real-time object detection using YOLO (You Only Look Once) architectures—directly inside R without needing Python or reticulate. You can read more details from this link - [image.darknet](https://pjreddie.com/darknet/imagenet/).
 
 YOLO (You Only Look Once) is a popular, real-time object detection algorithm in computer vision that identifies what objects are in an image and where they are located in a single pass.
 
@@ -19,13 +16,9 @@ Why "You Only Look Once"?
 
 Older object detection methods (like R-CNN) worked in two stages: first scanning an image thousands of times to propose regions that might contain an object, and then classifying each region separately.
 
-![YOLO](yolo.png)
-To watch YOLO in action, it is amazing:
+![YOLO](yolo.png) To watch YOLO in action, it is amazing:
 
-{{ < video https://youtube.com/shorts/9HzaqivI-0Y?si=IJ22Q50uLn9p0gsf >}}
-YOLO revolutionized this by treating object detection as a single regression problem. A single Convolutional Neural Network (CNN) looks at the entire image all at once, making it fast enough to process live video feeds in real time.
-
-
+{{ \< video https://youtube.com/shorts/9HzaqivI-0Y?si=IJ22Q50uLn9p0gsf \>}} YOLO revolutionized this by treating object detection as a single regression problem. A single Convolutional Neural Network (CNN) looks at the entire image all at once, making it fast enough to process live video feeds in real time.
 
 ```{r , cache=TRUE}
 
@@ -49,8 +42,6 @@ library(image.darknet)
 
 ```
 
-
-
 ```{r , cache=TRUE}
 
 darknet_model = image_darknet_model( type = "classify",
@@ -61,7 +52,9 @@ darknet_model = image_darknet_model( type = "classify",
 
 ```
 
+Here is the picture of a dog species - Beagle. Let's see if deep learning model can identify the dog species:
 
+![](beagle.jpg)
 
 ```{r , cache=TRUE}
 
@@ -71,7 +64,9 @@ image_darknet_classify(file = "F:\\After 28 June 2026\\Business_analytics_for_ag
 
 ```
 
+Let's see if deep learning model can identify a passenger aeroplane:
 
+![](aeroplane.jfif)
 
 ```{r , cache=TRUE}
 
@@ -80,7 +75,7 @@ image_darknet_classify(file = "F:\\After 28 June 2026\\Business_analytics_for_ag
 
 ```
 
-
+We can also bound-box the object in the image and can give a label:
 
 ```{r , cache=TRUE}
 
@@ -111,7 +106,9 @@ grid.raster(readPNG("predictions.png"))
 
 ```
 
+Not only one object but we can identify multiple objects and bound box each one in the single image also:
 
+![](multipledpgs.jfif)
 
 ```{r , cache=TRUE}
 
@@ -141,7 +138,10 @@ grid.raster(readPNG("predictions.png"))
 
 ```
 
+Let's take some smaller object like agriculture pests and see if object detection helps:
 
+![](pests.jpg)
+In this picture, we have four types of pests - `Armyworm (Caterpillar), Colorado Potato Beetle, Grasshopper`, and  `Aphids`. Let's see if YOLO - deep learning model can identify them correctly and do bounding box around each of them.
 
 ```{r , cache=TRUE}
 
@@ -196,5 +196,13 @@ ggsave("F:\\After 28 June 2026\\Business_analytics_for_agriculture\\pests_detect
 
 ```
 
+We can see that YOLO deep learning model identified the pest species correctly with bouding box on each pest type with name label and probability of classification. 
 
+There are numerous tasks of object detection possible using deep learning models. the pre-trained Tiny YOLO architecture included in the image.darknet package is trained on the Pascal VOC dataset, enabling out-of-the-box detection across 20 common everyday object categories. These classes span four primary domains: humans (person), animals (bird, cat, cow, dog, horse, sheep), vehicles (aeroplane, bicycle, boat, bus, car, motorbike, train), and indoor household objects (bottle, chair, dining table, potted plant, sofa, tvmonitor). 
+
+:::{.callout title="Assignment"}
+
+Write a program that can classify potted plants.
+
+:::
 
