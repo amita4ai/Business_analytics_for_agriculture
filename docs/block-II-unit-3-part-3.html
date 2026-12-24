@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>13&nbsp; Block II Unit Part 3 – BA for Agriculture</title>
+<title>13&nbsp; Block II Unit 3 Part 3 – BA for Agriculture</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -214,6 +243,14 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#gradient-decent-optimization" id="toc-gradient-decent-optimization" class="nav-link active" data-scroll-target="#gradient-decent-optimization"><span class="header-section-number">13.1</span> Gradient Decent Optimization</a></li>
+  <li><a href="#l1-and-l2-regularisation" id="toc-l1-and-l2-regularisation" class="nav-link" data-scroll-target="#l1-and-l2-regularisation"><span class="header-section-number">13.2</span> L1 and L2 Regularisation</a>
+  <ul class="collapse">
+  <li><a href="#how-they-work" id="toc-how-they-work" class="nav-link" data-scroll-target="#how-they-work"><span class="header-section-number">13.2.1</span> How They Work</a></li>
+  <li><a href="#l1-regularization-lasso" id="toc-l1-regularization-lasso" class="nav-link" data-scroll-target="#l1-regularization-lasso"><span class="header-section-number">13.2.2</span> L1 Regularization (Lasso)</a></li>
+  <li><a href="#l2-regularization-ridge" id="toc-l2-regularization-ridge" class="nav-link" data-scroll-target="#l2-regularization-ridge"><span class="header-section-number">13.2.3</span> L2 Regularization (Ridge)</a></li>
+  <li><a href="#quick-comparison" id="toc-quick-comparison" class="nav-link" data-scroll-target="#quick-comparison"><span class="header-section-number">13.2.4</span> Quick Comparison</a></li>
+  </ul></li>
+  <li><a href="#feed-forward-neural-net-ffn" id="toc-feed-forward-neural-net-ffn" class="nav-link" data-scroll-target="#feed-forward-neural-net-ffn"><span class="header-section-number">13.3</span> Feed Forward Neural Net (FFN)</a></li>
   </ul>
 </nav>
     </div>
@@ -222,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Block II Unit Part 3</span></h1>
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Block II Unit 3 Part 3</span></h1>
 </div>
 
 
@@ -239,19 +276,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-simple callout-none no-icon callout-titled" title="Chapter Outline">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">None</span>Chapter Outline
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<p>:::{.callout title=“Chapter Outline”}</p>
 <p>Gradient descent optimization for loss function, regularization L1 and L2, feed forward neural nets, back propagation, recurrent neural nets, convolutional neural nets, reinforcement neural net, concurrent net, introduction to IoT.</p>
-</div>
-</div>
+<p>:::</p>
 <section id="gradient-decent-optimization" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="gradient-decent-optimization"><span class="header-section-number">13.1</span> Gradient Decent Optimization</h2>
 <p>A deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error).</p>
@@ -259,6 +286,88 @@ ul.task-list li input[type="checkbox"] {
 <p>In the image, we see Y measuring Cost (Loss) and X measuring theta represent parameters of the model. Theta is the deduction introduced after n iteration of gradient decent. Magnitude of theta gets smaller and smaller as the model improves and at the the lowest point of plot, no further improvement is possible subject to the model architecture. If we change the model architecture, the lowest point shifts. The cost (Y axis) is basically the error model is making.</p>
 <p>At the start, cost is high and as the theta reduces after n trials, the cost reduces. The gap between two iteration of gradient boosting is decided by the learning rate.</p>
 <p>An optimal learning rate is important to get the minimum possible cost. If learning rate is more than optimal learning rate, the model may not reach its minimum cost level and if learning rate is lower than optimal learning rate, the process becomes too slow and will take longer time to reach and will need higher computing power due to increase in number of iterations.</p>
+</section>
+<section id="l1-and-l2-regularisation" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="l1-and-l2-regularisation"><span class="header-section-number">13.2</span> L1 and L2 Regularisation</h2>
+<p><em>L1 and L2 regularization are techniques used to prevent a machine learning model from overfitting by adding a penalty for overly large weights to the loss function.</em></p>
+<p>When a model memorizes training data too closely—picking up random noise instead of the true pattern—it performs poorly on new data. Regularization acts like a “complexity tax” during training (such as during gradient descent), forcing the model to keep its weights small and simple.</p>
+<section id="how-they-work" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="how-they-work"><span class="header-section-number">13.2.1</span> How They Work</h3>
+<p>Instead of only minimizing prediction error, the model minimizes a combined objective:</p>
+<p><span class="math display">\[\text{Total Loss} = \text{Prediction Error} + \lambda \times \text{Weight Penalty}\]</span></p>
+<ul>
+<li><span class="math inline">\(\lambda\)</span> (Lambda): A tuning parameter that controls how strict the penalty is. A higher <span class="math inline">\(\lambda\)</span> forces simpler models.</li>
+</ul>
+</section>
+<section id="l1-regularization-lasso" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="l1-regularization-lasso"><span class="header-section-number">13.2.2</span> L1 Regularization (Lasso)</h3>
+<ul>
+<li><strong>The Penalty:</strong> Adds the <strong>sum of the absolute values</strong> of the weights (<span class="math inline">\(\lambda \sum |w|\)</span>).</li>
+<li><strong>Simple Analogy:</strong> Imagine packing a suitcase with a strict item-count limit. To fit everything in, you have to completely leave behind non-essential items.</li>
+<li><strong>Key Effect (Feature Selection):</strong> L1 pushes the weights of less important features all the way down to <strong>exact zero</strong>. This effectively deletes useless features from the model, making it smaller and easier to interpret.</li>
+</ul>
+</section>
+<section id="l2-regularization-ridge" class="level3" data-number="13.2.3">
+<h3 data-number="13.2.3" class="anchored" data-anchor-id="l2-regularization-ridge"><span class="header-section-number">13.2.3</span> L2 Regularization (Ridge)</h3>
+<ul>
+<li><strong>The Penalty:</strong> Adds the <strong>sum of the squared values</strong> of the weights (<span class="math inline">\(\lambda \sum w^2\)</span>).</li>
+<li><strong>Simple Analogy:</strong> Imagine packing a suitcase where heavy items are taxed exponentially. Instead of bringing one massive brick, you bring several tiny pebbles so no single item weighs too much.</li>
+<li><strong>Key Effect (Weight Decay):</strong> L2 shrinks all weights smoothly toward zero, <strong>without actually hitting zero</strong>. It prevents any single feature from dominating predictions, creating a smoother, more stable model.</li>
+</ul>
+</section>
+<section id="quick-comparison" class="level3" data-number="13.2.4">
+<h3 data-number="13.2.4" class="anchored" data-anchor-id="quick-comparison"><span class="header-section-number">13.2.4</span> Quick Comparison</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">L1 Regularization (Lasso)</th>
+<th style="text-align: left;">L2 Regularization (Ridge)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Penalty Formula</strong></td>
+<td style="text-align: left;">Sum of absolute weights (<span class="math inline">\(\sum |w|\)</span>)</td>
+<td style="text-align: left;">Sum of squared weights (<span class="math inline">\(\sum w^2\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Impact on Weights</strong></td>
+<td style="text-align: left;">Shrinks unimportant weights to <strong>exact 0</strong></td>
+<td style="text-align: left;">Shrinks all weights to <strong>near 0</strong> (never exact 0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Feature Selection</strong></td>
+<td style="text-align: left;"><strong>Yes</strong> (drops useless features automatically)</td>
+<td style="text-align: left;"><strong>No</strong> (keeps all features with small weights)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Best Used When</strong></td>
+<td style="text-align: left;">You have many features and suspect many are irrelevant</td>
+<td style="text-align: left;">Most features contribute a little bit to the prediction</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><strong>Note:</strong> Combining both L1 and L2 penalties together is known as <strong>Elastic Net</strong> regularization.</p>
+</blockquote>
+</section>
+</section>
+<section id="feed-forward-neural-net-ffn" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="feed-forward-neural-net-ffn"><span class="header-section-number">13.3</span> Feed Forward Neural Net (FFN)</h2>
+<p>FFN is a type of neural network where each layer of the neural network passes the workflow only from input to output. In other words, FFN is an artificial neural network where data moves in one direction—from the input layer, through zero or more hidden layers, to the output layer—with no loops or feedback connections.</p>
+<p>So, it is a oneway flow as you can see in <span class="quarto-unresolved-ref">?fig-ffn</span>:</p>
+<p><img src="ffn.png" id="fig-ffn" class="img-fluid"> (Source: https://brilliant.org/wiki/feedforward-neural-networks/)</p>
+<p>In the <span class="quarto-unresolved-ref">?fig-ffn</span>, we can see that the information flow moves from left (input layer) to the hidden layers and from hidden layers to the right (output layer).</p>
+<p>There is no feedback loop to improve the error in prediction. This is the basic neural network and can be used simpler unsupervised machine learning problems.</p>
+<p>The simplest of <code>Feed Forward Network</code> contains only two layers - Input Layer and Output Layer.This basic FFN is called <code>Perceptron</code>.</p>
+<p><img src="percept.jfif" class="img-fluid"></p>
+<p>The perceptron can learn the linear patterns and if data has nonlinear relationship, FFN fails to capture the patterns, hence can not be used. When multiple percentrons are combined, the neural net is called <code>Multi-Layer Perceptron</code> (MLP). The <span class="quarto-unresolved-ref">?fig-ffn</span> is a MLP where we have one hidden layer. An MLP can have multiple hidden layers aka hidden layers between input and output.</p>
 
 
 </section>

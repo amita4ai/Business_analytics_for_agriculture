@@ -224,8 +224,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./block-II-unit-3-part-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Block II Unit 3 Part 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./projects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Projects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Projects</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -555,8 +561,8 @@ Attaching package: 'keras3'</code></pre>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">gc</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           used  (Mb) gc trigger   (Mb)  max used  (Mb)
-Ncells  2562363 136.9    4561951  243.7   4561951 243.7
-Vcells 86812644 662.4  150181016 1145.8 114308755 872.2</code></pre>
+Ncells  2562361 136.9    4561990  243.7   4561990 243.7
+Vcells 86812713 662.4  150181114 1145.8 114308824 872.2</code></pre>
 </div>
 </div>
 <p>Images in the data are of 28X28 pixels with 1 transparency layer.</p>
@@ -686,15 +692,15 @@ Vcells 86812644 662.4  150181016 1145.8 114308755 872.2</code></pre>
 <span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Epoch 1/5
-375/375 - 12s - 32ms/step - accuracy: 0.7765 - loss: 0.6226 - val_accuracy: 0.8396 - val_loss: 0.4409
+375/375 - 18s - 49ms/step - accuracy: 0.7886 - loss: 0.5919 - val_accuracy: 0.8594 - val_loss: 0.3963
 Epoch 2/5
-375/375 - 11s - 28ms/step - accuracy: 0.8583 - loss: 0.3967 - val_accuracy: 0.8606 - val_loss: 0.3820
+375/375 - 15s - 39ms/step - accuracy: 0.8654 - loss: 0.3783 - val_accuracy: 0.8737 - val_loss: 0.3554
 Epoch 3/5
-375/375 - 10s - 27ms/step - accuracy: 0.8759 - loss: 0.3434 - val_accuracy: 0.8778 - val_loss: 0.3339
+375/375 - 14s - 38ms/step - accuracy: 0.8820 - loss: 0.3297 - val_accuracy: 0.8882 - val_loss: 0.3166
 Epoch 4/5
-375/375 - 10s - 27ms/step - accuracy: 0.8874 - loss: 0.3137 - val_accuracy: 0.8823 - val_loss: 0.3283
+375/375 - 14s - 37ms/step - accuracy: 0.8928 - loss: 0.2977 - val_accuracy: 0.8933 - val_loss: 0.3007
 Epoch 5/5
-375/375 - 10s - 28ms/step - accuracy: 0.8931 - loss: 0.2924 - val_accuracy: 0.8917 - val_loss: 0.2986</code></pre>
+375/375 - 14s - 38ms/step - accuracy: 0.8986 - loss: 0.2802 - val_accuracy: 0.8962 - val_loss: 0.2882</code></pre>
 </div>
 </div>
 <p>For robust model building, we split the data in 20% for testing and 80% training by setting <code>validation_split = 0.2</code>. The model building process is repeated 5 times with random split every time. The <code>batch_size</code> means model takes 128 images for processing at one time.</p>
@@ -707,12 +713,12 @@ Epoch 5/5
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">evaluate</span>(x_test, y_test, <span class="at">verbose =</span> <span class="dv">0</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test Accuracy:"</span>, <span class="fu">round</span>(score<span class="sc">$</span>accuracy <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Test Accuracy: 88.74 %</code></pre>
+<pre><code>Test Accuracy: 89 %</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Predict on a Single Test Image</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>preds <span class="ot">&lt;-</span> model <span class="sc">%&gt;%</span> <span class="fu">predict</span>(x_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, , , , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>1/1 - 0s - 80ms/step</code></pre>
+<pre><code>1/1 - 0s - 189ms/step</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>predicted_classes <span class="ot">&lt;-</span> class_names[<span class="fu">max.col</span>(preds)]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>actual_classes    <span class="ot">&lt;-</span> class_names[y_test[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="sc">+</span> <span class="dv">1</span>]</span>

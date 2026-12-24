@@ -8,16 +8,15 @@ Gradient descent optimization for loss function, regularization L1 and L2, feed 
 
 ## Gradient Decent Optimization
 
-A deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error). 
+A deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error).
 
-![](gradient.webp)
-Source: https://www.geeksforgeeks.org/machine-learning/different-variants-of-gradient-descent/
+![](gradient.webp) Source: https://www.geeksforgeeks.org/machine-learning/different-variants-of-gradient-descent/
 
-In the image, we see Y measuring Cost (Loss) and X measuring theta represent parameters of the model. Theta is the deduction introduced after n iteration of gradient decent. Magnitude of theta gets smaller and smaller as the model improves and at the the lowest point of plot, no further improvement is possible subject to the model architecture. If we change the model architecture, the lowest point shifts. The cost (Y axis) is basically the error model is making. 
+In the image, we see Y measuring Cost (Loss) and X measuring theta represent parameters of the model. Theta is the deduction introduced after n iteration of gradient decent. Magnitude of theta gets smaller and smaller as the model improves and at the the lowest point of plot, no further improvement is possible subject to the model architecture. If we change the model architecture, the lowest point shifts. The cost (Y axis) is basically the error model is making.
 
-At the start, cost is high and as the theta reduces after n trials, the cost reduces. The gap between two iteration of gradient boosting is decided by the learning rate. 
+At the start, cost is high and as the theta reduces after n trials, the cost reduces. The gap between two iteration of gradient boosting is decided by the learning rate.
 
-An optimal learning rate is important to get the minimum possible cost. If learning rate is more than optimal learning rate, the model may not reach its minimum cost level and if learning rate is lower than optimal learning rate, the process becomes too slow and will take longer time to reach and will need higher computing power due to increase in number of iterations.  
+An optimal learning rate is important to get the minimum possible cost. If learning rate is more than optimal learning rate, the model may not reach its minimum cost level and if learning rate is lower than optimal learning rate, the process becomes too slow and will take longer time to reach and will need higher computing power due to increase in number of iterations.
 
 ## L1 and L2 Regularisation
 
@@ -31,28 +30,114 @@ Instead of only minimizing prediction error, the model minimizes a combined obje
 
 $$\text{Total Loss} = \text{Prediction Error} + \lambda \times \text{Weight Penalty}$$
 
-* **$\lambda$ (Lambda):** A tuning parameter that controls how strict the penalty is. A higher $\lambda$ forces simpler models.
+- $\lambda$ (Lambda): A tuning parameter that controls how strict the penalty is. A higher $\lambda$ forces simpler models.
 
 ### L1 Regularization (Lasso)
 
-* **The Penalty:** Adds the **sum of the absolute values** of the weights ($\lambda \sum |w|$).
-* **Simple Analogy:** Imagine packing a suitcase with a strict item-count limit. To fit everything in, you have to completely leave behind non-essential items.
-* **Key Effect (Feature Selection):** L1 pushes the weights of less important features all the way down to **exact zero**. This effectively deletes useless features from the model, making it smaller and easier to interpret.
+- **The Penalty:** Adds the **sum of the absolute values** of the weights ($\lambda \sum |w|$).
+- **Simple Analogy:** Imagine packing a suitcase with a strict item-count limit. To fit everything in, you have to completely leave behind non-essential items.
+- **Key Effect (Feature Selection):** L1 pushes the weights of less important features all the way down to **exact zero**. This effectively deletes useless features from the model, making it smaller and easier to interpret.
 
 ### L2 Regularization (Ridge)
 
-* **The Penalty:** Adds the **sum of the squared values** of the weights ($\lambda \sum w^2$).
-* **Simple Analogy:** Imagine packing a suitcase where heavy items are taxed exponentially. Instead of bringing one massive brick, you bring several tiny pebbles so no single item weighs too much.
-* **Key Effect (Weight Decay):** L2 shrinks all weights smoothly toward zero, **without actually hitting zero**. It prevents any single feature from dominating predictions, creating a smoother, more stable model.
+- **The Penalty:** Adds the **sum of the squared values** of the weights ($\lambda \sum w^2$).
+- **Simple Analogy:** Imagine packing a suitcase where heavy items are taxed exponentially. Instead of bringing one massive brick, you bring several tiny pebbles so no single item weighs too much.
+- **Key Effect (Weight Decay):** L2 shrinks all weights smoothly toward zero, **without actually hitting zero**. It prevents any single feature from dominating predictions, creating a smoother, more stable model.
 
 ### Quick Comparison
 
 | Feature | L1 Regularization (Lasso) | L2 Regularization (Ridge) |
-| :--- | :--- | :--- |
+|:-----------------------|:-----------------------|:-----------------------|
 | **Penalty Formula** | Sum of absolute weights ($\sum |w|$) | Sum of squared weights ($\sum w^2$) |
 | **Impact on Weights** | Shrinks unimportant weights to **exact 0** | Shrinks all weights to **near 0** (never exact 0) |
 | **Feature Selection** | **Yes** (drops useless features automatically) | **No** (keeps all features with small weights) |
 | **Best Used When** | You have many features and suspect many are irrelevant | Most features contribute a little bit to the prediction |
 
 > **Note:** Combining both L1 and L2 penalties together is known as **Elastic Net** regularization.
+
+## Feed Forward Neural Net (FFN)
+
+FFN is a type of neural network where each layer of the neural network passes the workflow only from input to output. In other words, FFN is an artificial neural network where data moves in one direction—from the input layer, through zero or more hidden layers, to the output layer—with no loops or feedback connections.
+
+So, it is a one-way flow as you can see in @fig-ffn:
+
+![](ffn.png){#fig-ffn}
+(Source: https://brilliant.org/wiki/feedforward-neural-networks/)
+
+In the @fig-ffn, we can see that the information flow moves from left (input layer) to the hidden layers and from hidden layers to the right (output layer). 
+
+There is no feedback loop to improve the error in prediction. This is the basic neural network and can be used simpler unsupervised machine learning problems. 
+
+The simplest of `Feed Forward Network` contains only two layers - Input Layer and Output Layer.This basic FFN is called `Perceptron`, see @fig-perc. 
+
+![](percept.jfif){#fig-perc}
+Source: https://www.geeksforgeeks.org/deep-learning/multi-layer-perceptron-learning-in-tensorflow/
+
+The perceptron can learn the linear patterns and if data has nonlinear relationship, FFN fails to capture the patterns, hence can not be used. When multiple percentrons are combined, the neural net is called `Multi Layer Perceptron` (MLP). The @fig-ffn is a MLP where we have one hidden layer. An MLP can have multiple hidden layers aka hidden layers 
+between input and output. 
+
+## Backpropogation
+
+Backpropagation (short for "backward propagation of errors") is the core algorithm used to train artificial neural networks by iteratively adjusting their internal weights and biases to minimize prediction errors. See the curved line sending information from right (Output layer) to left (hidden layer), @fig-back.
+
+
+![](back.webp){#fig-back}
+
+**How Backpropogation Works**
+
+1. Forward Pass- 
+
+Input data enters the network and passes through hidden layers. Each neuron multiplies its inputs by weights, adds a bias, and applies an activation function to produce a final prediction.
+
+2. Loss Calculation-
+
+A loss function (such as Mean Squared Error or Cross-Entropy) compares the network's prediction against the actual target value to measure how far off the guess was.
+
+3. Backward Pass-
+
+Starting from the output layer and moving backward to the input layer, the algorithm uses the chain rule of calculus to compute the gradient of the loss with respect to every weight and bias. This reveals how much each individual parameter contributed to the final error.
+
+4. Weight Update-
+
+An optimization algorithm—most commonly `Gradient Descent`—nudges the weights and biases in the opposite direction of their gradients to reduce the error.
+
+Backward propogation improves the model by iteratively passing the learning from the errors in prediction by updating the weights of the nodes on nueral net. 
+
+## Recurrent Neural Network (RNN)
+
+A `Recurrent Neural Network` (RNN) is a deep learning model built for sequential or time-series data—like text, speech, or sensor readings—where order matters and inputs can have variable lengths. Instead of treating each input in isolation, it loops its internal hidden state from one step to the next to keep a running memory of earlier context.
+
+As the RNN is a complex model in comparison to FFN and MLP, we need to understand it through video and animation.
+
+Let's understand RNN through this video:
+
+{{< video https://www.youtube.com/watch?v=AsNTP8Kwu80 >}}
+
+RNN is now declining in use as RNN has problem of exploding gradient and vanishing gradient. `Transformer`, a new neural network model has far more accuracy in comparison to RNN and do not have problems of vanishing gradient and exploding gradient. `Long Short Term Memory` (LSTM) is a type of RNN which is still in use for various complex tasks that involves sequence based problems like speech recognition, language modeling, sentence text prediction,etc.   
+
+## Long Short Term Memory (LSTM)
+
+`Long Short-Term Memory` (LSTM) is a recurrent neural network (RNN) architecture designed to learn long-range dependencies in sequential data while mitigating the vanishing gradient problem. Introduced by Sepp Hochreiter and Jürgen Schmidhuber in the late 1990s. 
+
+Let's watch the explainer video:
+
+{{< video https://www.youtube.com/watch?v=YCzL96nL7j0 >}}
+
+*Working of LSTM*
+
+Let's understand the working:
+
+Step 1: Decide What to Forget (Forget Gate)
+
+Step 2: Decide What New Information to Add (Input Gate + Candidate Memory)
+
+Step 3: Update the Cell State (Memory Highway)
+
+The updated cell state is formed by combining the scaled previous memory and the filtered new memory. The forget gate reduces or removes parts of the old memory. The input gate and candidate memory add new information to fill in or modify the cell state. Additive updates help gradients flow more consistently, preventing the vanishing gradient problem. This stable memory path enables learning complex long-range patterns.
+
+Step 4: Generate the Output (Output Gate)
+
+
+
+
 
