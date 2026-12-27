@@ -251,6 +251,9 @@ window.Quarto = {
   <li><a href="#quick-comparison" id="toc-quick-comparison" class="nav-link" data-scroll-target="#quick-comparison"><span class="header-section-number">13.2.4</span> Quick Comparison</a></li>
   </ul></li>
   <li><a href="#feed-forward-neural-net-ffn" id="toc-feed-forward-neural-net-ffn" class="nav-link" data-scroll-target="#feed-forward-neural-net-ffn"><span class="header-section-number">13.3</span> Feed Forward Neural Net (FFN)</a></li>
+  <li><a href="#backpropogation" id="toc-backpropogation" class="nav-link" data-scroll-target="#backpropogation"><span class="header-section-number">13.4</span> Backpropogation</a></li>
+  <li><a href="#recurrent-neural-network-rnn" id="toc-recurrent-neural-network-rnn" class="nav-link" data-scroll-target="#recurrent-neural-network-rnn"><span class="header-section-number">13.5</span> Recurrent Neural Network (RNN)</a></li>
+  <li><a href="#long-short-term-memory-lstm" id="toc-long-short-term-memory-lstm" class="nav-link" data-scroll-target="#long-short-term-memory-lstm"><span class="header-section-number">13.6</span> Long Short Term Memory (LSTM)</a></li>
   </ul>
 </nav>
     </div>
@@ -276,9 +279,19 @@ window.Quarto = {
 </header>
 
 
-<p>:::{.callout title=“Chapter Outline”}</p>
+<div class="callout callout-style-simple callout-none no-icon callout-titled" title="Chapter Outline">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">None</span>Chapter Outline
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>Gradient descent optimization for loss function, regularization L1 and L2, feed forward neural nets, back propagation, recurrent neural nets, convolutional neural nets, reinforcement neural net, concurrent net, introduction to IoT.</p>
-<p>:::</p>
+</div>
+</div>
 <section id="gradient-decent-optimization" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="gradient-decent-optimization"><span class="header-section-number">13.1</span> Gradient Decent Optimization</h2>
 <p>A deep learning model similar to machine learning model improves itself using various optimization mechanisms. Gradient Decent Optimisation is those mechanism through which model improves accuracy and reduces the loss (Error).</p>
@@ -361,13 +374,66 @@ window.Quarto = {
 <section id="feed-forward-neural-net-ffn" class="level2" data-number="13.3">
 <h2 data-number="13.3" class="anchored" data-anchor-id="feed-forward-neural-net-ffn"><span class="header-section-number">13.3</span> Feed Forward Neural Net (FFN)</h2>
 <p>FFN is a type of neural network where each layer of the neural network passes the workflow only from input to output. In other words, FFN is an artificial neural network where data moves in one direction—from the input layer, through zero or more hidden layers, to the output layer—with no loops or feedback connections.</p>
-<p>So, it is a oneway flow as you can see in <span class="quarto-unresolved-ref">?fig-ffn</span>:</p>
+<p>So, it is a one-way flow as you can see in <span class="quarto-unresolved-ref">?fig-ffn</span>:</p>
 <p><img src="ffn.png" id="fig-ffn" class="img-fluid"> (Source: https://brilliant.org/wiki/feedforward-neural-networks/)</p>
 <p>In the <span class="quarto-unresolved-ref">?fig-ffn</span>, we can see that the information flow moves from left (input layer) to the hidden layers and from hidden layers to the right (output layer).</p>
 <p>There is no feedback loop to improve the error in prediction. This is the basic neural network and can be used simpler unsupervised machine learning problems.</p>
-<p>The simplest of <code>Feed Forward Network</code> contains only two layers - Input Layer and Output Layer.This basic FFN is called <code>Perceptron</code>.</p>
-<p><img src="percept.jfif" class="img-fluid"></p>
-<p>The perceptron can learn the linear patterns and if data has nonlinear relationship, FFN fails to capture the patterns, hence can not be used. When multiple percentrons are combined, the neural net is called <code>Multi-Layer Perceptron</code> (MLP). The <span class="quarto-unresolved-ref">?fig-ffn</span> is a MLP where we have one hidden layer. An MLP can have multiple hidden layers aka hidden layers between input and output.</p>
+<p>The simplest of <code>Feed Forward Network</code> contains only two layers - Input Layer and Output Layer.This basic FFN is called <code>Perceptron</code>, see <span class="quarto-unresolved-ref">?fig-perc</span>.</p>
+<p><img src="percept.jfif" id="fig-perc" class="img-fluid"> Source: https://www.geeksforgeeks.org/deep-learning/multi-layer-perceptron-learning-in-tensorflow/</p>
+<p>The perceptron can learn the linear patterns and if data has nonlinear relationship, FFN fails to capture the patterns, hence can not be used. When multiple percentrons are combined, the neural net is called <code>Multi Layer Perceptron</code> (MLP). The <span class="quarto-unresolved-ref">?fig-ffn</span> is a MLP where we have one hidden layer. An MLP can have multiple hidden layers aka hidden layers between input and output.</p>
+</section>
+<section id="backpropogation" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="backpropogation"><span class="header-section-number">13.4</span> Backpropogation</h2>
+<p>Backpropagation (short for “backward propagation of errors”) is the core algorithm used to train artificial neural networks by iteratively adjusting their internal weights and biases to minimize prediction errors. See the curved line sending information from right (Output layer) to left (hidden layer), <a href="#fig-back" class="quarto-xref">Figure&nbsp;<span>13.1</span></a>.</p>
+<div id="fig-back" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-back-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="back.webp" id="fig-back" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-back-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1
+</figcaption>
+</figure>
+</div>
+<p><strong>How Backpropogation Works</strong></p>
+<ol type="1">
+<li>Forward Pass-</li>
+</ol>
+<p>Input data enters the network and passes through hidden layers. Each neuron multiplies its inputs by weights, adds a bias, and applies an activation function to produce a final prediction.</p>
+<ol start="2" type="1">
+<li>Loss Calculation-</li>
+</ol>
+<p>A loss function (such as Mean Squared Error or Cross-Entropy) compares the network’s prediction against the actual target value to measure how far off the guess was.</p>
+<ol start="3" type="1">
+<li>Backward Pass-</li>
+</ol>
+<p>Starting from the output layer and moving backward to the input layer, the algorithm uses the chain rule of calculus to compute the gradient of the loss with respect to every weight and bias. This reveals how much each individual parameter contributed to the final error.</p>
+<ol start="4" type="1">
+<li>Weight Update-</li>
+</ol>
+<p>An optimization algorithm—most commonly <code>Gradient Descent</code>—nudges the weights and biases in the opposite direction of their gradients to reduce the error.</p>
+<p>Backward propogation improves the model by iteratively passing the learning from the errors in prediction by updating the weights of the nodes on nueral net.</p>
+</section>
+<section id="recurrent-neural-network-rnn" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="recurrent-neural-network-rnn"><span class="header-section-number">13.5</span> Recurrent Neural Network (RNN)</h2>
+<p>A <code>Recurrent Neural Network</code> (RNN) is a deep learning model built for sequential or time-series data—like text, speech, or sensor readings—where order matters and inputs can have variable lengths. Instead of treating each input in isolation, it loops its internal hidden state from one step to the next to keep a running memory of earlier context.</p>
+<p>As the RNN is a complex model in comparison to FFN and MLP, we need to understand it through video and animation.</p>
+<p>Let’s understand RNN through this video:</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/AsNTP8Kwu80" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p>RNN is now declining in use as RNN has problem of exploding gradient and vanishing gradient. <code>Transformer</code>, a new neural network model has far more accuracy in comparison to RNN and do not have problems of vanishing gradient and exploding gradient. <code>Long Short Term Memory</code> (LSTM) is a type of RNN which is still in use for various complex tasks that involves sequence based problems like speech recognition, language modeling, sentence text prediction,etc.</p>
+</section>
+<section id="long-short-term-memory-lstm" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="long-short-term-memory-lstm"><span class="header-section-number">13.6</span> Long Short Term Memory (LSTM)</h2>
+<p><code>Long Short-Term Memory</code> (LSTM) is a recurrent neural network (RNN) architecture designed to learn long-range dependencies in sequential data while mitigating the vanishing gradient problem. Introduced by Sepp Hochreiter and Jürgen Schmidhuber in the late 1990s.</p>
+<p>Let’s watch the explainer video:</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/YCzL96nL7j0" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><em>Working of LSTM</em></p>
+<p>Let’s understand the working:</p>
+<p>Step 1: Decide What to Forget (Forget Gate)</p>
+<p>Step 2: Decide What New Information to Add (Input Gate + Candidate Memory)</p>
+<p>Step 3: Update the Cell State (Memory Highway)</p>
+<p>The updated cell state is formed by combining the scaled previous memory and the filtered new memory. The forget gate reduces or removes parts of the old memory. The input gate and candidate memory add new information to fill in or modify the cell state. Additive updates help gradients flow more consistently, preventing the vanishing gradient problem. This stable memory path enables learning complex long-range patterns.</p>
+<p>Step 4: Generate the Output (Output Gate)</p>
 
 
 </section>
