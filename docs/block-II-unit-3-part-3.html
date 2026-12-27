@@ -254,6 +254,8 @@ window.Quarto = {
   <li><a href="#backpropogation" id="toc-backpropogation" class="nav-link" data-scroll-target="#backpropogation"><span class="header-section-number">13.4</span> Backpropogation</a></li>
   <li><a href="#recurrent-neural-network-rnn" id="toc-recurrent-neural-network-rnn" class="nav-link" data-scroll-target="#recurrent-neural-network-rnn"><span class="header-section-number">13.5</span> Recurrent Neural Network (RNN)</a></li>
   <li><a href="#long-short-term-memory-lstm" id="toc-long-short-term-memory-lstm" class="nav-link" data-scroll-target="#long-short-term-memory-lstm"><span class="header-section-number">13.6</span> Long Short Term Memory (LSTM)</a></li>
+  <li><a href="#reinforcement-neural-network" id="toc-reinforcement-neural-network" class="nav-link" data-scroll-target="#reinforcement-neural-network"><span class="header-section-number">13.7</span> Reinforcement Neural Network</a></li>
+  <li><a href="#convolutional-neural-network-cnn" id="toc-convolutional-neural-network-cnn" class="nav-link" data-scroll-target="#convolutional-neural-network-cnn"><span class="header-section-number">13.8</span> Convolutional Neural Network (CNN)</a></li>
   </ul>
 </nav>
     </div>
@@ -434,6 +436,57 @@ Figure&nbsp;13.1
 <p>Step 3: Update the Cell State (Memory Highway)</p>
 <p>The updated cell state is formed by combining the scaled previous memory and the filtered new memory. The forget gate reduces or removes parts of the old memory. The input gate and candidate memory add new information to fill in or modify the cell state. Additive updates help gradients flow more consistently, preventing the vanishing gradient problem. This stable memory path enables learning complex long-range patterns.</p>
 <p>Step 4: Generate the Output (Output Gate)</p>
+<p>LSTM is widely used in many domains, functions and industries. A few are briefly discussed here:</p>
+<p><strong>Core Application Domains</strong></p>
+<p>• Time-Series Forecasting</p>
+<p>LSTMs model complex, non-linear trends and seasonal patterns to forecast future values across finance, meteorology, agriculture, and supply chains. Common examples include predicting stock prices, energy demand, crop yields, and weather conditions.</p>
+<p>• Natural Language Processing (NLP)</p>
+<p>Before Transformers dominated large-scale NLP, LSTMs powered machine translation, sentiment analysis, text summarization, and named entity recognition. They remain popular for lightweight, domain-specific text tasks where retaining sentence context is key.</p>
+<p>• Speech and Audio Processing</p>
+<p>Because spoken words depend heavily on preceding sounds, LSTMs are widely used in speech-to-text transcription, voice assistants, and voice activity detection in noisy environments.</p>
+<p>• Anomaly Detection and Predictive Maintenance</p>
+<p>By learning normal sequential behavior from sensor or transaction logs, LSTMs flag unusual deviations. Industrial teams use them to monitor IoT sensor streams, estimate battery state-of-health, and detect credit card fraud or network intrusions.</p>
+<p>• Video and Motion Analysis</p>
+<p>Combined with Convolutional Neural Networks (CNNs), LSTMs process sequences of video frames or smartphone accelerometer readings to classify human activities (such as walking or running), generate image captions, and track objects over time.</p>
+<p>• Healthcare and Bioinformatics</p>
+<p>In clinical and biological settings, LSTMs classify continuous ECG signals, predict patient health trajectories from electronic health records, and model protein secondary structures.</p>
+</section>
+<section id="reinforcement-neural-network" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="reinforcement-neural-network"><span class="header-section-number">13.7</span> Reinforcement Neural Network</h2>
+<p>A reinforcement neural network (commonly called deep reinforcement learning) combines neural networks with reinforcement learning so an agent can learn sequential decisions from trial-and-error rewards instead of labeled input-output examples.</p>
+<p><img src="reinforce.jpg" class="img-fluid"></p>
+<p>Instead of standard supervised backpropagation against a fixed dataset, the network sits inside a feedback loop:</p>
+<ol type="1">
+<li><p>Observe state (s): Sensors, game frames, or telemetry enter the network.</p></li>
+<li><p>Pick an action (a): The network outputs action scores (Q-values) or action probabilities.</p></li>
+<li><p>Interact &amp; get reward (r): The environment moves to a new state and returns feedback—positive for good moves, negative for bad ones.</p></li>
+<li><p>Update weights: Gradients are scaled by reward signals (or temporal-difference targets) rather than ground-truth labels</p></li>
+</ol>
+<p>The industry where Reinforcement Learning is extensively used are Game playing, robotics control, industrial/energy dispatch, dynamic pricing/recommendations,post-training alignment (like RLHF), etc.</p>
+</section>
+<section id="convolutional-neural-network-cnn" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="convolutional-neural-network-cnn"><span class="header-section-number">13.8</span> Convolutional Neural Network (CNN)</h2>
+<p>We have discussed CNN earlier. To understand the mechanics of CNN we can observe the figure below:</p>
+<p><img src="cnn.jfif" class="img-fluid"></p>
+<p>This infographic illustrates how a Convolutional Neural Network (CNN) automates crop disease diagnosis from a single leaf image.</p>
+<ol type="1">
+<li>The Diagnosis Pipeline (Top)</li>
+</ol>
+<p>• Input Leaf Image: A smartphone or drone photo of a leaf is split into a grid of Red, Green, and Blue (RGB) pixel values.</p>
+<p>• Convolution + ReLU: Small digital filters scan across the leaf grid to highlight disease indicators—such as brown spot edges, yellowing halos, and lesion textures—while zeroing out irrelevant background noise.</p>
+<p>• Pooling Layer: Shrinks the feature maps by keeping only the strongest signals, ensuring the model still recognizes blight even if the leaf is tilted or photographed from slightly different angles.</p>
+<p>• Flatten &amp; Fully Connected Layers: Converts the extracted visual patterns into a single list of numbers and weighs them together to score possible plant conditions.</p>
+<p>• Output Prediction: Produces final probability scores (93% Leaf Blight, 5% Healthy Leaf, 2% Nutrient Deficiency) so growers or automated sprayers can act immediately.</p>
+<ol start="2" type="1">
+<li>Core Math Operations (Middle)</li>
+</ol>
+<p>• Convolution: Multiplies a small kernel over pixel patches to detect local patterns like fungal borders.</p>
+<p>• ReLU Activation ((f(x) = (0, x))): Removes negative values to focus the network on active disease symptoms.</p>
+<p>• Max Pooling: Picks the highest intensity value in each patch to cut computing cost and prevent overfitting.</p>
+<ol start="3" type="1">
+<li>Broader Agribusiness Impact (Bottom)</li>
+</ol>
+<p>Beyond mobile leaf scouting, the exact same CNN workflow powers automated conveyor-belt fruit and grain grading, drone-based weed mapping for precision spraying, and camera-based livestock health monitoring.</p>
 
 
 </section>
